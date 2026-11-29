@@ -76,8 +76,17 @@ export function Calculator() {
             <Money value={hours * 12} /> {c.perYear}
           </span>
         </span>
+        <span className="lp-calc__result lp-calc__result--total">
+          <span className="lp-calc__label">{c.totalLabel}</span>
+          <span className="lp-calc__figure">
+            <Money value={revenue + hours} /> <span>{c.perMonth}</span>
+          </span>
+          <span className="lp-calc__year">
+            <Money value={(revenue + hours) * 12} /> {c.perYear}
+          </span>
+          <span className="lp-calc__note">{c.totalNote}</span>
+        </span>
       </output>
-      <p className="lp-calc__disclaimer">{c.disclaimer}</p>
     </div>
   );
 }

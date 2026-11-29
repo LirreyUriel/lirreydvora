@@ -3367,3 +3367,49 @@ button.lp-consult {
   color: var(--gold-soft);
   font-size: clamp(1.15rem, 2vw, 1.35rem);
 }
+
+/* v11: סכום כולל במחשבון, והירו מרווח עוד קצת. */
+.lp .lp-calc__result--total {
+  grid-column: 1 / -1;
+  background: var(--card);
+  border: 2px solid var(--gold);
+  color: var(--deep-green);
+}
+
+.lp .lp-calc__result--total .lp-calc__label {
+  color: var(--deep-green);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.lp .lp-calc__result--total .lp-calc__figure strong {
+  font-size: clamp(1.9rem, 4.6vw, 2.6rem);
+}
+
+.lp .lp-calc__result--total .lp-calc__figure > span,
+.lp .lp-calc__result--total .lp-calc__year {
+  color: var(--lp-muted);
+}
+
+.lp .lp-calc__result--total .lp-calc__year strong {
+  color: var(--deep-green);
+}
+
+.lp .lp-calc__note {
+  color: var(--lp-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.lp .lp-hero__title {
+  line-height: 1.14;
+}
+
+.lp .lp-hero__subtitle {
+  margin-top: 26px;
+  line-height: 1.34;
+}
+
+.lp-hero__actions {
+  margin-top: 38px;
+}

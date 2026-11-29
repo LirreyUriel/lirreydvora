@@ -219,7 +219,38 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 6. מי אני */}
+        {/* 6. למי זה מתאים */}
+        <section className="section lp-fit-section" id="fit" aria-labelledby="lp-fit-title">
+          <div className="container">
+            <div className="lp-fit">
+              <WordReveal id="lp-fit-title" text={landingFit.title} />
+              <p className="lp-fit__subtitle">{landingFit.subtitle}</p>
+              <CheckRows items={landingFit.conditions} />
+              <ConsultForm linkText={landingFit.consult} source="fit" />
+            </div>
+          </div>
+        </section>
+
+        {/* 7. ההשקעה: מה כלול, המחיר והכפתור */}
+        <section className="section section--cream" id="price" aria-labelledby="lp-price-title">
+          <div className="container">
+            <WordReveal id="lp-price-title" text={landingOffer.title} />
+            <Reveal className="lp-offer">
+              <OfferCard />
+            </Reveal>
+            <Reveal className="lp-build">
+              <span className="lp-build__badge">{landingOffer.build.badge}</span>
+              <h3 className="lp-build__title">{landingOffer.build.title}</h3>
+              <p className="lp-build__text">{landingOffer.build.text}</p>
+              <p className="lp-build__price">
+                <strong className="lp-build__free">{landingOffer.build.highlight}</strong>{" "}
+                <span>{landingOffer.build.highlightText}</span>
+              </p>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* 8. מי אני */}
         <section className="section" id="about" aria-labelledby="lp-personal-title">
           <div className="container lp-personal">
             <Reveal className="lp-personal__photo">
@@ -246,37 +277,6 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 7. למי זה מתאים */}
-        <section className="section section--cream lp-fit-section" id="fit" aria-labelledby="lp-fit-title">
-          <div className="container">
-            <div className="lp-fit">
-              <WordReveal id="lp-fit-title" text={landingFit.title} />
-              <p className="lp-fit__subtitle">{landingFit.subtitle}</p>
-              <CheckRows items={landingFit.conditions} />
-              <ConsultForm linkText={landingFit.consult} source="fit" />
-            </div>
-          </div>
-        </section>
-
-        {/* 8. ההשקעה: מה כלול, המחיר והכפתור */}
-        <section className="section" id="price" aria-labelledby="lp-price-title">
-          <div className="container">
-            <WordReveal id="lp-price-title" text={landingOffer.title} />
-            <Reveal className="lp-offer">
-              <OfferCard />
-            </Reveal>
-            <Reveal className="lp-build">
-              <span className="lp-build__badge">{landingOffer.build.badge}</span>
-              <h3 className="lp-build__title">{landingOffer.build.title}</h3>
-              <p className="lp-build__text">{landingOffer.build.text}</p>
-              <p className="lp-build__price">
-                <strong className="lp-build__free">{landingOffer.build.highlight}</strong>{" "}
-                <span>{landingOffer.build.highlightText}</span>
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
         {/* 9. שאלות נפוצות */}
         <section className="section section--cream" id="faq" aria-labelledby="lp-faq-title">
           <script
@@ -295,7 +295,7 @@ export function LandingPage() {
 
       </main>
 
-      {/* 11. פוטר */}
+      {/* 10. פוטר */}
       <footer className="site-footer lp-footer" id="footer">
         <div className="container site-footer__brand">
           <Logo href="/#top" inverted compact />
