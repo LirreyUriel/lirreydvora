@@ -1,4 +1,4 @@
-import { CTA_LABEL, CTA_URL } from "@/content/landing";
+import { CHECKOUT_URL, CTA_LABEL } from "@/content/landing";
 import { trackCta, type CtaSource } from "@/analytics";
 import { ButtonRipples, useButtonRipple } from "@/components/ButtonRipple";
 
@@ -8,15 +8,13 @@ type Props = {
   className?: string;
 };
 
-// כל כפתורי הפעולה בדף האבחון זהים: אותו טקסט ואותו יעד (יומן קביעת שיחת ההתאמה), בלשונית חדשה.
+// כל כפתורי הפעולה בדף האבחון זהים: אותו טקסט ואותו יעד, עמוד הסליקה של האבחון.
 export function LandingCta({ source, variant = "primary", className = "" }: Props) {
   const { ripples, onPointerDown, removeRipple } = useButtonRipple();
 
   return (
     <a
-      href={CTA_URL}
-      target="_blank"
-      rel="noopener"
+      href={CHECKOUT_URL}
       className={`btn btn--${variant} ${className}`.trim()}
       onPointerDown={onPointerDown}
       onClick={() => trackCta(source)}

@@ -1,15 +1,15 @@
 import { useId, useState } from "react";
-import { landingCalculator as c } from "@/content/landing";
+import { WORKDAYS_PER_MONTH, landingCalculator as c } from "@/content/landing";
 
 const format = new Intl.NumberFormat("he-IL", { maximumFractionDigits: 0 });
 
 type FieldKey = keyof typeof c.fields;
 const keys = Object.keys(c.fields) as FieldKey[];
 
-// הופך את מה שהוקלד למספר שלם וחיובי. שדה ריק או לא תקין נחשב 0.
+// הופך את מה שהוקלד למספר חיובי (אפשר גם חצאים, למשל 1.5 שעות). שדה ריק או לא תקין נחשב 0.
 function toNumber(value: string) {
   const n = Number(value.replace(/[^\d.]/g, ""));
-  return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+  return Number.isFinite(n) && n > 0 ? n : 0;
 }
 
 function Money({ value }: { value: number }) {
@@ -22,7 +22,7 @@ function Money({ value }: { value: number }) {
 
 // מחשבון "כמה כסף נשאר על הרצפה":
 // הכנסה שלא מומשה = לקוחות שלא נסגרים × הכנסה מלקוח. עם ברירות המחדל: 6,000 ₪ בחודש / 72,000 ₪ בשנה.
-// שווי העבודה הידנית = שעות × שווי שעה. עם ברירות המחדל: 3,000 ₪ בחודש.
+// שווי העבודה הידנית = שעות ביום × ימי עבודה בחודש × שווי שעה. עם ברירות המחדל: 1 × 22 × 300 = 6,600 ₪ בחודש.
 export function Calculator() {
   const id = useId();
   const [values, setValues] = useState<Record<FieldKey, string>>(
@@ -30,8 +30,8 @@ export function Calculator() {
   );
   const n = (key: FieldKey) => toNumber(values[key]);
 
-  const revenue = n("lost") * n("value");
-  const hours = n("hours") * n("rate");
+  const revenue = Math.round(n("lost") * n("value"));
+  const hours = Math.round(n("hours") * WORKDAYS_PER_MONTH * n("rate"));
 
   return (
     <div className="lp-calc">

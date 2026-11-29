@@ -8,9 +8,9 @@ import { LandingCta } from "@/components/landing/LandingCta";
 import { StationsRail } from "@/components/landing/StationsRail";
 import { Calculator } from "@/components/landing/Calculator";
 import { StickyCta } from "@/components/landing/StickyCta";
+import { ConsultLink } from "@/components/landing/ConsultLink";
 import { Quiz } from "@/components/Quiz";
 import { quiz } from "@/content/quiz";
-import { WELLNESS_PATH } from "@/config";
 import { privacy } from "@/content/site";
 import {
   CTA_DETAILS,
@@ -26,6 +26,7 @@ import {
   landingProblem,
   landingProcess,
   landingProof,
+  landingQuizSubtitle,
   landingStations,
   type Testimonial,
 } from "@/content/landing";
@@ -34,8 +35,8 @@ import "@/styles/landing.css";
 
 function CheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
-      <path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -121,7 +122,7 @@ export function LandingPage() {
       </header>
 
       <main id="main">
-        {/* 1. הירו: ההבטחה, ולמי זה מתאים */}
+        {/* 1. הירו: ההבטחה */}
         <section className="lp-hero" id="top" aria-labelledby="lp-title">
           <div className="lp-hero__glow" aria-hidden="true" />
           <div className="container lp-hero__inner">
@@ -131,23 +132,12 @@ export function LandingPage() {
             </h1>
             <p className="lp-hero__text">{landingHero.text}</p>
 
-            <div className="lp-fit">
-              <h2 className="lp-fit__title">{landingFit.title}</h2>
-              <p className="lp-fit__subtitle">{landingFit.subtitle}</p>
-              <CheckList items={landingFit.conditions} />
-            </div>
-
             <div className="lp-hero__actions">
               <CtaBlock source="landing_hero" />
               <a href="#calculator" className="lp-hero__secondary">
                 {landingHero.calculatorLink}
               </a>
             </div>
-            <ol className="lp-hero__rail" aria-hidden="true">
-              {landingStations.stations.map((station, index) => (
-                <li key={station.name} style={{ "--i": index } as CSSProperties} />
-              ))}
-            </ol>
           </div>
         </section>
 
@@ -207,8 +197,22 @@ export function LandingPage() {
           </div>
         </section>
 
+        {/* למי זה מתאים */}
+        <section className="section section--cream lp-fit-section" id="fit" aria-labelledby="lp-fit-title">
+          <div className="container">
+            <div className="lp-fit">
+              <h2 id="lp-fit-title" className="lp-fit__title">
+                {landingFit.title}
+              </h2>
+              <p className="lp-fit__subtitle">{landingFit.subtitle}</p>
+              <CheckList items={landingFit.conditions} />
+              <ConsultLink text={landingFit.consult} source="fit" />
+            </div>
+          </div>
+        </section>
+
         {/* 5. הוכחות */}
-        <section className="section section--cream" id="testimonials" aria-labelledby="lp-proof-title">
+        <section className="section" id="testimonials" aria-labelledby="lp-proof-title">
           <div className="container">
             <WordReveal id="lp-proof-title" text={landingProof.title} />
             <Reveal className="lp-featured">
@@ -288,7 +292,11 @@ export function LandingPage() {
             </Reveal>
             <div className="lp-personal__copy">
               <WordReveal id="lp-personal-title" text={landingPersonal.title} />
-              <p className="lp-personal__text">{landingPersonal.text}</p>
+              {landingPersonal.paragraphs.map((p) => (
+                <p key={p} className="lp-personal__text">
+                  {p}
+                </p>
+              ))}
               <CheckList items={landingPersonal.facts} />
             </div>
           </div>
@@ -298,7 +306,6 @@ export function LandingPage() {
         <section className="section section--cream" id="price" aria-labelledby="lp-price-title">
           <div className="container">
             <WordReveal id="lp-price-title" text={landingPrice.title} />
-            <p className="lp-price__free">{landingPrice.freeNote}</p>
             <div className="lp-price">
               <Reveal className="lp-price__card">
                 <h3 className="lp-price__product">{landingPrice.product}</h3>
@@ -307,6 +314,7 @@ export function LandingPage() {
                 <CheckList items={landingPrice.includes} className="lp-price__list" />
                 <p className="lp-price__not">{landingPrice.notIncluded}</p>
                 <CtaBlock source="landing_price" />
+                <ConsultLink text={landingPrice.consult} source="price" />
               </Reveal>
               <Reveal delay={120} className="lp-price__side">
                 <div className="lp-price__offset">
@@ -326,11 +334,10 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* מגנט הלידים: השאלון מאתר ה-Wellness. התשובות נשלחות ל-Airtable כמו שם (עם כתובת הדף),
-            וכפתור התוצאה מוביל לקביעת שיחת ההתאמה. */}
+        {/* מגנט הלידים: השאלון. התשובות נשלחות ל-Airtable (עם כתובת הדף), וכפתור התוצאה מוביל לרכישת האבחון. */}
         <section className="section section--beige lp-quiz" id="quiz" aria-label={quiz.title}>
           <div className="container">
-            <Quiz resultCta={<LandingCta source="landing_quiz" />} />
+            <Quiz resultCta={<LandingCta source="landing_quiz" />} subtitle={landingQuizSubtitle} />
           </div>
         </section>
 
@@ -365,9 +372,6 @@ export function LandingPage() {
         <div className="container site-footer__brand">
           <Logo href="/#top" inverted compact />
           <p>{landingFooter.signature}</p>
-          <p className="lp-footer__links">
-            <a href={WELLNESS_PATH}>{landingFooter.wellnessLink}</a>
-          </p>
           <details className="site-footer__privacy">
             <summary>{privacy.summary}</summary>
             <p>{privacy.note}</p>

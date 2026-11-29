@@ -1956,3 +1956,66 @@
 .lp .words .word {
   display: inline-block;
 }
+
+/* =====================================================================
+   v4: סימני V במסגרת ירקרקה, קישורי התייעצות, "למי זה מתאים" כסקשן נפרד.
+   ===================================================================== */
+
+.lp .lp-checklist__icon,
+.lp .lp-matrix__check {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--sage) 30%, var(--warm-white));
+  border: 1.5px solid color-mix(in srgb, var(--green) 45%, var(--sage));
+  color: var(--deep-green);
+}
+
+.lp .lp-vlist .lp-checklist__icon,
+.lp .lp-quote__result .lp-checklist__icon {
+  width: 28px;
+  height: 28px;
+}
+
+.lp .lp-matrix__check {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border-color: var(--sage);
+}
+
+.lp .lp-matrix__check svg {
+  width: 22px;
+  height: 22px;
+}
+
+.lp-consult {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 4px;
+  color: var(--green);
+  font-weight: 750;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color 200ms ease;
+}
+
+.lp-consult:hover,
+.lp-consult:focus-visible {
+  color: var(--deep-green);
+}
+
+.lp-price__card .lp-consult {
+  margin-top: 14px;
+  font-size: 0.98rem;
+}
+
+.lp-fit-section .lp-fit {
+  margin: 0 auto;
+}

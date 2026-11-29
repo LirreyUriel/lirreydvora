@@ -61,9 +61,11 @@ function sendAnswers(payload: Record<string, string>) {
 type QuizProps = {
   // כפתור הפעולה במסך התוצאה. בלי ערך: הכפתור הרגיל שמוביל לטופס הפנייה באתר ה-Wellness.
   resultCta?: ReactNode;
+  // תת-הכותרת במסך הפתיחה. בלי ערך: הטקסט מ-quiz.json.
+  subtitle?: string;
 };
 
-export function Quiz({ resultCta }: QuizProps = {}) {
+export function Quiz({ resultCta, subtitle }: QuizProps = {}) {
   const [started, setStarted] = useState(false);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>(emptyAnswers);
@@ -187,7 +189,7 @@ export function Quiz({ resultCta }: QuizProps = {}) {
       <div className="quiz quiz--intro">
         <QuizIllustration />
         <h3 className="quiz__intro-title">{quiz.title}</h3>
-        <p className="quiz__intro-text">{quiz.subtitle}</p>
+        <p className="quiz__intro-text">{subtitle ?? quiz.subtitle}</p>
         <button
           type="button"
           className="btn btn--primary"
