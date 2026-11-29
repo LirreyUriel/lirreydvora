@@ -263,7 +263,7 @@ export function LandingPage() {
                   {p}
                 </p>
               ))}
-              <CheckRows items={landingPersonal.facts} />
+              <CheckRows items={[...landingPersonal.highlights, ...landingPersonal.facts]} />
             </div>
           </div>
         </section>

@@ -3523,3 +3523,13 @@ button.lp-consult {
 .lp .lp-problem__closing {
   font-weight: 400;
 }
+
+/* ---------- FAQ: questions and answers aligned right ---------- */
+
+.lp #faq .lg-accordion__heading,
+.lp #faq .lg-accordion__trigger,
+.lp #faq .lg-accordion__title,
+.lp #faq .faq__answer p {
+  text-align: right;
+  text-align-last: right;
+}
