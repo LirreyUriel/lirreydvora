@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { QUIZ_WEBHOOK_URL } from "@/config";
 import {
   activeQuestions,
@@ -58,14 +58,7 @@ function sendAnswers(payload: Record<string, string>) {
   }).catch(() => undefined);
 }
 
-type QuizProps = {
-  // כפתור הפעולה במסך התוצאה. בלי ערך: הכפתור הרגיל שמוביל לטופס הפנייה באתר ה-Wellness.
-  resultCta?: ReactNode;
-  // תת-הכותרת במסך הפתיחה. בלי ערך: הטקסט מ-quiz.json.
-  subtitle?: string;
-};
-
-export function Quiz({ resultCta, subtitle }: QuizProps = {}) {
+export function Quiz() {
   const [started, setStarted] = useState(false);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>(emptyAnswers);
@@ -179,7 +172,7 @@ export function Quiz({ resultCta, subtitle }: QuizProps = {}) {
   if (result) {
     return (
       <div className="quiz">
-        <QuizResult automations={result} answers={shownAnswers(answers)} headingRef={headingRef} cta={resultCta} />
+        <QuizResult automations={result} answers={shownAnswers(answers)} headingRef={headingRef} />
       </div>
     );
   }
@@ -189,7 +182,7 @@ export function Quiz({ resultCta, subtitle }: QuizProps = {}) {
       <div className="quiz quiz--intro">
         <QuizIllustration />
         <h3 className="quiz__intro-title">{quiz.title}</h3>
-        <p className="quiz__intro-text">{subtitle ?? quiz.subtitle}</p>
+        <p className="quiz__intro-text">{quiz.subtitle}</p>
         <button
           type="button"
           className="btn btn--primary"
@@ -442,10 +435,9 @@ type QuizResultProps = {
   automations: Automation[];
   answers: Answers;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
-  cta?: ReactNode;
 };
 
-function QuizResult({ automations, answers, headingRef, cta }: QuizResultProps) {
+function QuizResult({ automations, answers, headingRef }: QuizResultProps) {
   const phrases = Object.keys(quiz.painPhrases)
     .filter((pain) => answers.pains.includes(pain))
     .map((pain) => quiz.painPhrases[pain]);
@@ -498,7 +490,7 @@ function QuizResult({ automations, answers, headingRef, cta }: QuizResultProps) 
       ) : null}
 
       <div className="quiz__cta">
-        {cta ?? <CtaButton source="quiz_result">{quiz.result.cta}</CtaButton>}
+        <CtaButton source="quiz_result">{quiz.result.cta}</CtaButton>
       </div>
     </div>
   );

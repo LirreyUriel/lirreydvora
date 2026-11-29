@@ -9,8 +9,9 @@ import { StationsRail } from "@/components/landing/StationsRail";
 import { Calculator } from "@/components/landing/Calculator";
 import { StickyCta } from "@/components/landing/StickyCta";
 import { ConsultLink } from "@/components/landing/ConsultLink";
-import { Quiz } from "@/components/Quiz";
-import { quiz } from "@/content/quiz";
+import { ConsultForm } from "@/components/landing/ConsultForm";
+import { ProofCarousel } from "@/components/landing/ProofCarousel";
+import { OutcomeVisualBox, OutcomeIcon } from "@/components/landing/OutcomeVisuals";
 import { privacy } from "@/content/site";
 import {
   CTA_DETAILS,
@@ -26,9 +27,7 @@ import {
   landingProblem,
   landingProcess,
   landingProof,
-  landingQuizSubtitle,
   landingStations,
-  type Testimonial,
 } from "@/content/landing";
 import type { CSSProperties } from "react";
 import "@/styles/landing.css";
@@ -41,7 +40,23 @@ function CheckIcon() {
   );
 }
 
-// רשימה עם סימני V.
+// רשימת V בתוך מסגרת: שורות מופרדות בקו, עם V מודגש בעיגול מנטה (כמו בעיצוב שנשלח).
+function CheckRows({ items }: { items: string[] }) {
+  return (
+    <ul className="lp-rows">
+      {items.map((item) => (
+        <li key={item}>
+          <span className="lp-rows__check">
+            <CheckIcon />
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// רשימת V פשוטה (במחיר).
 function CheckList({ items, className = "" }: { items: string[]; className?: string }) {
   return (
     <ul className={`lp-vlist ${className}`.trim()}>
@@ -57,38 +72,23 @@ function CheckList({ items, className = "" }: { items: string[]; className?: str
   );
 }
 
-// כפתור הפעולה עם השורה שמתחתיו.
-function CtaBlock({ source, onDark = false }: { source: Parameters<typeof LandingCta>[0]["source"]; onDark?: boolean }) {
+// כפתור הפעולה והשורה שמלווה אותו. בהירו השורה מעל הכפתור.
+function CtaBlock({
+  source,
+  onDark = false,
+  detailsFirst = false,
+}: {
+  source: Parameters<typeof LandingCta>[0]["source"];
+  onDark?: boolean;
+  detailsFirst?: boolean;
+}) {
+  const details = <p className={`lp-micro${onDark ? " lp-micro--on-dark" : ""}`}>{CTA_DETAILS}</p>;
   return (
-    <div className="lp-cta-block">
+    <div className={`lp-cta-block${detailsFirst ? " lp-cta-block--details-first" : ""}`}>
+      {detailsFirst ? details : null}
       <LandingCta source={source} variant={onDark ? "on-dark" : "primary"} />
-      <p className={`lp-micro${onDark ? " lp-micro--on-dark" : ""}`}>{CTA_DETAILS}</p>
+      {detailsFirst ? null : details}
     </div>
-  );
-}
-
-function QuoteCard({ quote, featured = false }: { quote: Testimonial; featured?: boolean }) {
-  return (
-    <figure className={`lp-quote${featured ? " lp-quote--featured" : ""}`}>
-      <figcaption className="lp-quote__who">
-        <strong>{quote.name}</strong>
-        {quote.business ? <span>{quote.business}</span> : null}
-      </figcaption>
-      {quote.result ? (
-        <p className="lp-quote__result">
-          <span className="lp-checklist__icon">
-            <CheckIcon />
-          </span>
-          <span>{quote.result}</span>
-        </p>
-      ) : null}
-      <blockquote>
-        <span className="lp-quote__mark" aria-hidden="true">
-          ”
-        </span>
-        <p>{quote.text}</p>
-      </blockquote>
-    </figure>
   );
 }
 
@@ -113,6 +113,8 @@ const faqItems = landingFaq.items.map((item, index) => ({
 }));
 
 export function LandingPage() {
+  const [flagship, ...restOutcomes] = landingOutcomes.items;
+
   return (
     <div className="lp">
       <header className="lp-top">
@@ -122,7 +124,7 @@ export function LandingPage() {
       </header>
 
       <main id="main">
-        {/* 1. הירו: ההבטחה */}
+        {/* 1. הירו */}
         <section className="lp-hero" id="top" aria-labelledby="lp-title">
           <div className="lp-hero__glow" aria-hidden="true" />
           <div className="container lp-hero__inner">
@@ -130,10 +132,11 @@ export function LandingPage() {
             <h1 id="lp-title" className="lp-hero__title">
               <Rich text={landingHero.title} />
             </h1>
+            <p className="lp-hero__subtitle">{landingHero.subtitle}</p>
             <p className="lp-hero__text">{landingHero.text}</p>
 
             <div className="lp-hero__actions">
-              <CtaBlock source="landing_hero" />
+              <CtaBlock source="landing_hero" detailsFirst />
               <a href="#calculator" className="lp-hero__secondary">
                 {landingHero.calculatorLink}
               </a>
@@ -141,7 +144,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 2. הזדהות עם הבעיה: טקסט רציף */}
+        {/* 2. הבעיה */}
         <section className="section lp-problem" aria-labelledby="lp-problem-title">
           <div className="container lp-narrow">
             <WordReveal id="lp-problem-title" text={landingProblem.title} />
@@ -159,12 +162,11 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 3. שיטת המסילה */}
+        {/* 3. איך השיטה עובדת */}
         <section className="section section--cream lp-stations" id="stations" aria-labelledby="lp-stations-title">
           <div className="container">
             <WordReveal id="lp-stations-title" text={landingStations.title} className="measure-wide" />
             <p className="lp-lead lp-lead--muted">{landingStations.intro}</p>
-            <p className="lp-statement lp-stations__lead">{landingStations.lead}</p>
             <StationsRail />
             <Reveal>
               <p className="lp-callout">{landingStations.callout}</p>
@@ -172,32 +174,35 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 4. מה מקבלים: מטריצה 2×2 */}
+        {/* 4. מה מקבלים: כרטיס דגל רחב ושלושה כרטיסים מתחתיו, וכל אחד עם המחשה קטנה */}
         <section className="section lp-outcomes" aria-labelledby="lp-outcomes-title">
           <div className="container">
             <WordReveal id="lp-outcomes-title" text={landingOutcomes.title} />
-            <ul className="lp-matrix">
-              {landingOutcomes.items.map((item, index) => (
-                <li key={item.title}>
-                  <Reveal delay={index * 80} className="lp-matrix__cell">
-                    <span className="lp-matrix__check">
-                      <CheckIcon />
-                    </span>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                  </Reveal>
-                </li>
+            <div className="lp-bento">
+              <Reveal className="lp-bento__card lp-bento__card--wide">
+                <OutcomeIcon visual={flagship.visual} />
+                <h3>{flagship.title}</h3>
+                <p>{flagship.text}</p>
+                <OutcomeVisualBox item={flagship} />
+              </Reveal>
+              {restOutcomes.map((item, index) => (
+                <Reveal key={item.title} delay={(index + 1) * 80} className="lp-bento__card">
+                  <OutcomeIcon visual={item.visual} />
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  <OutcomeVisualBox item={item} />
+                </Reveal>
               ))}
-            </ul>
-            <Reveal className="lp-outcomes__next">
+            </div>
+            <Reveal className="lp-next">
+              <span className="lp-next__badge">{landingOutcomes.next.badge}</span>
               <h3>{landingOutcomes.next.title}</h3>
-              <p className="lp-outcomes__next-lead">{landingOutcomes.next.lead}</p>
               <p>{landingOutcomes.next.text}</p>
             </Reveal>
           </div>
         </section>
 
-        {/* למי זה מתאים */}
+        {/* 5. למי זה מתאים */}
         <section className="section section--cream lp-fit-section" id="fit" aria-labelledby="lp-fit-title">
           <div className="container">
             <div className="lp-fit">
@@ -205,40 +210,22 @@ export function LandingPage() {
                 {landingFit.title}
               </h2>
               <p className="lp-fit__subtitle">{landingFit.subtitle}</p>
-              <CheckList items={landingFit.conditions} />
-              <ConsultLink text={landingFit.consult} source="fit" />
+              <CheckRows items={landingFit.conditions} />
+              <ConsultForm linkText={landingFit.consult} source="fit" />
             </div>
           </div>
         </section>
 
-        {/* 5. הוכחות */}
+        {/* 6. הוכחות: קרוסלת צילומי מסך */}
         <section className="section" id="testimonials" aria-labelledby="lp-proof-title">
           <div className="container">
             <WordReveal id="lp-proof-title" text={landingProof.title} />
-            <Reveal className="lp-featured">
-              <QuoteCard quote={landingProof.featured} featured />
-            </Reveal>
-            <div className="lp-quotes">
-              {landingProof.quotes.map((quote, index) => (
-                <Reveal key={quote.name} delay={index * 90}>
-                  <QuoteCard quote={quote} />
-                </Reveal>
-              ))}
-            </div>
-            <ul className="lp-gallery">
-              {landingProof.screenshots.map((shot, index) => (
-                <li key={shot.src}>
-                  <Reveal delay={index * 70}>
-                    <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
+            <ProofCarousel />
           </div>
         </section>
 
-        {/* 6. איך זה עובד */}
-        <section className="section" id="process" aria-labelledby="lp-process-title">
+        {/* 7. איך זה עובד */}
+        <section className="section section--cream" id="process" aria-labelledby="lp-process-title">
           <div className="container">
             <WordReveal id="lp-process-title" text={landingProcess.title} />
             <ol className="lp-timeline">
@@ -260,8 +247,8 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 7. המחשבון */}
-        <section className="section section--cream lp-calc-section" id="calculator" aria-labelledby="lp-calc-title">
+        {/* 8. המחשבון */}
+        <section className="section lp-calc-section" id="calculator" aria-labelledby="lp-calc-title">
           <div className="container lp-narrow">
             <WordReveal id="lp-calc-title" text={landingCalculator.title} />
             <p className="lp-lead lp-lead--muted">{landingCalculator.intro}</p>
@@ -275,8 +262,8 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 8. מי אני */}
-        <section className="section" id="about" aria-labelledby="lp-personal-title">
+        {/* 9. מי אני */}
+        <section className="section section--cream" id="about" aria-labelledby="lp-personal-title">
           <div className="container lp-personal">
             <Reveal className="lp-personal__photo">
               <img
@@ -297,13 +284,13 @@ export function LandingPage() {
                   {p}
                 </p>
               ))}
-              <CheckList items={landingPersonal.facts} />
+              <CheckRows items={landingPersonal.facts} />
             </div>
           </div>
         </section>
 
-        {/* 9. ההשקעה */}
-        <section className="section section--cream" id="price" aria-labelledby="lp-price-title">
+        {/* 10. ההשקעה */}
+        <section className="section" id="price" aria-labelledby="lp-price-title">
           <div className="container">
             <WordReveal id="lp-price-title" text={landingPrice.title} />
             <div className="lp-price">
@@ -334,15 +321,8 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* מגנט הלידים: השאלון. התשובות נשלחות ל-Airtable (עם כתובת הדף), וכפתור התוצאה מוביל לרכישת האבחון. */}
-        <section className="section section--beige lp-quiz" id="quiz" aria-label={quiz.title}>
-          <div className="container">
-            <Quiz resultCta={<LandingCta source="landing_quiz" />} subtitle={landingQuizSubtitle} />
-          </div>
-        </section>
-
-        {/* 10. שאלות נפוצות */}
-        <section className="section" id="faq" aria-labelledby="lp-faq-title">
+        {/* 11. שאלות נפוצות */}
+        <section className="section section--cream" id="faq" aria-labelledby="lp-faq-title">
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
@@ -357,7 +337,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 11. CTA סופי */}
+        {/* 12. CTA סופי */}
         <section className="final-cta lp-final" id="final-cta" aria-labelledby="lp-final-title">
           <div className="container">
             <h2 id="lp-final-title">{landingFinal.title}</h2>
@@ -367,7 +347,7 @@ export function LandingPage() {
         </section>
       </main>
 
-      {/* 12. פוטר */}
+      {/* 13. פוטר */}
       <footer className="site-footer lp-footer" id="footer">
         <div className="container site-footer__brand">
           <Logo href="/#top" inverted compact />
