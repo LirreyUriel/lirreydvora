@@ -95,7 +95,6 @@ function OfferCard() {
       <div className="lp-included__price">
         <p className="lp-price__amount">{landingOffer.price}</p>
         <LandingCta source="landing_price" />
-        <p className="lp-included__micro">{landingOffer.micro}</p>
         <p className="lp-spots">
           <span className="lp-spots__dot" aria-hidden="true" />
           <span>{CTA_DETAILS}</span>
@@ -234,7 +233,6 @@ export function LandingPage() {
               <OfferCard />
             </Reveal>
             <Reveal className="lp-build">
-              <span className="lp-build__badge">{landingOffer.build.badge}</span>
               <h3 className="lp-build__title">{landingOffer.build.title}</h3>
               <p className="lp-build__highlight">{landingOffer.build.highlight}</p>
               <p className="lp-build__text">{landingOffer.build.text}</p>

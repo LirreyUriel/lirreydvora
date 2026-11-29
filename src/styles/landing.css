@@ -3517,3 +3517,9 @@ button.lp-consult {
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
+
+/* רשימת הכאבים ופסקת הסיום בטקסט רגיל, בלי הדגשה. */
+.lp .lp-pains li,
+.lp .lp-problem__closing {
+  font-weight: 400;
+}
