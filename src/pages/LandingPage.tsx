@@ -8,8 +8,7 @@ import { LandingCta } from "@/components/landing/LandingCta";
 import { StationsRail } from "@/components/landing/StationsRail";
 import { Calculator } from "@/components/landing/Calculator";
 import { StickyCta } from "@/components/landing/StickyCta";
-import { ConsultLink } from "@/components/landing/ConsultLink";
-import { ConsultForm } from "@/components/landing/ConsultForm";
+import { WhatsAppAsk } from "@/components/landing/WhatsAppAsk";
 import { ProofCarousel } from "@/components/landing/ProofCarousel";
 import { privacy } from "@/content/site";
 import {
@@ -101,7 +100,6 @@ function OfferCard() {
           <span className="lp-spots__dot" aria-hidden="true" />
           <span>{CTA_DETAILS}</span>
         </p>
-        <ConsultLink text={landingOffer.consult} source="price" />
       </div>
     </div>
   );
@@ -226,7 +224,7 @@ export function LandingPage() {
               <WordReveal id="lp-fit-title" text={landingFit.title} />
               <p className="lp-fit__subtitle">{landingFit.subtitle}</p>
               <CheckRows items={landingFit.conditions} />
-              <ConsultForm linkText={landingFit.consult} source="fit" />
+              <WhatsAppAsk question={landingFit.consult} source="fit" />
             </div>
           </div>
         </section>
@@ -238,6 +236,7 @@ export function LandingPage() {
             <Reveal className="lp-offer">
               <OfferCard />
             </Reveal>
+            <WhatsAppAsk question={landingOffer.consult} source="price" />
             <Reveal className="lp-build">
               <span className="lp-build__badge">{landingOffer.build.badge}</span>
               <h3 className="lp-build__title">{landingOffer.build.title}</h3>
