@@ -26,6 +26,7 @@ import {
   landingProcess,
   landingProof,
   landingStations,
+  landingTagline,
 } from "@/content/landing";
 import type { CSSProperties } from "react";
 import "@/styles/landing.css";
@@ -137,6 +138,7 @@ export function LandingPage() {
       <header className="lp-top">
         <div className="lp-top__inner">
           <Logo href="/#top" compact />
+          <span className="lp-top__tagline">{landingTagline}</span>
         </div>
       </header>
 
@@ -145,7 +147,6 @@ export function LandingPage() {
         <section className="lp-hero" id="top" aria-labelledby="lp-title">
           <div className="lp-hero__glow" aria-hidden="true" />
           <div className="container lp-hero__inner">
-            <p className="eyebrow lp-hero__eyebrow">{landingHero.eyebrow}</p>
             <h1 id="lp-title" className="lp-hero__title">
               {landingHero.title}
             </h1>
@@ -157,7 +158,6 @@ export function LandingPage() {
                 </span>
               ))}
             </p>
-            <p className="lp-hero__text">{landingHero.text}</p>
 
             <div className="lp-hero__actions">
               <CtaBlock source="landing_hero" />
@@ -223,7 +223,7 @@ export function LandingPage() {
         </section>
 
         {/* 5. המחשבון */}
-        <section className="section lp-calc-section" id="calculator" aria-labelledby="lp-calc-title">
+        <section className="section section--cream lp-calc-section" id="calculator" aria-labelledby="lp-calc-title">
           <div className="container lp-narrow">
             <WordReveal id="lp-calc-title" text={landingCalculator.title} />
             <p className="lp-lead lp-lead--muted">{landingCalculator.intro}</p>
@@ -238,7 +238,7 @@ export function LandingPage() {
         </section>
 
         {/* 6. מי אני */}
-        <section className="section section--cream" id="about" aria-labelledby="lp-personal-title">
+        <section className="section" id="about" aria-labelledby="lp-personal-title">
           <div className="container lp-personal">
             <Reveal className="lp-personal__photo">
               <img
@@ -265,12 +265,10 @@ export function LandingPage() {
         </section>
 
         {/* 7. למי זה מתאים */}
-        <section className="section lp-fit-section" id="fit" aria-labelledby="lp-fit-title">
+        <section className="section section--cream lp-fit-section" id="fit" aria-labelledby="lp-fit-title">
           <div className="container">
             <div className="lp-fit">
-              <h2 id="lp-fit-title" className="lp-fit__title">
-                {landingFit.title}
-              </h2>
+              <WordReveal id="lp-fit-title" text={landingFit.title} />
               <p className="lp-fit__subtitle">{landingFit.subtitle}</p>
               <CheckRows items={landingFit.conditions} />
               <ConsultForm linkText={landingFit.consult} source="fit" />
@@ -279,25 +277,26 @@ export function LandingPage() {
         </section>
 
         {/* 8. ההשקעה: מה כלול, המחיר והכפתור */}
-        <section className="section section--cream" id="price" aria-labelledby="lp-price-title">
+        <section className="section" id="price" aria-labelledby="lp-price-title">
           <div className="container">
             <WordReveal id="lp-price-title" text={landingOffer.title} />
             <Reveal className="lp-offer">
               <OfferCard />
             </Reveal>
-            <div className="lp-offer__notes">
-              {landingOffer.notes.map((note, index) => (
-                <Reveal key={note.title} delay={index * 80} className="lp-price__note">
-                  <h3>{note.title}</h3>
-                  <p>{note.text}</p>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal className="lp-build">
+              <span className="lp-build__badge">{landingOffer.build.badge}</span>
+              <h3 className="lp-build__title">{landingOffer.build.title}</h3>
+              <p className="lp-build__text">{landingOffer.build.text}</p>
+              <p className="lp-build__price">
+                <s className="lp-build__old">{landingOffer.build.oldPrice}</s>
+                <span className="lp-build__free">{landingOffer.build.free}</span>
+              </p>
+            </Reveal>
           </div>
         </section>
 
         {/* 9. שאלות נפוצות */}
-        <section className="section" id="faq" aria-labelledby="lp-faq-title">
+        <section className="section section--cream" id="faq" aria-labelledby="lp-faq-title">
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
@@ -317,7 +316,7 @@ export function LandingPage() {
           <div className="container">
             <h2 id="lp-final-title">{landingFinal.title}</h2>
             <p className="final-cta__text">{landingFinal.text}</p>
-            <CtaBlock source="landing_final" onDark />
+            <CtaBlock source="landing_final" onDark spots={false} />
           </div>
         </section>
       </main>
