@@ -9,7 +9,6 @@ import { StationsRail } from "@/components/landing/StationsRail";
 import { Calculator } from "@/components/landing/Calculator";
 import { StickyCta } from "@/components/landing/StickyCta";
 import { WhatsAppAsk } from "@/components/landing/WhatsAppAsk";
-import { CheckoutModal } from "@/components/landing/CheckoutModal";
 import { ProofCarousel } from "@/components/landing/ProofCarousel";
 import { privacy } from "@/content/site";
 import {
@@ -305,7 +304,6 @@ export function LandingPage() {
       </footer>
 
       <StickyCta />
-      <CheckoutModal />
     </div>
   );
 }
