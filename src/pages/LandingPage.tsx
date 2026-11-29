@@ -55,22 +55,6 @@ function QuoteCard({ quote, compact = false }: { quote: Testimonial; compact?: b
         <strong>{quote.name}</strong>
         {quote.business ? <span>{quote.business}</span> : null}
       </figcaption>
-      {quote.before || quote.after ? (
-        <dl className="lp-quote__change">
-          {quote.before ? (
-            <div>
-              <dt>{landingProof.beforeLabel}</dt>
-              <dd>{quote.before}</dd>
-            </div>
-          ) : null}
-          {quote.after ? (
-            <div>
-              <dt>{landingProof.afterLabel}</dt>
-              <dd>{quote.after}</dd>
-            </div>
-          ) : null}
-        </dl>
-      ) : null}
       <blockquote>
         <span className="lp-quote__mark" aria-hidden="true">
           ”
@@ -330,12 +314,6 @@ export function LandingPage() {
                     <span>{fact}</span>
                   </li>
                 ))}
-                <li>
-                  <span className="lp-checklist__icon">
-                    <CheckIcon />
-                  </span>
-                  <a href={landingPersonal.projects.href}>{landingPersonal.projects.text}</a>
-                </li>
               </ul>
               <div className="lp-prose">
                 {landingPersonal.paragraphs.map((p) => (
