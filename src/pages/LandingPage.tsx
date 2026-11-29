@@ -11,7 +11,6 @@ import { StickyCta } from "@/components/landing/StickyCta";
 import { ConsultLink } from "@/components/landing/ConsultLink";
 import { ConsultForm } from "@/components/landing/ConsultForm";
 import { ProofCarousel } from "@/components/landing/ProofCarousel";
-import { OutcomeVisualBox, OutcomeIcon } from "@/components/landing/OutcomeVisuals";
 import { privacy } from "@/content/site";
 import {
   CTA_DETAILS,
@@ -72,22 +71,43 @@ function CheckList({ items, className = "" }: { items: string[]; className?: str
   );
 }
 
-// כפתור הפעולה והשורה שמלווה אותו. בהירו השורה מעל הכפתור.
-function CtaBlock({
-  source,
-  onDark = false,
-  detailsFirst = false,
-}: {
-  source: Parameters<typeof LandingCta>[0]["source"];
-  onDark?: boolean;
-  detailsFirst?: boolean;
-}) {
-  const details = <p className={`lp-micro${onDark ? " lp-micro--on-dark" : ""}`}>{CTA_DETAILS}</p>;
+// כפתור הפעולה, ומתחתיו השורה על דצמבר בעיצוב מודגש.
+function CtaBlock({ source, onDark = false }: { source: Parameters<typeof LandingCta>[0]["source"]; onDark?: boolean }) {
   return (
-    <div className={`lp-cta-block${detailsFirst ? " lp-cta-block--details-first" : ""}`}>
-      {detailsFirst ? details : null}
+    <div className="lp-cta-block">
       <LandingCta source={source} variant={onDark ? "on-dark" : "primary"} />
-      {detailsFirst ? null : details}
+      <p className={`lp-spots${onDark ? " lp-spots--on-dark" : ""}`}>
+        <span className="lp-spots__dot" aria-hidden="true" />
+        <span>{CTA_DETAILS}</span>
+      </p>
+    </div>
+  );
+}
+
+// כרטיס בסגנון "מה כלול": כותרת, ושורות עם V, כותרת מודגשת, הסבר ותווית בצד (כלול / אופציונלי).
+function IncludedCard() {
+  const rows = [
+    ...landingOutcomes.items.map((item) => ({ ...item, tag: landingOutcomes.included, optional: false })),
+    { ...landingOutcomes.next, tag: landingOutcomes.optional, optional: true },
+  ];
+  return (
+    <div className="lp-included">
+      <h2 id="lp-outcomes-title" className="lp-included__title">
+        {landingOutcomes.title}
+      </h2>
+      <ul className="lp-included__list">
+        {rows.map((row) => (
+          <li key={row.title} className={row.optional ? "is-optional" : undefined}>
+            <span className="lp-included__check">
+              <CheckIcon />
+            </span>
+            <p className="lp-included__body">
+              <strong>{row.title}</strong> {row.text}
+            </p>
+            <span className="lp-included__tag">{row.tag}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -113,8 +133,6 @@ const faqItems = landingFaq.items.map((item, index) => ({
 }));
 
 export function LandingPage() {
-  const [flagship, ...restOutcomes] = landingOutcomes.items;
-
   return (
     <div className="lp">
       <header className="lp-top">
@@ -130,16 +148,17 @@ export function LandingPage() {
           <div className="container lp-hero__inner">
             <p className="eyebrow lp-hero__eyebrow">{landingHero.eyebrow}</p>
             <h1 id="lp-title" className="lp-hero__title">
-              <Rich text={landingHero.title} />
+              {landingHero.titleLines.map((line, index) => (
+                <span key={line} className="lp-hero__line">
+                  {index > 0 ? " " : null}
+                  {line}
+                </span>
+              ))}
             </h1>
             <p className="lp-hero__subtitle">{landingHero.subtitle}</p>
-            <p className="lp-hero__text">{landingHero.text}</p>
 
             <div className="lp-hero__actions">
-              <CtaBlock source="landing_hero" detailsFirst />
-              <a href="#calculator" className="lp-hero__secondary">
-                {landingHero.calculatorLink}
-              </a>
+              <CtaBlock source="landing_hero" />
             </div>
           </div>
         </section>
@@ -162,7 +181,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 3. איך השיטה עובדת */}
+        {/* 3. איך עולים על המסילה */}
         <section className="section section--cream lp-stations" id="stations" aria-labelledby="lp-stations-title">
           <div className="container">
             <WordReveal id="lp-stations-title" text={landingStations.title} className="measure-wide" />
@@ -174,30 +193,11 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 4. מה מקבלים: כרטיס דגל רחב ושלושה כרטיסים מתחתיו, וכל אחד עם המחשה קטנה */}
+        {/* 4. מה מקבלים: כרטיס "מה כלול" */}
         <section className="section lp-outcomes" aria-labelledby="lp-outcomes-title">
           <div className="container">
-            <WordReveal id="lp-outcomes-title" text={landingOutcomes.title} />
-            <div className="lp-bento">
-              <Reveal className="lp-bento__card lp-bento__card--wide">
-                <OutcomeIcon visual={flagship.visual} />
-                <h3>{flagship.title}</h3>
-                <p>{flagship.text}</p>
-                <OutcomeVisualBox item={flagship} />
-              </Reveal>
-              {restOutcomes.map((item, index) => (
-                <Reveal key={item.title} delay={(index + 1) * 80} className="lp-bento__card">
-                  <OutcomeIcon visual={item.visual} />
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                  <OutcomeVisualBox item={item} />
-                </Reveal>
-              ))}
-            </div>
-            <Reveal className="lp-next">
-              <span className="lp-next__badge">{landingOutcomes.next.badge}</span>
-              <h3>{landingOutcomes.next.title}</h3>
-              <p>{landingOutcomes.next.text}</p>
+            <Reveal>
+              <IncludedCard />
             </Reveal>
           </div>
         </section>
