@@ -13,6 +13,8 @@ export type CtaSource =
   | "landing_mid"
   | "landing_price"
   | "landing_final"
+  | "landing_proof"
+  | "landing_faq"
   | "landing_sticky";
 
 // הקישורים לוואטסאפ: הכפתור הצף, הטלפון בפוטר, והקישור שמופיע בטופס רק אם השליחה נכשלה.

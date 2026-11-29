@@ -10,6 +10,10 @@ import { Calculator } from "@/components/landing/Calculator";
 import { StickyCta } from "@/components/landing/StickyCta";
 import { WhatsAppAsk } from "@/components/landing/WhatsAppAsk";
 import { ProofCarousel } from "@/components/landing/ProofCarousel";
+import { SideNav } from "@/components/landing/SideNav";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { whatsappUrl } from "@/config";
+import { track } from "@/analytics";
 import { privacy } from "@/content/site";
 import {
   CTA_DETAILS,
@@ -17,6 +21,7 @@ import {
   landingFaq,
   landingFit,
   landingFooter,
+  landingNav,
   landingHero,
   landingOffer,
   landingPersonal,
@@ -24,6 +29,7 @@ import {
   landingProof,
   landingStations,
   landingTagline,
+  WHATSAPP_ASK,
 } from "@/content/landing";
 import "@/styles/landing.css";
 
@@ -158,7 +164,7 @@ export function LandingPage() {
         </section>
 
         {/* 2. הבעיה */}
-        <section className="section lp-problem" aria-labelledby="lp-problem-title">
+        <section className="section lp-problem" id="problem" aria-labelledby="lp-problem-title">
           <div className="container lp-narrow">
             <h2 id="lp-problem-title" className="lp-problem__title">
               {landingProblem.titleLines.map((line, index) => (
@@ -174,9 +180,11 @@ export function LandingPage() {
                   <Rich text={line} />
                 </p>
               ))}
-              <ul className="lp-pains">
+              <ul className="lp-pain-boxes">
                 {landingProblem.pains.map((pain) => (
-                  <li key={pain}>{pain}</li>
+                  <li key={pain} className="lp-pain-box">
+                    {pain}
+                  </li>
                 ))}
               </ul>
               <p className="lp-problem__closing">{landingProblem.closing}</p>
@@ -198,6 +206,9 @@ export function LandingPage() {
           <div className="container">
             <WordReveal id="lp-proof-title" text={landingProof.title} />
             <ProofCarousel />
+            <div className="lp-section-cta">
+              <CtaBlock source="landing_proof" />
+            </div>
           </div>
         </section>
 
@@ -263,7 +274,8 @@ export function LandingPage() {
                   {p}
                 </p>
               ))}
-              <CheckRows items={[...landingPersonal.highlights, ...landingPersonal.facts]} />
+              <CheckRows items={landingPersonal.highlights} />
+              <p className="lp-join">{landingPersonal.join}</p>
             </div>
           </div>
         </section>
@@ -279,6 +291,19 @@ export function LandingPage() {
               <WordReveal id="lp-faq-title" text={landingFaq.title} />
               <div className="faq__glass-stage">
                 <LiquidGlassAccordion items={faqItems} defaultOpen={["lq1"]} />
+              </div>
+              <div className="lp-section-cta">
+                <CtaBlock source="landing_faq" />
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="lp-wa-link"
+                  onClick={() => track("whatsapp_click", { source: "landing_faq" })}
+                >
+                  <WhatsAppIcon />
+                  <span>{WHATSAPP_ASK}</span>
+                </a>
               </div>
             </div>
           </div>
@@ -302,6 +327,7 @@ export function LandingPage() {
       </footer>
 
       <StickyCta />
+      <SideNav label={landingNav.label} items={landingNav.items} />
     </div>
   );
 }

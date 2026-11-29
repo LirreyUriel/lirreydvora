@@ -3533,3 +3533,215 @@ button.lp-consult {
   text-align: right;
   text-align-last: right;
 }
+
+/* ---------- Problem: the four pains in white boxes, alternating right / left ---------- */
+
+.lp .lp-pain-boxes {
+  margin: 22px auto 0;
+  padding: 0;
+  max-width: 44rem;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.lp .lp-pain-box {
+  width: min(100%, 30rem);
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #e2e5e1;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: start;
+  text-align-last: auto;
+}
+
+/* RTL: start = ימין, end = שמאל */
+.lp .lp-pain-box:nth-child(odd) {
+  justify-self: start;
+  border-inline-start: 4px solid var(--gold);
+}
+
+.lp .lp-pain-box:nth-child(even) {
+  justify-self: end;
+  border-inline-end: 4px solid var(--gold);
+}
+
+@media (max-width: 767px) {
+  .lp .lp-pain-box {
+    width: 88%;
+  }
+}
+
+/* ---------- CTA after testimonials and after FAQ ---------- */
+
+.lp .lp-section-cta {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.lp .lp-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #12813f;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.lp .lp-wa-link svg {
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+}
+
+/* ---------- About: separate box under the list ---------- */
+
+.lp .lp-join {
+  margin: 22px 0 0;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--sage) 34%, var(--warm-white));
+  border: 2px solid color-mix(in srgb, var(--green) 45%, var(--sage));
+  color: var(--deep-green);
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-weight: 750;
+  line-height: 1.45;
+  text-align: center;
+  text-align-last: center;
+}
+
+/* ---------- Side scroll menu (desktop only) ---------- */
+
+.lp-sidenav {
+  display: none;
+}
+
+@media (min-width: 1280px) and (hover: hover) {
+  .lp-sidenav {
+    position: fixed;
+    top: 50%;
+    left: 22px;
+    z-index: 40;
+    display: block;
+    transform: translateY(-50%);
+    direction: ltr;
+  }
+
+  .lp-sidenav ol {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+
+  .lp-sidenav__track {
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    left: 13px;
+    width: 2px;
+    border-radius: 2px;
+    background: rgba(23, 37, 34, 0.12);
+    overflow: hidden;
+  }
+
+  .lp-sidenav__fill {
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform-origin: top;
+    transition: transform 120ms linear;
+  }
+
+  .lp-sidenav__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    color: var(--muted-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .lp-sidenav__dot {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--warm-white);
+    border: 2px solid rgba(23, 37, 34, 0.25);
+    transition:
+      transform 200ms ease,
+      background 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .lp-sidenav__link.is-done .lp-sidenav__dot {
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .lp-sidenav__link.is-active .lp-sidenav__dot {
+    background: var(--deep-green);
+    border-color: var(--deep-green);
+    transform: scale(1.35);
+  }
+
+  .lp-sidenav__label {
+    direction: rtl;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(252, 251, 248, 0.92);
+    box-shadow: 0 4px 14px rgba(23, 37, 34, 0.08);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-6px);
+    pointer-events: none;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .lp-sidenav__link.is-active .lp-sidenav__label {
+    color: var(--deep-green);
+  }
+
+  .lp-sidenav__link.is-active .lp-sidenav__label,
+  .lp-sidenav:hover .lp-sidenav__label,
+  .lp-sidenav__link:focus-visible .lp-sidenav__label {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .lp-sidenav__link:hover {
+    color: var(--deep-green);
+  }
+
+  .lp-sidenav__link:hover .lp-sidenav__dot {
+    border-color: var(--deep-green);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-sidenav__fill,
+  .lp-sidenav__dot,
+  .lp-sidenav__label {
+    transition: none;
+  }
+}
