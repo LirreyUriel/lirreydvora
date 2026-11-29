@@ -3064,3 +3064,111 @@ button.lp-consult {
     font-size: clamp(2.3rem, 10.5vw, 2.9rem);
   }
 }
+
+/* =====================================================================
+   v8: הצעה מאוחדת, "איך זה עובד" בתוך המסילה, כפתורים אחידים, שורת דצמבר בשורה אחת.
+   ===================================================================== */
+
+/* ---------- Offer card ---------- */
+
+.lp-offer {
+  margin-top: 30px;
+}
+
+.lp .lp-included__title {
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+}
+
+.lp .lp-included__intro {
+  margin-top: 6px;
+  color: var(--lp-muted);
+  font-size: 1.05rem;
+}
+
+.lp-included__price {
+  margin-top: 8px;
+  padding: 24px 0 18px;
+  border-top: 1px dashed color-mix(in srgb, var(--deep-green) 25%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lp .lp-included__price .lp-price__amount {
+  margin: 0 0 18px;
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp-included__price .btn {
+  width: min(100%, 420px);
+}
+
+.lp-offer__notes {
+  margin: 20px auto 0;
+  max-width: 56rem;
+  display: grid;
+  gap: 14px;
+}
+
+.lp-offer__notes > .reveal {
+  height: 100%;
+}
+
+@media (min-width: 900px) {
+  .lp-offer__notes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- "How it works" inside the rail section ---------- */
+
+.lp-process {
+  margin: 56px auto 0;
+  max-width: 64rem;
+}
+
+.lp .lp-process__title {
+  color: var(--deep-green);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+}
+
+.lp-process .lp-timeline {
+  margin-top: 26px !important;
+}
+
+.lp-timeline__step h4 {
+  margin: 0;
+  color: var(--deep-green);
+  font-size: 1.15rem;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+/* ---------- Every "אני בפנים" button uses the same font ---------- */
+
+.lp .lp-cta-block .btn,
+.lp .lp-hero .btn,
+.lp .lp-sticky .btn {
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+}
+
+/* ---------- December badge: smaller, one line on desktop ---------- */
+
+.lp .lp-spots {
+  max-width: none;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+}
+
+@media (min-width: 768px) {
+  .lp .lp-spots {
+    white-space: nowrap;
+  }
+}
+
+.lp .lp-included h3.lp-included__title {
+  text-align: start;
+  text-align-last: auto;
+}
