@@ -280,7 +280,6 @@ export function LandingPage() {
         {/* 8. הוכחות חברתיות */}
         <section className="section" id="testimonials" aria-labelledby="lp-proof-title">
           <div className="container">
-            {/* TODO: כותרת הסקשן ממתינה לאישור */}
             <WordReveal id="lp-proof-title" text={landingProof.title} />
             <div className="lp-quotes">
               {landingProof.quotes.map((quote, index) => (

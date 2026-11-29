@@ -180,7 +180,7 @@ export type Testimonial = { name: string; text: string };
 
 // ההמלצות מתוך התיקייה socialproofs, עם השם כפי שהוא מופיע בכל ביקורת.
 export const landingProof = {
-  // TODO: כותרת מוצעת לסקשן ההמלצות, ממתינה לאישור.
+  // כותרת הסקשן אושרה.
   title: "מה אומרים בעלי עסקים שעבדו איתי",
   quotes: [
     {
