@@ -3508,3 +3508,92 @@ button.lp-consult {
   justify-items: center;
   text-align: center;
 }
+
+/* חלון סיכום ההזמנה שנפתח מ"אני בפנים". */
+.lp .lp-checkout {
+  width: min(94vw, 520px);
+  padding: 32px 28px 24px;
+  text-align: center;
+}
+
+.lp .lp-checkout h2,
+.lp .lp-checkout p {
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp .lp-checkout__title {
+  margin: 0 auto;
+  padding-inline: 32px;
+  color: var(--deep-green);
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+}
+
+.lp .lp-checkout__price {
+  margin-top: 8px;
+  color: var(--deep-green);
+  font-size: clamp(1.8rem, 5vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.lp .lp-checkout__summary-title {
+  margin-top: 14px;
+  color: var(--lp-muted);
+  font-weight: 650;
+}
+
+.lp-checkout__list {
+  margin: 10px 0 0 !important;
+  padding: 6px 16px !important;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  text-align: start;
+}
+
+.lp .lp-checkout__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  color: var(--deep-green);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: start;
+  text-align-last: auto;
+}
+
+.lp-checkout__list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.lp-checkout__check {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: var(--deep-green);
+}
+
+.lp .lp-checkout__spots {
+  margin-top: 14px;
+  white-space: normal;
+}
+
+.lp .lp-checkout__continue {
+  margin-top: 16px;
+  width: 100%;
+  font-size: clamp(1.1rem, 2.4vw, 1.25rem);
+}
+
+.lp .lp-checkout__note {
+  margin-top: 10px;
+  color: var(--lp-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
