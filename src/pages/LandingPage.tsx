@@ -237,6 +237,7 @@ export function LandingPage() {
             <Reveal className="lp-build">
               <span className="lp-build__badge">{landingOffer.build.badge}</span>
               <h3 className="lp-build__title">{landingOffer.build.title}</h3>
+              <p className="lp-build__highlight">{landingOffer.build.highlight}</p>
               <p className="lp-build__text">{landingOffer.build.text}</p>
             </Reveal>
             <WhatsAppAsk question={landingOffer.consult} source="price" />

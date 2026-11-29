@@ -3597,3 +3597,13 @@ button.lp-consult {
   font-size: 0.85rem;
   line-height: 1.5;
 }
+
+/* "השלב הבא": שורת הקיזוז בפונט גדול. */
+.lp .lp-build__highlight {
+  max-width: 24em;
+  color: var(--deep-green);
+  font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
