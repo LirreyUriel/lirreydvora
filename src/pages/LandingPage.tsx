@@ -210,10 +210,6 @@ export function LandingPage() {
             <Reveal>
               <Calculator />
             </Reveal>
-            <p className="lp-statement lp-calc__after">{landingCalculator.after}</p>
-            <div className="section-cta">
-              <CtaBlock source="landing_mid" spots={false} />
-            </div>
           </div>
         </section>
 
@@ -233,19 +229,16 @@ export function LandingPage() {
         <section className="section section--cream" id="price" aria-labelledby="lp-price-title">
           <div className="container">
             <WordReveal id="lp-price-title" text={landingOffer.title} />
+            <p className="lp-lead lp-offer__lead">{landingOffer.lead}</p>
             <Reveal className="lp-offer">
               <OfferCard />
             </Reveal>
-            <WhatsAppAsk question={landingOffer.consult} source="price" />
             <Reveal className="lp-build">
               <span className="lp-build__badge">{landingOffer.build.badge}</span>
               <h3 className="lp-build__title">{landingOffer.build.title}</h3>
               <p className="lp-build__text">{landingOffer.build.text}</p>
-              <p className="lp-build__price">
-                <strong className="lp-build__free">{landingOffer.build.highlight}</strong>{" "}
-                <span>{landingOffer.build.highlightText}</span>
-              </p>
             </Reveal>
+            <WhatsAppAsk question={landingOffer.consult} source="price" />
           </div>
         </section>
 

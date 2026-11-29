@@ -3471,3 +3471,40 @@ button.lp-consult {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* v12: פסקת פתיחה להשקעה, "השלב הבא" בירוק, תיבת הוואטסאפ ממורכזת. */
+.lp .lp-offer__lead {
+  margin: 16px auto 0;
+  max-width: 44rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.lp .lp-build {
+  background: color-mix(in srgb, var(--sage) 34%, var(--warm-white));
+  border: 2px solid color-mix(in srgb, var(--green) 45%, var(--sage));
+  color: var(--deep-green);
+  box-shadow: var(--shadow);
+}
+
+.lp .lp-build__title {
+  max-width: 30em;
+  color: var(--deep-green);
+}
+
+.lp .lp-build__text {
+  color: var(--text);
+}
+
+.lp .lp-wa-ask {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 20px 22px;
+}
+
+.lp .lp-wa-ask__text {
+  justify-items: center;
+  text-align: center;
+}

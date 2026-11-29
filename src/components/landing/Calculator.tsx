@@ -58,24 +58,6 @@ export function Calculator() {
         aria-live="polite"
         aria-atomic="true"
       >
-        <span className="lp-calc__result">
-          <span className="lp-calc__label">{c.revenueLabel}</span>
-          <span className="lp-calc__figure">
-            <Money value={revenue} /> <span>{c.perMonth}</span>
-          </span>
-          <span className="lp-calc__year">
-            <Money value={revenue * 12} /> {c.perYear}
-          </span>
-        </span>
-        <span className="lp-calc__result">
-          <span className="lp-calc__label">{c.hoursLabel}</span>
-          <span className="lp-calc__figure">
-            <Money value={hours} /> <span>{c.perMonth}</span>
-          </span>
-          <span className="lp-calc__year">
-            <Money value={hours * 12} /> {c.perYear}
-          </span>
-        </span>
         <span className="lp-calc__result lp-calc__result--total">
           <span className="lp-calc__label">{c.totalLabel}</span>
           <span className="lp-calc__figure">
@@ -84,7 +66,6 @@ export function Calculator() {
           <span className="lp-calc__year">
             <Money value={(revenue + hours) * 12} /> {c.perYear}
           </span>
-          <span className="lp-calc__note">{c.totalNote}</span>
         </span>
       </output>
     </div>
