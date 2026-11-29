@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { LandingCta } from "@/components/landing/LandingCta";
 
-// כפתור דביק בתחתית המסך (רק במובייל, לפי ה-CSS): מופיע אחרי שגוללים מההירו ונעלם כשמגיעים ל-CTA הסופי.
+// כפתור דביק בתחתית המסך (רק במובייל, לפי ה-CSS): מופיע אחרי שגוללים מההירו ונעלם כשמגיעים להצעה.
 export function StickyCta() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const hero = document.getElementById("top");
-    const final = document.getElementById("final-cta");
+    // נעלם כשמגיעים לסקשן ההצעה, שיש בו כפתור משלו.
+    const final = document.getElementById("price");
     if (!hero || !final) return;
 
     let frame = 0;

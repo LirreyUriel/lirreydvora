@@ -16,19 +16,16 @@ import {
   CTA_DETAILS,
   landingCalculator,
   landingFaq,
-  landingFinal,
   landingFit,
   landingFooter,
   landingHero,
   landingOffer,
   landingPersonal,
   landingProblem,
-  landingProcess,
   landingProof,
   landingStations,
   landingTagline,
 } from "@/content/landing";
-import type { CSSProperties } from "react";
 import "@/styles/landing.css";
 
 function CheckIcon() {
@@ -78,34 +75,32 @@ function CtaBlock({
   );
 }
 
-// ההצעה: כרטיס בסגנון "מה כלול". כל מה שמקבלים מופיע כשורה עם V, כותרת מודגשת, הסבר ותווית (כלול / אופציונלי),
-// ומתחת לשורות המחיר והכפתור.
+// ההצעה: כרטיס עם כל מה שיוצא איתכם מהתהליך (V, כותרת מודגשת והסבר), ומתחתיו המחיר והכפתור.
 function OfferCard() {
-  const rows = [
-    ...landingOffer.items.map((item) => ({ ...item, tag: landingOffer.included, optional: false })),
-    { ...landingOffer.next, tag: landingOffer.optional, optional: true },
-  ];
   return (
     <div className="lp-included">
       <h3 className="lp-included__title">{landingOffer.product}</h3>
       <p className="lp-included__intro">{landingOffer.intro}</p>
       <ul className="lp-included__list">
-        {rows.map((row) => (
-          <li key={row.title} className={row.optional ? "is-optional" : undefined}>
+        {landingOffer.items.map((row) => (
+          <li key={row.title}>
             <span className="lp-included__check">
               <CheckIcon />
             </span>
             <p className="lp-included__body">
-              <strong>{row.title}</strong>
-              {row.text ? ` ${row.text}` : null}
+              <strong>{row.title}</strong> – {row.text}
             </p>
-            <span className="lp-included__tag">{row.tag}</span>
           </li>
         ))}
       </ul>
       <div className="lp-included__price">
         <p className="lp-price__amount">{landingOffer.price}</p>
-        <CtaBlock source="landing_price" />
+        <LandingCta source="landing_price" />
+        <p className="lp-included__micro">{landingOffer.micro}</p>
+        <p className="lp-spots">
+          <span className="lp-spots__dot" aria-hidden="true" />
+          <span>{CTA_DETAILS}</span>
+        </p>
         <ConsultLink text={landingOffer.consult} source="price" />
       </div>
     </div>
@@ -168,11 +163,20 @@ export function LandingPage() {
         {/* 2. הבעיה */}
         <section className="section lp-problem" aria-labelledby="lp-problem-title">
           <div className="container lp-narrow">
-            <WordReveal id="lp-problem-title" text={landingProblem.title} />
+            <h2 id="lp-problem-title" className="lp-problem__title">
+              {landingProblem.titleLines.map((line, index) => (
+                <span key={line} className={`lp-problem__line${index > 0 ? " lp-problem__line--strong" : ""}`}>
+                  {index > 0 ? " " : null}
+                  {line}
+                </span>
+              ))}
+            </h2>
             <Reveal>
-              <p className="lp-lead">
-                <Rich text={landingProblem.intro} />
-              </p>
+              {landingProblem.intro.map((line) => (
+                <p key={line} className="lp-lead">
+                  <Rich text={line} />
+                </p>
+              ))}
               <ul className="lp-pains">
                 {landingProblem.pains.map((pain) => (
                   <li key={pain}>{pain}</li>
@@ -189,28 +193,6 @@ export function LandingPage() {
             <WordReveal id="lp-stations-title" text={landingStations.title} className="measure-wide" />
             <p className="lp-lead lp-lead--muted">{landingStations.intro}</p>
             <StationsRail />
-
-            <div className="lp-process">
-              <h3 id="lp-process-title" className="lp-process__title">
-                {landingProcess.title}
-              </h3>
-              <ol className="lp-timeline">
-                {landingProcess.steps.map((step, index) => (
-                  <li key={step.title} className="lp-timeline__step" style={{ "--i": index } as CSSProperties}>
-                    <Reveal delay={index * 90}>
-                      <span className="lp-timeline__marker" aria-hidden="true">
-                        {index + 1}
-                      </span>
-                      <h4>
-                        <span className="sr-only">{index + 1}. </span>
-                        {step.title}
-                      </h4>
-                      <p>{step.text}</p>
-                    </Reveal>
-                  </li>
-                ))}
-              </ol>
-            </div>
           </div>
         </section>
 
@@ -288,8 +270,8 @@ export function LandingPage() {
               <h3 className="lp-build__title">{landingOffer.build.title}</h3>
               <p className="lp-build__text">{landingOffer.build.text}</p>
               <p className="lp-build__price">
-                <s className="lp-build__old">{landingOffer.build.oldPrice}</s>
-                <span className="lp-build__free">{landingOffer.build.free}</span>
+                <strong className="lp-build__free">{landingOffer.build.highlight}</strong>{" "}
+                <span>{landingOffer.build.highlightText}</span>
               </p>
             </Reveal>
           </div>
@@ -311,14 +293,6 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 10. CTA סופי */}
-        <section className="final-cta lp-final" id="final-cta" aria-labelledby="lp-final-title">
-          <div className="container">
-            <h2 id="lp-final-title">{landingFinal.title}</h2>
-            <p className="final-cta__text">{landingFinal.text}</p>
-            <CtaBlock source="landing_final" onDark spots={false} />
-          </div>
-        </section>
       </main>
 
       {/* 11. פוטר */}
