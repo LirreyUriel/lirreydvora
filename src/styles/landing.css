@@ -158,8 +158,14 @@
 }
 
 .lp-hero__title {
-  max-width: 14em;
+  max-width: 13em;
   color: var(--deep-green);
+  font-size: clamp(2.35rem, 5.4vw, 3.7rem);
+  line-height: 1.12;
+}
+
+.lp-hero__eyebrow {
+  margin-bottom: 18px;
 }
 
 .lp-hero__subtitle {
@@ -186,9 +192,23 @@
 }
 
 .lp-hero__text {
-  margin-top: 20px;
-  max-width: 40rem;
-  color: var(--lp-muted);
+  margin-top: 22px;
+  max-width: 36rem;
+  color: var(--text);
+  font-size: clamp(1.08rem, 1.6vw, 1.25rem);
+  line-height: 1.65;
+  text-align: start;
+}
+
+.lp-hero__fit {
+  margin-top: 18px;
+  max-width: 36rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--green);
+  font-weight: 650;
+  text-align: start;
 }
 
 .lp-hero__actions {
@@ -373,7 +393,7 @@
   display: grid;
   grid-template-columns: 44px 1fr;
   gap: 16px;
-  padding-bottom: 26px;
+  padding-bottom: 34px;
   opacity: 0;
   transform: translateY(12px);
   transition:
@@ -408,7 +428,7 @@
 }
 
 .lp-station__name {
-  font-size: 1.08rem;
+  font-size: 1.22rem;
   line-height: 1.35;
   color: var(--deep-green);
 }
@@ -416,7 +436,7 @@
 .lp-station__text {
   margin-top: 6px;
   color: var(--lp-muted);
-  font-size: 0.98rem;
+  font-size: 1.04rem;
   line-height: 1.6;
   text-align: start;
 }
@@ -428,7 +448,7 @@
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--lp-muted) 24%, transparent);
   color: var(--lp-muted);
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.01em;
@@ -632,20 +652,6 @@
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold-soft) 45%, transparent);
 }
 
-.lp-calc__result {
-  margin-top: 24px;
-  padding: 20px;
-  border-radius: 18px;
-  background: var(--deep-green);
-  color: var(--cream);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 6px 18px;
-  text-align: center;
-}
-
 .lp-calc__figure {
   display: inline-flex;
   align-items: baseline;
@@ -663,11 +669,6 @@
 .lp-calc__figure > span {
   color: color-mix(in srgb, var(--cream) 82%, var(--sage));
   font-weight: 600;
-}
-
-.lp-calc__sep {
-  color: var(--gold-soft);
-  font-size: 1.6rem;
 }
 
 .lp-calc-section .lp-prose + .lp-calc,
@@ -938,6 +939,330 @@
   color: var(--gold-soft);
 }
 
+/* ---------- v2: lead lines, pains, fit, stations problem ---------- */
+
+.lp-lead {
+  margin-top: 22px;
+  max-width: 42rem;
+  color: var(--text);
+  font-size: clamp(1.08rem, 1.6vw, 1.2rem);
+  text-align: start;
+}
+
+.lp-lead--muted {
+  color: var(--lp-muted);
+}
+
+.lp-pains {
+  margin-top: 22px !important;
+  display: grid;
+  gap: 12px;
+}
+
+.lp-pains__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  color: var(--deep-green);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.lp-pains__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.55em;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.lp-fit__numbers {
+  margin-top: 20px;
+  color: var(--green);
+  font-weight: 700;
+  text-align: start;
+}
+
+.lp-callout--quote {
+  font-weight: 650;
+}
+
+.lp-stations__lead {
+  margin-top: 26px;
+  max-width: 30em;
+}
+
+.lp-station__problem {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--gold);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-align: start;
+}
+
+.lp-station__problem-label {
+  color: var(--green);
+  font-weight: 750;
+}
+
+.lp-station__tags {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-station__tags .lp-station__label {
+  margin-top: 0;
+  border-radius: 10px;
+}
+
+.lp-station__impact {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--deep-green);
+  color: var(--cream);
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+/* ---------- v2: outcomes next step ---------- */
+
+.lp-outcomes__next {
+  margin-top: 20px;
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  border: 1.5px dashed color-mix(in srgb, var(--green) 40%, transparent);
+}
+
+.lp-outcomes__next h3 {
+  color: var(--green);
+}
+
+.lp-outcomes__next p {
+  margin-top: 6px;
+  color: var(--lp-muted);
+  text-align: start;
+}
+
+/* ---------- v2: testimonials ---------- */
+
+.lp-quote .lp-quote__who {
+  display: grid;
+  gap: 2px;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 14px;
+  border-top: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.lp-quote__who strong {
+  color: var(--deep-green);
+  font-size: 1.08rem;
+}
+
+.lp-quote__who span {
+  color: var(--lp-muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.lp-quote__change {
+  margin: 14px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.lp-quote__change div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.lp-quote__change dt {
+  min-width: 3.4em;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: var(--beige);
+  color: var(--deep-green);
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-align: center;
+}
+
+.lp-quote__change div:last-child dt {
+  background: var(--deep-green);
+  color: var(--cream);
+}
+
+.lp-quote__change dd {
+  margin: 0;
+  color: var(--deep-green);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.lp-quote blockquote {
+  position: relative;
+  margin-top: 16px;
+  padding-top: 22px;
+}
+
+.lp-quote .lp-quote__mark {
+  top: -8px;
+  inset-inline-start: -2px;
+}
+
+.lp-quote--compact .lp-quote__who {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* ---------- v2: calculator results ---------- */
+
+.lp-calc__results {
+  margin-top: 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.lp-calc__result {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--deep-green);
+  color: var(--cream);
+  display: grid;
+  gap: 4px;
+  text-align: start;
+}
+
+.lp-calc__label,
+.lp-calc__year {
+  color: color-mix(in srgb, var(--cream) 85%, var(--sage));
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.lp-calc__year strong {
+  color: var(--cream);
+}
+
+.lp-calc__disclaimer {
+  margin-top: 12px;
+  color: var(--lp-muted);
+  font-size: 0.88rem;
+  text-align: start;
+}
+
+.lp-calc__after {
+  margin-top: 28px;
+}
+
+/* ---------- v2: about facts ---------- */
+
+.lp-facts {
+  margin-top: 22px !important;
+  display: grid;
+  gap: 10px;
+}
+
+.lp-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--deep-green);
+  font-weight: 600;
+}
+
+.lp-facts .lp-checklist__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.lp-facts a {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* ---------- v2: CTA block & price ---------- */
+
+.lp-cta-block--center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lp-cta-block--center .lp-micro {
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp-price__free {
+  max-width: 34rem;
+  margin: 14px auto 0;
+  color: var(--green);
+  font-weight: 650;
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp-price__not {
+  margin-top: 16px;
+  color: var(--lp-muted);
+  font-size: 0.92rem;
+  text-align: start;
+}
+
+.lp-price__card .lp-cta-block {
+  margin-top: 24px;
+}
+
+.lp-price__card .btn {
+  width: 100%;
+  white-space: normal;
+}
+
+.lp-price__side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lp-price__note {
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.lp-price__note h3 {
+  font-size: 1.05rem;
+  color: var(--deep-green);
+}
+
+.lp-price__note p {
+  margin-top: 6px;
+  color: var(--text);
+  text-align: start;
+}
+
 /* ---------- Sticky mobile CTA ---------- */
 
 .lp-sticky {
@@ -994,15 +1319,6 @@
     padding: 20px 18px;
   }
 
-  .lp-calc__result {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .lp-calc__sep {
-    display: none;
-  }
-
   .lp-price__card,
   .lp-price__offset {
     padding: 26px 20px;
@@ -1022,12 +1338,8 @@
   }
 
   .lp-outcomes__grid {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
-  }
-
-  .lp-outcomes__grid > li {
-    grid-column: span 3;
   }
 
   .lp-band {
@@ -1077,12 +1389,8 @@
 }
 
 @media (min-width: 1024px) {
-  .lp-outcomes__grid > li {
-    grid-column: span 2;
-  }
-
-  .lp-outcomes__grid > li:nth-child(4) {
-    grid-column: 2 / span 2;
+  .lp-outcomes__grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .lp-personal {
@@ -1111,38 +1419,6 @@
   }
 }
 
-/* Desktop: the rail runs horizontally, stations sit beneath it. */
-@media (min-width: 1100px) {
-  .lp-rail {
-    grid-template-columns: repeat(7, 1fr);
-    gap: 18px;
-  }
-
-  .lp-rail::before {
-    inset-inline: 22px;
-    top: 21px;
-    bottom: auto;
-    width: auto;
-    height: 2px;
-    transform: scaleX(0);
-    transform-origin: right;
-  }
-
-  .lp-station {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding-bottom: 0;
-  }
-
-  .lp-station__name {
-    font-size: 1rem;
-  }
-
-  .lp-station__text {
-    font-size: 0.92rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .lp-rail::before,
   .lp-station,
@@ -1153,5 +1429,86 @@
   .lp-hero__rail li,
   .lp-hero__map li {
     animation: none;
+  }
+}
+
+/* ---------- v2: responsive ---------- */
+
+@media (max-width: 767px) {
+  .lp-hero__title {
+    font-size: clamp(2.1rem, 9.6vw, 2.6rem);
+  }
+
+  .lp-quote blockquote p {
+    font-size: 1.04rem;
+  }
+
+  .lp-price__note {
+    padding: 18px 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .lp-pains {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lp-pains > li > .reveal {
+    height: 100%;
+  }
+
+  .lp-calc__results {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lp-quotes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lp-quotes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Wide screens: the rail stays vertical. Each station splits into what it is (right)
+   and where it leaks (left), so the text stays large and readable. */
+@media (min-width: 900px) {
+  .lp-rail {
+    max-width: 62rem;
+  }
+
+  .lp-station {
+    grid-template-columns: 52px 1fr;
+    gap: 22px;
+  }
+
+  .lp-station__marker {
+    width: 48px;
+    height: 48px;
+  }
+
+  .lp-rail::before {
+    inset-inline-start: 24px;
+  }
+
+  .lp-station__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 28px;
+    align-items: start;
+  }
+
+  .lp-station__name,
+  .lp-station__text,
+  .lp-station__tags {
+    grid-column: 1;
+  }
+
+  .lp-station__problem {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin-top: 0;
   }
 }

@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { landingStations } from "@/content/landing";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-// המסילה: 7 תחנות על קו אחד. אופקית בדסקטופ ואנכית במובייל. הקו נמתח והתחנות נחשפות כשמגיעים אליה בגלילה.
+// המסילה: 7 תחנות על קו אחד. אנכית במובייל ובטאבלט, ובדסקטופ רחב בשתי עמודות לאורך הקו.
+// לכל תחנה: שם, משפט, הבעיה העסקית שהיא פותרת (איפה זה דולף), תחום ההשפעה ותווית מחקר.
 export function StationsRail() {
   const ref = useRef<HTMLOListElement>(null);
   const reduced = usePrefersReducedMotion();
@@ -18,7 +19,7 @@ export function StationsRail() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2, rootMargin: "0px 0px -10% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -10% 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -37,7 +38,13 @@ export function StationsRail() {
               {station.name}
             </h3>
             <p className="lp-station__text">{station.text}</p>
-            <span className="lp-station__label">{station.label}</span>
+            <p className="lp-station__problem">
+              <span className="lp-station__problem-label">{landingStations.problemLabel}:</span> {station.problem}
+            </p>
+            <div className="lp-station__tags">
+              <span className="lp-station__impact">{station.impact}</span>
+              <span className="lp-station__label">{station.label}</span>
+            </div>
           </div>
         </li>
       ))}

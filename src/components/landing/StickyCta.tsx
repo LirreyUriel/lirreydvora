@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { LandingCta } from "@/components/landing/LandingCta";
-import { landingHero } from "@/content/landing";
 
 // כפתור דביק בתחתית המסך (רק במובייל, לפי ה-CSS): מופיע אחרי שגוללים מההירו ונעלם כשמגיעים ל-CTA הסופי.
 export function StickyCta() {
@@ -34,7 +33,7 @@ export function StickyCta() {
 
   return (
     <div className={`lp-sticky${visible ? " is-visible" : ""}`} inert={!visible}>
-      <LandingCta source="landing_sticky">{landingHero.cta}</LandingCta>
+      <LandingCta source="landing_sticky" />
     </div>
   );
 }
