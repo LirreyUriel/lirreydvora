@@ -148,14 +148,17 @@ export function LandingPage() {
           <div className="container lp-hero__inner">
             <p className="eyebrow lp-hero__eyebrow">{landingHero.eyebrow}</p>
             <h1 id="lp-title" className="lp-hero__title">
-              {landingHero.titleLines.map((line, index) => (
+              {landingHero.title}
+            </h1>
+            <p className="lp-hero__subtitle">
+              {landingHero.subtitleLines.map((line, index) => (
                 <span key={line} className="lp-hero__line">
                   {index > 0 ? " " : null}
                   {line}
                 </span>
               ))}
-            </h1>
-            <p className="lp-hero__subtitle">{landingHero.subtitle}</p>
+            </p>
+            <p className="lp-hero__text">{landingHero.text}</p>
 
             <div className="lp-hero__actions">
               <CtaBlock source="landing_hero" />
