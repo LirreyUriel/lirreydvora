@@ -17,6 +17,7 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { ArticlesPage } from "@/pages/ArticlesPage";
 import { ArticlePage } from "@/pages/ArticlePage";
 import { AboutPage } from "@/pages/AboutPage";
+import { LandingPage } from "@/pages/LandingPage";
 import { resolveRoute, routeMeta } from "@/routes";
 import { trackPageView } from "@/analytics";
 import { startScrollFallback } from "@/scrollEffects";
@@ -29,7 +30,10 @@ export default function App({ path }: { path: string }) {
     trackPageView(
       route.kind === "article"
         ? { page_type: "article", article_slug: route.article.slug, article_title: route.article.title }
-        : { page_type: route.kind === "articles" ? "projects" : route.kind === "about" ? "about" : "home" },
+        : {
+            page_type:
+              route.kind === "articles" ? "projects" : route.kind === "about" ? "about" : route.kind === "landing" ? "landing" : "home",
+          },
     );
     return startScrollFallback();
   }, []);
@@ -52,6 +56,20 @@ export default function App({ path }: { path: string }) {
     const meta = routeMeta(resolveRoute(path));
     if (meta) document.title = meta.title;
   }, [path]);
+
+  // דף האבחון בשיטת המסילה (/) עומד בפני עצמו: הדר, פוטר וכפתור דביק משלו.
+  if (route.kind === "landing") {
+    return (
+      <>
+        <ScrollProgress />
+        <a className="skip-link" href="#main">
+          דילוג לתוכן
+        </a>
+        <LandingPage />
+        <ConsentBanner />
+      </>
+    );
+  }
 
   return (
     <>

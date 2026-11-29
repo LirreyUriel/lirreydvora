@@ -11,8 +11,11 @@ export const whatsappMessageUrl = (message: string) => `${whatsappUrl}?text=${en
 // המספר כפי שהוא מוצג בפוטר. הלחיצה עליו פותחת הודעת וואטסאפ.
 export const PHONE_DISPLAY = `0${WHATSAPP_PHONE.slice(3, 5)}-${WHATSAPP_PHONE.slice(5, 8)}-${WHATSAPP_PHONE.slice(8)}`;
 
-// טופס הפנייה בעמוד הראשי. הכתובת מתחילה ב-/ כדי שתעבוד גם מעמודי הפרויקטים.
-export const contactFormUrl = "/#contact";
+// האתר של אוטומציות ל-Wellness (שהיה עמוד הבית עד שדף האבחון עבר ל-/).
+export const WELLNESS_PATH = "/wellness/";
+
+// טופס הפנייה בעמוד ה-Wellness. כתובת מלאה כדי שתעבוד גם מעמודי הפרויקטים.
+export const contactFormUrl = `${WELLNESS_PATH}#contact`;
 
 export const SITE_URL = "https://lirrey.com";
 

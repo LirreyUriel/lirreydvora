@@ -48,20 +48,28 @@ async function withMeta(html, meta) {
   let out = html
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeAttr(meta.title)}</title>`)
     .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeAttr(meta.description)}" />`)
-    .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeAttr(meta.description)}" />`)
-    .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`)
+    .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeAttr(meta.ogDescription ?? meta.description)}" />`)
+    .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeAttr(meta.twitterDescription ?? meta.description)}" />`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
-    .replace(/(<link rel="alternate" hreflang="[^"]+" href=")[^"]*(")/g, `$1${url}$2`)
-    // תמונת ה-hero שייכת רק לעמוד הראשי.
-    .replace(/\s*<link rel="preload" as="image" href="\/images\/hero\.webp"[^>]*>/, "");
+    .replace(/(<link rel="alternate" hreflang="[^"]+" href=")[^"]*(")/g, `$1${url}$2`);
+
+  // תמונה שנטענת מראש רק בדף שצריך אותה (למשל תמונת ה-hero של עמוד ה-Wellness).
+  if (meta.preloadImage) {
+    out = out.replace(
+      '    <link rel="icon"',
+      `    <link rel="preload" as="image" href="${escapeAttr(meta.preloadImage)}" fetchpriority="high" />
+
+    <link rel="icon"`,
+    );
+  }
 
   out = setMeta(out, "og:type", meta.type);
-  out = setMeta(out, "og:title", meta.title);
+  out = setMeta(out, "og:title", meta.ogTitle ?? meta.title);
   out = setMeta(out, "og:url", url);
   out = setMeta(out, "og:image", image);
   out = setMeta(out, "og:image:secure_url", image);
   out = setMeta(out, "og:image:alt", meta.imageAlt ?? meta.title);
-  out = setMeta(out, "twitter:title", meta.title);
+  out = setMeta(out, "twitter:title", meta.ogTitle ?? meta.title);
   out = setMeta(out, "twitter:image", image);
   out = setMeta(out, "twitter:image:alt", meta.imageAlt ?? meta.title);
   if (isJpeg) {

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 
 type Props = {
   text: string;
@@ -11,10 +11,14 @@ export function WordReveal({ text, id, className }: Props) {
 
   return (
     <h2 id={id} className={className ? `words ${className}` : "words"}>
+      {/* רווח אמיתי בין המילים, כדי שקוראי מסך והעתקה יקבלו טקסט תקין. ב-flex הוא לא מוצג, והריווח נשאר מה-gap. */}
       {words.map((word, index) => (
-        <span key={`${word}-${index}`} className="word" style={{ "--i": index } as CSSProperties}>
-          {word}
-        </span>
+        <Fragment key={`${word}-${index}`}>
+          {index > 0 ? " " : null}
+          <span className="word" style={{ "--i": index } as CSSProperties}>
+            {word}
+          </span>
+        </Fragment>
       ))}
     </h2>
   );

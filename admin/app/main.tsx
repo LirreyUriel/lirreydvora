@@ -184,7 +184,7 @@ function App() {
   const articles = content.articles.articles as Article[];
   const section = view.kind === "section" ? allSections.find((s) => s.id === view.id) : undefined;
   const article = view.kind === "article" ? articles[view.index] : undefined;
-  const previewPath = section?.preview ?? (article ? `/articles/${article.slug}/` : "/");
+  const previewPath = section?.preview ?? (article ? `/articles/${article.slug}/` : "/wellness/");
   const pending = (status?.changes.length ?? 0) + (status?.unpushed ?? 0);
 
   const go = (next: View) => {

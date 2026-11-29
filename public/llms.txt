@@ -2,7 +2,13 @@
 
 > לירי דבורה (Lirrey Dvora) מאפיינת, בונה ומטמיעה אוטומציות עסקיות מותאמות אישית לעסקי Wellness וגוף-נפש בישראל: קליניקות ומטפלים, סטודיו לכושר ויוגה, תזונאים, מנחי סדנאות וריטריטים. המטרה: להוריד מבעלי העסק את העבודה התפעולית החוזרת, כדי שיישאר להם זמן וקשב ללקוחות.
 
-Lirrey Dvora is an Israel-based business automation consultant who designs, builds and implements custom automations for wellness businesses (clinics, therapists, fitness and yoga studios, nutritionists, workshop and retreat leaders). Service language: Hebrew (English available). Website: https://lirrey.com/
+Lirrey Dvora is an Israel-based business automation consultant who designs, builds and implements custom automations for wellness businesses (clinics, therapists, fitness and yoga studios, nutritionists, workshop and retreat leaders). Service language: Hebrew (English available). Website: https://lirrey.com/wellness/
+
+## אבחון יעילות עסקית בשיטת המסילה (Business efficiency diagnosis)
+
+בשיטת המסילה לירי בוחנת את שבע התחנות במסע הלקוח בעסק, מזהה איפה הזדמנויות נופלות בין הכיסאות, מעריכה כמה פוטנציאל הכנסה נשאר לא ממומש ובונה תוכנית צמיחה עסקית עם פתרונות מעשיים ואוטומציות. המחיר: 1,500 ₪ + מע"מ, ומתחילים בשיחת התאמה אישית ללא עלות. (A paid diagnosis of the seven stations of the customer journey, with a growth plan.)
+
+- דף האבחון: https://lirrey.com/
 
 ## מה אפשר להפוך לאוטומטי (What gets automated)
 
@@ -60,8 +66,9 @@ Lirrey Dvora is an Israel-based business automation consultant who designs, buil
 
 ## יצירת קשר (Contact)
 
-- טופס לקביעת שיחת ייעוץ (Contact form): https://lirrey.com/#contact
+- טופס לקביעת שיחת ייעוץ (Contact form): https://lirrey.com/wellness/#contact
 - וואטסאפ / WhatsApp: https://wa.me/972553015612
 - טלפון / Phone: 055-301-5612 (הודעות וואטסאפ)
-- אתר: https://lirrey.com/
-- שאלות נפוצות: https://lirrey.com/#faq
+- אתר אוטומציות ל-Wellness: https://lirrey.com/wellness/
+- אבחון יעילות עסקית בשיטת המסילה: https://lirrey.com/
+- שאלות נפוצות: https://lirrey.com/wellness/#faq
