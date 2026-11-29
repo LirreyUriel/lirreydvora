@@ -8,6 +8,8 @@ import { LandingCta } from "@/components/landing/LandingCta";
 import { StationsRail } from "@/components/landing/StationsRail";
 import { Calculator } from "@/components/landing/Calculator";
 import { StickyCta } from "@/components/landing/StickyCta";
+import { Quiz } from "@/components/Quiz";
+import { quiz } from "@/content/quiz";
 import { WELLNESS_PATH } from "@/config";
 import { privacy } from "@/content/site";
 import {
@@ -321,6 +323,14 @@ export function LandingPage() {
                 </div>
               </Reveal>
             </div>
+          </div>
+        </section>
+
+        {/* מגנט הלידים: השאלון מאתר ה-Wellness. התשובות נשלחות ל-Airtable כמו שם (עם כתובת הדף),
+            וכפתור התוצאה מוביל לקביעת שיחת ההתאמה. */}
+        <section className="section section--beige lp-quiz" id="quiz" aria-label={quiz.title}>
+          <div className="container">
+            <Quiz resultCta={<LandingCta source="landing_quiz" />} />
           </div>
         </section>
 

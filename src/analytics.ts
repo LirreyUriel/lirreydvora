@@ -13,7 +13,8 @@ export type CtaSource =
   | "landing_mid"
   | "landing_price"
   | "landing_final"
-  | "landing_sticky";
+  | "landing_sticky"
+  | "landing_quiz";
 
 // הקישורים לוואטסאפ: הכפתור הצף, הטלפון בפוטר, והקישור שמופיע בטופס רק אם השליחה נכשלה.
 export type WhatsAppSource = "floating" | "footer" | "lead_form";

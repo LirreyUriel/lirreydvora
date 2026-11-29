@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { QUIZ_WEBHOOK_URL } from "@/config";
 import {
   activeQuestions,
@@ -58,7 +58,12 @@ function sendAnswers(payload: Record<string, string>) {
   }).catch(() => undefined);
 }
 
-export function Quiz() {
+type QuizProps = {
+  // כפתור הפעולה במסך התוצאה. בלי ערך: הכפתור הרגיל שמוביל לטופס הפנייה באתר ה-Wellness.
+  resultCta?: ReactNode;
+};
+
+export function Quiz({ resultCta }: QuizProps = {}) {
   const [started, setStarted] = useState(false);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>(emptyAnswers);
@@ -172,7 +177,7 @@ export function Quiz() {
   if (result) {
     return (
       <div className="quiz">
-        <QuizResult automations={result} answers={shownAnswers(answers)} headingRef={headingRef} />
+        <QuizResult automations={result} answers={shownAnswers(answers)} headingRef={headingRef} cta={resultCta} />
       </div>
     );
   }
@@ -435,9 +440,10 @@ type QuizResultProps = {
   automations: Automation[];
   answers: Answers;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
+  cta?: ReactNode;
 };
 
-function QuizResult({ automations, answers, headingRef }: QuizResultProps) {
+function QuizResult({ automations, answers, headingRef, cta }: QuizResultProps) {
   const phrases = Object.keys(quiz.painPhrases)
     .filter((pain) => answers.pains.includes(pain))
     .map((pain) => quiz.painPhrases[pain]);
@@ -490,7 +496,7 @@ function QuizResult({ automations, answers, headingRef }: QuizResultProps) {
       ) : null}
 
       <div className="quiz__cta">
-        <CtaButton source="quiz_result">{quiz.result.cta}</CtaButton>
+        {cta ?? <CtaButton source="quiz_result">{quiz.result.cta}</CtaButton>}
       </div>
     </div>
   );
