@@ -1512,3 +1512,447 @@
     margin-top: 0;
   }
 }
+
+/* =====================================================================
+   v3: כל התוכן ממורכז. הכללים כאן באים אחרונים ודורסים את היישור לימין שלמעלה.
+   ===================================================================== */
+
+.lp main,
+.lp main p,
+.lp main li,
+.lp main li p,
+.lp main h2,
+.lp main h3 {
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp main h2 {
+  margin-inline: auto;
+}
+
+.lp .words {
+  justify-content: center;
+}
+
+.lp-lead,
+.lp-prose,
+.lp-statement,
+.lp-callout,
+.section__intro,
+.lp-micro {
+  margin-inline: auto;
+}
+
+/* ---------- Hero ---------- */
+
+.lp-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lp-hero__title,
+.lp-hero__text {
+  margin-inline: auto;
+}
+
+.lp-hero__actions {
+  flex-direction: column;
+  align-items: center;
+}
+
+.lp-cta-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lp-hero__rail {
+  display: flex !important;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+}
+
+/* "למי זה מתאים" בתוך ההירו */
+.lp-fit {
+  width: min(100%, 46rem);
+  margin-top: 30px;
+  padding: 26px 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.lp-fit__title {
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  color: var(--deep-green);
+}
+
+.lp-fit__subtitle {
+  margin-top: 6px;
+  color: var(--lp-muted);
+}
+
+/* ---------- V lists (fit, about, price) ---------- */
+
+.lp-vlist {
+  margin: 18px auto 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lp-vlist li {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  max-width: 42rem;
+  color: var(--deep-green);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.lp-vlist .lp-checklist__icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- Problem: plain text ---------- */
+
+.lp-pains {
+  margin: 18px auto 0 !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 8px;
+  max-width: 40rem;
+}
+
+.lp-pains li {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.lp-pains li::before {
+  content: "•";
+  color: var(--gold);
+  font-weight: 800;
+  margin-inline-end: 8px;
+}
+
+.lp-problem__closing {
+  margin: 22px auto 0;
+  max-width: 34em;
+  color: var(--deep-green);
+  font-size: clamp(1.15rem, 1.9vw, 1.35rem);
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+/* ---------- Callout: centered, gold rule on top ---------- */
+
+.lp-callout {
+  max-width: 46rem;
+  border-inline-start: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+}
+
+/* ---------- Stations: a centered stack joined by rail segments ---------- */
+
+.lp-rail {
+  max-width: 44rem !important;
+  margin-inline: auto !important;
+}
+
+.lp-rail::before {
+  display: none;
+}
+
+.lp-station {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px !important;
+  padding-bottom: 0 !important;
+}
+
+.lp-station:not(:last-child)::after {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 44px;
+  margin-block: 14px 12px;
+  background: color-mix(in srgb, var(--gold) 70%, var(--beige));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 500ms ease;
+  transition-delay: calc(var(--i) * 170ms + 400ms);
+}
+
+.lp-rail.is-drawn .lp-station::after {
+  transform: none;
+}
+
+.lp-station__marker {
+  box-shadow: 0 0 0 6px var(--cream);
+}
+
+.lp-station__name {
+  font-size: clamp(1.2rem, 2vw, 1.4rem) !important;
+}
+
+.lp-station__text {
+  max-width: 36rem;
+  margin-inline: auto;
+  color: var(--text) !important;
+  font-size: 1.05rem !important;
+}
+
+/* ---------- Outcomes: 2×2 green matrix ---------- */
+
+.lp-matrix {
+  margin: 36px auto 0 !important;
+  max-width: 60rem;
+  display: grid;
+  gap: 14px;
+}
+
+.lp-matrix > li > .reveal {
+  height: 100%;
+}
+
+.lp-matrix__cell {
+  padding: 28px 24px;
+  border-radius: var(--radius);
+  background: var(--deep-green);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-matrix__cell:nth-child(n) h3 {
+  color: var(--cream);
+  font-size: 1.25rem;
+}
+
+.lp-matrix__cell p {
+  color: color-mix(in srgb, var(--cream) 85%, var(--sage));
+}
+
+.lp-matrix__check {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: var(--deep-green);
+  margin-bottom: 4px;
+}
+
+.lp-matrix__check svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lp-outcomes__next {
+  max-width: 60rem;
+  margin: 18px auto 0;
+  background: color-mix(in srgb, var(--sage) 22%, var(--warm-white));
+  border: 1.5px solid color-mix(in srgb, var(--green) 30%, transparent);
+}
+
+.lp-outcomes__next-lead {
+  margin-top: 8px !important;
+  color: var(--deep-green) !important;
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+
+/* ---------- Testimonials ---------- */
+
+.lp-featured {
+  max-width: 46rem;
+  margin: 32px auto 0;
+}
+
+.lp-quote {
+  align-items: center;
+}
+
+.lp-quote .lp-quote__who {
+  justify-items: center;
+  width: 100%;
+}
+
+.lp-quote--featured {
+  border: 2px solid var(--gold);
+}
+
+.lp-quote--featured blockquote p {
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  font-weight: 500;
+}
+
+.lp-quote__result {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  color: var(--green);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.lp-quote__result .lp-checklist__icon {
+  width: 24px;
+  height: 24px;
+}
+
+.lp-quote blockquote {
+  width: 100%;
+}
+
+.lp-quote .lp-quote__mark {
+  position: static;
+  display: block;
+  height: 0.6em;
+  line-height: 1;
+}
+
+.lp-quotes {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+.lp-gallery {
+  max-width: 60rem;
+  margin-inline: auto !important;
+}
+
+/* ---------- Timeline ---------- */
+
+.lp-timeline__step > .reveal {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lp-timeline__marker {
+  position: static !important;
+  margin-bottom: 12px;
+}
+
+.lp-timeline::before {
+  display: none !important;
+}
+
+/* ---------- Calculator ---------- */
+
+.lp-calc__field label {
+  text-align: center;
+}
+
+.lp-calc__field input {
+  text-align: center;
+}
+
+.lp-calc__result {
+  justify-items: center;
+}
+
+.lp-calc__figure {
+  justify-content: center;
+}
+
+/* ---------- About ---------- */
+
+.lp-personal {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  max-width: 48rem;
+}
+
+.lp-personal__photo img {
+  max-width: 300px;
+}
+
+.lp-personal__text {
+  margin-top: 20px;
+  color: var(--text);
+  line-height: 1.75;
+}
+
+/* ---------- Price ---------- */
+
+.lp-price__side,
+.lp-price__offset,
+.lp-price__note {
+  align-items: center;
+}
+
+/* ---------- Footer ---------- */
+
+.lp-footer .site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.lp-footer .site-footer__brand p {
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp-footer .site-footer__privacy summary {
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .lp-matrix {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .lp-quotes {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .lp-gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lp-timeline::before {
+    display: block !important;
+    top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-station::after {
+    transition: none;
+  }
+}
+
+/* כותרות עם אנימציית מילים: בדף הזה הן זורמות כטקסט רגיל (לא flex), כדי שהרווחים בין המילים
+   יופיעו גם בהעתקה ובקוראי מסך. */
+.lp .words {
+  display: block;
+}
+
+.lp .words .word {
+  display: inline-block;
+}
