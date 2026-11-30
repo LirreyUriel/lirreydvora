@@ -1,14 +1,39 @@
-# לירי דבורה • אוטומציות לעסקי Wellness (Lirrey Dvora)
+# לירי דבורה • אוטומציות ו-AI לעסקים (Lirrey Dvora)
 
-> לירי דבורה (Lirrey Dvora) מאפיינת, בונה ומטמיעה אוטומציות עסקיות מותאמות אישית לעסקי Wellness וגוף-נפש בישראל: קליניקות ומטפלים, סטודיו לכושר ויוגה, תזונאים, מנחי סדנאות וריטריטים. המטרה: להוריד מבעלי העסק את העבודה התפעולית החוזרת, כדי שיישאר להם זמן וקשב ללקוחות.
+> לירי דבורה (Lirrey Dvora) היא מומחית לאוטומציות ו-AI לעסקים בישראל. היא מציעה את "התוכנית המלאה לייעול וצמיחה עסקית": אבחון מדויק של המקומות שבהם העסק מאבד מתעניינים, לקוחות ושעות עבודה, אסטרטגיה, והטמעה מקצה לקצה של אוטומציות ו-AI שמגדילות את הרווחיות.
 
-Lirrey Dvora is an Israel-based business automation consultant who designs, builds and implements custom automations for wellness businesses (clinics, therapists, fitness and yoga studios, nutritionists, workshop and retreat leaders). Service language: Hebrew (English available). Website: https://lirrey.com/wellness/
+Lirrey Dvora is an Israel-based business automation and AI expert. She runs a paid business efficiency diagnosis (the "Masila" / rail method), builds a practical growth plan, and implements automations and AI end to end to increase profitability. Service language: Hebrew (English available). Website: https://lirrey.com/
 
 ## אבחון יעילות עסקית בשיטת המסילה (Business efficiency diagnosis)
 
-בשיטת המסילה לירי בוחנת את שבע התחנות במסע הלקוח בעסק, מזהה איפה הזדמנויות נופלות בין הכיסאות, מעריכה כמה פוטנציאל הכנסה נשאר לא ממומש ובונה תוכנית צמיחה עסקית עם פתרונות מעשיים ואוטומציות. המחיר: 1,500 ₪ + מע"מ, ומתחילים בשיחת התאמה אישית ללא עלות. (A paid diagnosis of the seven stations of the customer journey, with a growth plan.)
+בשיטת המסילה לירי ממפה את כל התחנות שמתעניין עובר מהרגע שהוא נתקל בעסק ועד היום הראשון שלו כלקוח: ריכוז, סינון ודירוג פניות, מענה ראשון מיידי, מעקב עד החלטה, הצעה ותשלום, קליטה מסודרת, הכנה ליום הראשון ותמונת מצב לבעלים.
+
+מה כלול (1,500 ₪ + מע"מ):
+- פגישת אבחון בזום (60 דקות)
+- מפת המסילה העסקית, כולל הערכת פוטנציאל השיפור בכל תחנה
+- זיהוי צווארי בקבוק ו-3 הדליפות המרכזיות
+- תעדוף הזדמנויות ותוכנית צמיחה מעשית
+- דו"ח מסכם מלא תוך 3 ימי עסקים
+- פגישה שנייה בזום (45 דקות) להצגת הממצאים
+
+מי שממשיך להטמעת האוטומציות מקבל קיזוז של 100% מעלות האבחון. ההטמעה לוקחת לרוב עד 14 ימי עסקים. מתאים לעסקים יציבים עם מעל 50 פניות בחודש ושווי לקוח ממוצע של 2,000 ₪ ומעלה. אפשר לקבוע שיחת התאמה קצרה ללא עלות.
 
 - דף האבחון: https://lirrey.com/
+
+## על לירי (About)
+
+- MBA בהצטיינות, תואר שני במנהל עסקים למצטיינים עם התמחות בשיווק דיגיטלי
+- התמקצעות באוטומציות עסקיות בשימוש AI
+- 3 שנים של הובלת תהליכי מחקר בתחום האסטרטגיה והתכנון
+- 4 שנים של ניהול צוותים טכנולוגיים של מנהלי מוצר, מעצבים ומתכנתים
+- אפיון, עיצוב והטמעה של מערכת PropTech בסטרטאפ ישראלי
+- מתוך כל אלה גיבשה את שיטת המסילה: שיטה מבוססת מחקרים וניסיון בשטח שמגדילה רווחיות של עסקים בשבועות בודדים
+
+עמוד אודות (About page): https://lirrey.com/about/
+
+## אוטומציות לעסקי Wellness (Wellness businesses)
+
+לצד האבחון, לירי מאפיינת, בונה ומטמיעה אוטומציות מותאמות אישית לעסקי Wellness וגוף-נפש: קליניקות ומטפלים, סטודיו לכושר ויוגה, תזונאים, מנחי סדנאות וריטריטים. אתר ייעודי: https://lirrey.com/wellness/
 
 ## מה אפשר להפוך לאוטומטי (What gets automated)
 
@@ -30,17 +55,11 @@ Lirrey Dvora is an Israel-based business automation consultant who designs, buil
 
 אפשר להתחיל בקטן, באוטומציה אחת, ולהתרחב בהדרגה. לא נדרש רקע טכנולוגי. המחיר נקבע אחרי האפיון, בהצעת מחיר שקופה שכוללת הטמעה, תחזוקה ותיקונים.
 
-## על לירי (About)
-
-בוגרת תואר שני בהצטיינות במנהל עסקים, עם שנים של ניהול צוותים עסקיים וטכנולוגיים והובלת אפיון, בנייה והטמעה של מערכות אצל לקוחות פרטיים וארגונים. עובדת רק עם עסקים בנישת הגוף-נפש, כי אוטומציה לעסק שבנוי על אמון ויחס אישי צריכה להיות מותאמת ולא פתרון מדף.
-
-עמוד אודות מלא (About page): https://lirrey.com/about/
-
-## למי זה מתאים ולמי פחות (Who this is for)
+## למי מתאים שירות ה-Wellness (Who the wellness service is for)
 
 - מתאים: עסקי גוף-נפש עם פעילות שוטפת, לקוחות ופניות, שהתפעול שלהם עדיין נשען על עבודה ידנית: וואטסאפים מפוזרים, אקסלים ותזכורות שנשלחות ביד. קליניקות ומטפלים, סטודיו לכושר ויוגה, תזונאים, מנחי סדנאות וריטריטים.
-- פחות מתאים: עסקים מחוץ לנישת ה-Wellness והגוף-נפש (לירי עובדת רק בנישה הזו), ומי שמחפש בוט שינהל במקומו שיחות רגישות עם לקוחות. האוטומציה מטפלת בעבודה התפעולית שמסביב (טפסים, תזכורות, תיאומים, קבלות), והיחס האישי נשאר אצל בעל העסק.
-- Fit: wellness and mind-body businesses with ongoing clients and inquiries still run manually. Not a fit: businesses outside the wellness niche, or anyone looking for a chatbot to handle sensitive client conversations.
+- פחות מתאים: מי שמחפש בוט שינהל במקומו שיחות רגישות עם לקוחות. האוטומציה מטפלת בעבודה התפעולית שמסביב (טפסים, תזכורות, תיאומים, קבלות), והיחס האישי נשאר אצל בעל העסק.
+- Fit: wellness and mind-body businesses with ongoing clients and inquiries still run manually. Not a fit: anyone looking for a chatbot to handle sensitive client conversations.
 
 ## שאלות נפוצות (FAQ)
 
@@ -69,6 +88,6 @@ Lirrey Dvora is an Israel-based business automation consultant who designs, buil
 - טופס לקביעת שיחת ייעוץ (Contact form): https://lirrey.com/wellness/#contact
 - וואטסאפ / WhatsApp: https://wa.me/972553015612
 - טלפון / Phone: 055-301-5612 (הודעות וואטסאפ)
-- אתר אוטומציות ל-Wellness: https://lirrey.com/wellness/
 - אבחון יעילות עסקית בשיטת המסילה: https://lirrey.com/
+- אתר אוטומציות ל-Wellness: https://lirrey.com/wellness/
 - שאלות נפוצות: https://lirrey.com/wellness/#faq

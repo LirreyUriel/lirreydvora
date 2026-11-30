@@ -3627,7 +3627,7 @@ button.lp-consult {
   display: none;
 }
 
-@media (min-width: 1280px) and (hover: hover) {
+@media (min-width: 1400px) and (hover: hover) {
   .lp-sidenav {
     position: fixed;
     top: 50%;
@@ -3709,24 +3709,12 @@ button.lp-consult {
     background: rgba(252, 251, 248, 0.92);
     box-shadow: 0 4px 14px rgba(23, 37, 34, 0.08);
     white-space: nowrap;
-    opacity: 0;
-    transform: translateX(-6px);
-    pointer-events: none;
-    transition:
-      opacity 180ms ease,
-      transform 180ms ease;
+    transition: color 180ms ease;
   }
 
   .lp-sidenav__link.is-active .lp-sidenav__label {
     color: var(--deep-green);
-  }
-
-  .lp-sidenav__link.is-active .lp-sidenav__label,
-  .lp-sidenav:hover .lp-sidenav__label,
-  .lp-sidenav__link:focus-visible .lp-sidenav__label {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
+    font-weight: 750;
   }
 
   .lp-sidenav__link:hover {
