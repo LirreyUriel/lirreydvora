@@ -4,6 +4,7 @@ import { PHONE_DISPLAY, whatsappMessageUrl } from "@/config";
 import { trackWhatsApp } from "@/analytics";
 import { RichText } from "@/components/Ltr";
 import { openConsentSettings } from "@/components/ConsentBanner";
+import { SocialLinks } from "@/components/SocialLinks";
 
 export function Footer() {
   return (
@@ -26,6 +27,7 @@ export function Footer() {
             {PHONE_DISPLAY}
           </a>
         </p>
+        <SocialLinks />
         <details className="site-footer__privacy">
           <summary>{privacy.summary}</summary>
           <p>{privacy.note}</p>

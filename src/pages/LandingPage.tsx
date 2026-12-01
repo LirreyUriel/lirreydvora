@@ -15,6 +15,7 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { whatsappUrl } from "@/config";
 import { track } from "@/analytics";
 import { privacy } from "@/content/site";
+import { SocialLinks } from "@/components/SocialLinks";
 import {
   CTA_DETAILS,
   landingCalculator,
@@ -316,6 +317,7 @@ export function LandingPage() {
         <div className="container site-footer__brand">
           <Logo href="/#top" inverted compact />
           <p>{landingFooter.signature}</p>
+          <SocialLinks />
           <details className="site-footer__privacy">
             <summary>{privacy.summary}</summary>
             <p>{privacy.note}</p>
