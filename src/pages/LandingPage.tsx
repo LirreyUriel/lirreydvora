@@ -12,7 +12,7 @@ import { WhatsAppAsk } from "@/components/landing/WhatsAppAsk";
 import { ProofCarousel } from "@/components/landing/ProofCarousel";
 import { SideNav } from "@/components/landing/SideNav";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { whatsappUrl } from "@/config";
+import { CALCULATOR_PATH, whatsappUrl } from "@/config";
 import { track } from "@/analytics";
 import { privacy } from "@/content/site";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -221,6 +221,19 @@ export function LandingPage() {
             <Reveal>
               <Calculator />
             </Reveal>
+            <div className="lp-guide-link">
+              <p>{landingCalculator.guide.text}</p>
+              <a
+                className="btn btn--outline"
+                href={CALCULATOR_PATH}
+                onClick={() => track("calculator_link_click", { source: "landing_calculator" })}
+              >
+                <span className="btn__label">{landingCalculator.guide.cta}</span>
+                <span className="btn__arrow" aria-hidden="true">
+                  ←
+                </span>
+              </a>
+            </div>
           </div>
         </section>
 

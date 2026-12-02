@@ -3762,3 +3762,20 @@ button.lp-consult {
     transition: none;
   }
 }
+
+/* מתחת למחשבון: קישור לדף המחשבון המלא ולקובץ שיטת המסילה. */
+.lp .lp-guide-link {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.lp .lp-guide-link p {
+  margin: 0;
+  max-width: 34ch;
+  font-weight: 650;
+  line-height: 1.6;
+}
