@@ -37,8 +37,8 @@ export function HeroVideo() {
       <video
         ref={ref}
         className="lp-vsl__video"
-        src="/videos/vsl.mp4"
-        poster="/images/vsl-cover-2.jpg"
+        src="/videos/vsl-v5.mp4"
+        poster="/images/vsl-cover-3.jpg"
         preload="metadata"
         muted
         playsInline
