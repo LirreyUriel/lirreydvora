@@ -10,7 +10,6 @@ const SELECTOR = [
   ".lp-lead",
   ".lp-pain-box",
   ".lp-problem__closing",
-  ".lp-track__vitem",
   ".lp-section-cta",
   ".lp-guide-link",
   ".lp-fit__subtitle",

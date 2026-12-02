@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
-import { LiquidGlassAccordion } from "@/components/ui/liquid-glass-accordion";
 import { openConsentSettings } from "@/components/ConsentBanner";
 import { Rich } from "@/components/landing/Rich";
 import { LandingCta } from "@/components/landing/LandingCta";
@@ -13,26 +12,21 @@ import { HeroVideo } from "@/components/landing/HeroVideo";
 import { WhatsAppAsk } from "@/components/landing/WhatsAppAsk";
 import { ProofWall } from "@/components/landing/ProofWall";
 import { SideNav } from "@/components/landing/SideNav";
-import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { CALCULATOR_PATH, whatsappUrl } from "@/config";
+import { CALCULATOR_PATH } from "@/config";
 import { track } from "@/analytics";
 import { privacy } from "@/content/site";
 import { SocialLinks } from "@/components/SocialLinks";
 import {
   CTA_DETAILS,
   landingCalculator,
-  landingFaq,
-  landingFit,
   landingFooter,
   landingNav,
   landingHero,
   landingOffer,
   landingPersonal,
-  landingProblem,
   landingProof,
   landingStations,
   landingTagline,
-  WHATSAPP_ASK,
 } from "@/content/landing";
 import { useScrollAnimations } from "@/components/landing/useScrollAnimations";
 import "@/styles/landing.css";
@@ -42,22 +36,6 @@ function CheckIcon() {
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
       <path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
-  );
-}
-
-// רשימת V בתוך מסגרת: שורות מופרדות בקו, עם V מודגש בעיגול מנטה (כמו בעיצוב שנשלח).
-function CheckRows({ items }: { items: string[] }) {
-  return (
-    <ul className="lp-rows">
-      {items.map((item) => (
-        <li key={item}>
-          <span className="lp-rows__check">
-            <CheckIcon />
-          </span>
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -114,10 +92,10 @@ function OfferCard() {
   );
 }
 
-// המחיר עם הדחיפות: תגית "עד 31/12 · נשארו X ימים" מעל, ושורה קצרה עם המחיר הבא מתחת.
+// המחיר עם הדחיפות: תגית "עד סוף 2026 · נשארו X ימים", וצמוד אליה המחיר הבא מחוק בקו אדום.
 // הספירה מחושבת רק בדפדפן (הדף עובר prerender). אחרי התאריך מוצג רק המחיר.
 function PriceDeadline() {
-  const { endsAt, badge, daysLeft, rise, nextPrice } = landingOffer.priceDeadline;
+  const { endsAt, badge, daysLeft, nextPrice } = landingOffer.priceDeadline;
   const [days, setDays] = useState<number | null>(null);
 
   useEffect(() => {
@@ -129,38 +107,18 @@ function PriceDeadline() {
 
   return (
     <>
-      <p className="lp-deadline__badge">
-        <span className="lp-spots__dot" aria-hidden="true" />
-        {badge}
-        {days ? <span className="lp-deadline__days"> · {daysLeft(days)}</span> : null}
-      </p>
+      <div className="lp-deadline__row">
+        <p className="lp-deadline__badge">
+          <span className="lp-spots__dot" aria-hidden="true" />
+          {badge}
+          {days ? <span className="lp-deadline__days"> · {daysLeft(days)}</span> : null}
+        </p>
+        <s className="lp-deadline__was">{nextPrice}</s>
+      </div>
       <p className="lp-price__amount">{landingOffer.price}</p>
-      <p className="lp-deadline__rise">
-        {rise} <strong>{nextPrice}</strong>
-      </p>
     </>
   );
 }
-
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: landingFaq.items.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: { "@type": "Answer", text: item.a },
-  })),
-};
-
-const faqItems = landingFaq.items.map((item, index) => ({
-  id: `lq${index + 1}`,
-  title: item.q,
-  content: (
-    <div className="faq__answer">
-      <p>{item.a}</p>
-    </div>
-  ),
-}));
 
 export function LandingPage() {
   useScrollAnimations();
@@ -209,56 +167,16 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 2. הבעיה */}
-        <section className="section lp-problem" id="problem" aria-labelledby="lp-problem-title">
-          <div className="container lp-narrow">
-            <h2 id="lp-problem-title" className="lp-problem__title">
-              {landingProblem.titleLines.map((line, index) => (
-                <span key={line} className={`lp-problem__line${index > 0 ? " lp-problem__line--strong" : ""}`}>
-                  {index > 0 ? " " : null}
-                  {line}
-                </span>
-              ))}
-            </h2>
-            <Reveal>
-              {landingProblem.intro.map((line) => (
-                <p key={line} className="lp-lead">
-                  <Rich text={line} />
-                </p>
-              ))}
-              <ul className="lp-pain-boxes">
-                {landingProblem.pains.map((pain) => (
-                  <li key={pain} className="lp-pain-box">
-                    {pain}
-                  </li>
-                ))}
-              </ul>
-              <p className="lp-problem__closing">{landingProblem.closing}</p>
-            </Reveal>
-          </div>
-        </section>
-
         {/* 3. איך עולים על המסילה */}
         <section className="section section--cream lp-stations" id="stations" aria-labelledby="lp-stations-title">
           <div className="container">
-            <WordReveal id="lp-stations-title" text={landingStations.title} className="measure-wide" />
-            <p className="lp-lead lp-lead--muted">{landingStations.intro}</p>
-            <StationsRail />
+            <StationsRail
+              header={<WordReveal id="lp-stations-title" text={landingStations.title} className="measure-wide" />}
+            />
           </div>
         </section>
 
-        {/* 4. הוכחות: קרוסלת צילומי מסך */}
-        <section className="section" id="testimonials" aria-labelledby="lp-proof-title">
-          <div className="container">
-            <WordReveal id="lp-proof-title" text={landingProof.title} />
-            <ProofWall />
-            <div className="lp-section-cta">
-              <CtaBlock source="landing_proof" />
-            </div>
-          </div>
-        </section>
-
-        {/* 5. המחשבון */}
+        {/* 4. המחשבון */}
         <section className="section section--cream lp-calc-section" id="calculator" aria-labelledby="lp-calc-title">
           <div className="container lp-narrow">
             <WordReveal id="lp-calc-title" text={landingCalculator.title} />
@@ -282,14 +200,13 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 6. למי זה מתאים */}
-        <section className="section lp-fit-section" id="fit" aria-labelledby="lp-fit-title">
+        {/* 5. הוכחות: קרוסלת צילומי מסך */}
+        <section className="section" id="testimonials" aria-labelledby="lp-proof-title">
           <div className="container">
-            <div className="lp-fit">
-              <WordReveal id="lp-fit-title" text={landingFit.title} />
-              <p className="lp-fit__subtitle">{landingFit.subtitle}</p>
-              <CheckRows items={landingFit.conditions} />
-              <WhatsAppAsk question={landingFit.consult} source="fit" />
+            <WordReveal id="lp-proof-title" text={landingProof.title} />
+            <ProofWall />
+            <div className="lp-section-cta">
+              <CtaBlock source="landing_proof" />
             </div>
           </div>
         </section>
@@ -307,12 +224,11 @@ export function LandingPage() {
               <p className="lp-build__highlight">{landingOffer.build.highlight}</p>
               <p className="lp-build__text">{landingOffer.build.text}</p>
             </Reveal>
-            <WhatsAppAsk question={landingOffer.consult} source="price" />
           </div>
         </section>
 
         {/* 8. מי אני */}
-        <section className="section" id="about" aria-labelledby="lp-personal-title">
+        <section className="section" id="about" aria-label="מי אני">
           <div className="container lp-personal">
             <Reveal className="lp-personal__photo">
               <img
@@ -327,44 +243,11 @@ export function LandingPage() {
               />
             </Reveal>
             <div className="lp-personal__copy">
-              <WordReveal id="lp-personal-title" text={landingPersonal.title} />
-              {landingPersonal.paragraphs.map((p) => (
-                <p key={p} className="lp-personal__text">
-                  {p}
-                </p>
-              ))}
-              <CheckRows items={landingPersonal.highlights} />
-              <p className="lp-join">{landingPersonal.join}</p>
+              <p className="lp-personal__text">{landingPersonal.text}</p>
             </div>
           </div>
-        </section>
-
-        {/* 9. שאלות נפוצות */}
-        <section className="section section--cream" id="faq" aria-labelledby="lp-faq-title">
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
-          />
           <div className="container">
-            <div className="faq">
-              <WordReveal id="lp-faq-title" text={landingFaq.title} />
-              <div className="faq__glass-stage">
-                <LiquidGlassAccordion items={faqItems} defaultOpen={["lq1"]} />
-              </div>
-              <div className="lp-section-cta">
-                <CtaBlock source="landing_faq" />
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lp-wa-link"
-                  onClick={() => track("whatsapp_click", { source: "landing_faq" })}
-                >
-                  <WhatsAppIcon />
-                  <span>{WHATSAPP_ASK}</span>
-                </a>
-              </div>
-            </div>
+            <WhatsAppAsk question={landingOffer.consult} source="about" />
           </div>
         </section>
 
