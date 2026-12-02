@@ -8,6 +8,7 @@ import { LandingCta } from "@/components/landing/LandingCta";
 import { StationsRail } from "@/components/landing/StationsRail";
 import { Calculator } from "@/components/landing/Calculator";
 import { StickyCta } from "@/components/landing/StickyCta";
+import { HeroVideo } from "@/components/landing/HeroVideo";
 import { WhatsAppAsk } from "@/components/landing/WhatsAppAsk";
 import { ProofCarousel } from "@/components/landing/ProofCarousel";
 import { SideNav } from "@/components/landing/SideNav";
@@ -157,6 +158,8 @@ export function LandingPage() {
                 </span>
               ))}
             </p>
+
+            <HeroVideo />
 
             <div className="lp-hero__actions">
               <CtaBlock source="landing_hero" />
