@@ -11,7 +11,7 @@ import { Calculator } from "@/components/landing/Calculator";
 import { StickyCta } from "@/components/landing/StickyCta";
 import { HeroVideo } from "@/components/landing/HeroVideo";
 import { WhatsAppAsk } from "@/components/landing/WhatsAppAsk";
-import { ProofCarousel } from "@/components/landing/ProofCarousel";
+import { ProofWall } from "@/components/landing/ProofWall";
 import { SideNav } from "@/components/landing/SideNav";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { CALCULATOR_PATH, whatsappUrl } from "@/config";
@@ -103,11 +103,6 @@ function OfferCard() {
         ))}
       </ul>
       <div className="lp-included__price">
-        <p className="lp-deadline__badge">
-          <span className="lp-spots__dot" aria-hidden="true" />
-          {landingOffer.priceDeadline.badge}
-        </p>
-        <p className="lp-price__amount">{landingOffer.price}</p>
         <PriceDeadline />
         <LandingCta source="landing_price" />
         <p className="lp-spots">
@@ -119,9 +114,10 @@ function OfferCard() {
   );
 }
 
-// כמה ימים נשארו עד שהמחיר עולה. מחושב רק בדפדפן (הדף עובר prerender), ונעלם אחרי התאריך.
+// המחיר עם הדחיפות: תגית "עד 31/12 · נשארו X ימים" מעל, ושורה קצרה עם המחיר הבא מתחת.
+// הספירה מחושבת רק בדפדפן (הדף עובר prerender). אחרי התאריך מוצג רק המחיר.
 function PriceDeadline() {
-  const { endsAt, rise, nextPrice, daysLeft } = landingOffer.priceDeadline;
+  const { endsAt, badge, daysLeft, rise, nextPrice } = landingOffer.priceDeadline;
   const [days, setDays] = useState<number | null>(null);
 
   useEffect(() => {
@@ -129,16 +125,20 @@ function PriceDeadline() {
     setDays(ms > 0 ? Math.ceil(ms / 86_400_000) : 0);
   }, [endsAt]);
 
-  if (days === 0) return null;
+  if (days === 0) return <p className="lp-price__amount">{landingOffer.price}</p>;
 
   return (
-    <div className="lp-deadline">
-      <p className="lp-deadline__rise">
-        {rise}
-        <strong>{nextPrice}</strong>
+    <>
+      <p className="lp-deadline__badge">
+        <span className="lp-spots__dot" aria-hidden="true" />
+        {badge}
+        {days ? <span className="lp-deadline__days"> · {daysLeft(days)}</span> : null}
       </p>
-      {days ? <p className="lp-deadline__days">{daysLeft(days)}</p> : null}
-    </div>
+      <p className="lp-price__amount">{landingOffer.price}</p>
+      <p className="lp-deadline__rise">
+        {rise} <strong>{nextPrice}</strong>
+      </p>
+    </>
   );
 }
 
@@ -251,7 +251,7 @@ export function LandingPage() {
         <section className="section" id="testimonials" aria-labelledby="lp-proof-title">
           <div className="container">
             <WordReveal id="lp-proof-title" text={landingProof.title} />
-            <ProofCarousel />
+            <ProofWall />
             <div className="lp-section-cta">
               <CtaBlock source="landing_proof" />
             </div>

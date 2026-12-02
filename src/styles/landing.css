@@ -4032,8 +4032,7 @@ button.lp-consult {
 .lp .lp-deadline__badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   padding: 6px 14px;
   border-radius: 999px;
   background: #fdf0e6;
@@ -4044,46 +4043,32 @@ button.lp-consult {
 }
 
 .lp-deadline__badge .lp-spots__dot {
-  margin-top: 0;
+  margin: 0;
+  margin-inline-end: 8px;
   background: #d9662b;
 }
 
 .lp .lp-included__price .lp-price__amount {
-  margin-bottom: 10px;
+  margin: 0;
 }
 
-.lp-deadline {
-  margin: 0 0 18px;
-  text-align: center;
-}
-
-.lp .lp-included p.lp-deadline__rise,
-.lp .lp-included p.lp-deadline__days,
-.lp .lp-included p.lp-deadline__badge {
+.lp .lp-included p.lp-deadline__rise {
+  margin: 4px 0 18px;
+  color: var(--lp-muted);
+  font-size: 0.98rem;
+  font-weight: 600;
+  white-space: nowrap;
   text-align: center;
   text-align-last: center;
 }
 
-.lp .lp-deadline__rise {
-  margin: 0;
-  color: var(--text);
-  font-size: 1.02rem;
-  font-weight: 600;
-}
-
 .lp-deadline__rise strong {
-  display: block;
-  font-size: 1.2rem;
   color: #b44a1c;
   font-weight: 800;
-  white-space: nowrap;
 }
 
-.lp .lp-deadline__days {
-  margin: 4px 0 0;
-  color: #9a3d12;
-  font-size: 0.92rem;
-  font-weight: 700;
+.lp-deadline__days {
+  white-space: pre;
 }
 
 /* ---------- הסרטון: כפתור הפעלת קול על הקיר הריק משמאל ---------- */
@@ -4145,5 +4130,105 @@ button.lp-consult {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* ---------- קיר המלצות: צילומי מסך מוטים ומפוזרים, בלי מסגרת לבנה ---------- */
+
+.lp .lp-wall {
+  display: flex;
+  gap: 18px;
+  margin: 32px calc(var(--page-gutter) * -1) 0;
+  padding: 18px var(--page-gutter) 28px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  align-items: center;
+}
+
+.lp-wall::-webkit-scrollbar {
+  display: none;
+}
+
+.lp-wall:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.lp .lp-wall__item {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  scroll-snap-align: center;
+  transform: translateY(var(--shift)) rotate(var(--tilt));
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* האנימציה בגלילה לא דורסת את ההטיה */
+.lp .lp-wall__item.lp-anim {
+  opacity: 0;
+  transform: translateY(calc(var(--shift) + 36px)) rotate(calc(var(--tilt) * 2.5)) scale(0.94);
+}
+
+.lp .lp-wall__item.lp-anim.is-in {
+  opacity: 1;
+  transform: translateY(var(--shift)) rotate(var(--tilt));
+}
+
+/* במובייל כל הצילומים באותו גובה מקסימלי, כדי שהרצועה לא תהיה גבוהה וריקה */
+.lp-wall__item img {
+  display: block;
+  width: min(80vw, 290px * var(--ratio));
+  height: auto;
+  border-radius: 14px;
+  box-shadow:
+    0 2px 6px rgba(23, 37, 34, 0.08),
+    0 18px 40px rgba(23, 37, 34, 0.16);
+}
+
+.lp .lp-wall__item:hover,
+.lp .lp-wall__item.is-in:hover {
+  transform: translateY(var(--shift)) rotate(0deg) scale(1.04);
+  transition-delay: 0ms;
+  z-index: 2;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .lp .lp-wall {
+    display: block;
+    columns: 2;
+    column-gap: 28px;
+    margin-inline: auto;
+    padding: 12px 8px 8px;
+    max-width: 62rem;
+    overflow: visible;
+  }
+
+  .lp .lp-wall__item {
+    break-inside: avoid;
+    margin-bottom: 30px;
+  }
+
+  .lp-wall__item img {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1100px) {
+  .lp .lp-wall {
+    columns: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp .lp-wall__item,
+  .lp .lp-wall__item.lp-anim {
+    transition: none;
+    opacity: 1;
+    transform: rotate(var(--tilt));
   }
 }
