@@ -19,7 +19,7 @@ export function HeroVideo() {
         ref={ref}
         className="lp-vsl__video"
         src="/videos/vsl.mp4"
-        poster="/images/vsl-poster.jpg"
+        poster="/images/vsl-cover.jpg"
         preload="none"
         playsInline
         controls={started}

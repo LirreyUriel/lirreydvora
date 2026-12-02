@@ -246,7 +246,9 @@
   display: grid;
   place-items: center;
   border: 0;
-  padding: 0;
+  /* הפנים באמצע הפריים, אז הכפתור יושב על הקיר הריק משמאל ולא מסתיר אותן. */
+  justify-items: left;
+  padding: 0 0 0 11%;
   background: rgba(0, 0, 0, 0.12);
   cursor: pointer;
 }
