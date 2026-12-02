@@ -3839,3 +3839,311 @@ button.lp-consult {
   font-weight: 650;
   line-height: 1.6;
 }
+
+/* =====================================================================
+   v6: רקע זורם, אנימציות גלילה, מסילה אנכית במובייל, דחיפות במחיר והפעלה אוטומטית של הסרטון.
+   ===================================================================== */
+
+/* ---------- רקע: גוונים שמתחלפים לאורך הדף במקום מלבנים של סקשנים ---------- */
+
+.lp {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    var(--cream) 0%,
+    var(--warm-white) 14%,
+    color-mix(in srgb, var(--cream) 70%, var(--sage)) 30%,
+    var(--warm-white) 44%,
+    var(--cream) 58%,
+    color-mix(in srgb, var(--warm-white) 80%, var(--gold-soft)) 72%,
+    var(--warm-white) 86%,
+    var(--cream) 100%
+  );
+}
+
+.lp > header,
+.lp > main,
+.lp > footer {
+  position: relative;
+  z-index: 1;
+}
+
+.lp .lp-top,
+.lp .lp-hero,
+.lp main > .section,
+.lp main > .section--cream {
+  background: transparent;
+}
+
+.lp-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lp-bg__blob {
+  position: absolute;
+  width: clamp(340px, 62vw, 820px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--blob), transparent);
+  opacity: 0.9;
+  animation: lp-blob-drift 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.lp-bg__blob--1 { --blob: color-mix(in srgb, var(--sage) 55%, transparent); top: 4%;  right: -18%; }
+.lp-bg__blob--2 { --blob: color-mix(in srgb, var(--gold-soft) 40%, transparent); top: 13%; left: -22%; animation-delay: -6s; }
+.lp-bg__blob--3 { --blob: color-mix(in srgb, #7fb8a4 42%, transparent); top: 24%; right: -16%; animation-delay: -12s; }
+.lp-bg__blob--4 { --blob: color-mix(in srgb, var(--sage) 48%, transparent); top: 37%; left: -20%; animation-delay: -3s; }
+.lp-bg__blob--5 { --blob: color-mix(in srgb, var(--gold-soft) 42%, transparent); top: 50%; right: -20%; animation-delay: -9s; }
+.lp-bg__blob--6 { --blob: color-mix(in srgb, #7fb8a4 38%, transparent); top: 62%; left: -18%; animation-delay: -15s; }
+.lp-bg__blob--7 { --blob: color-mix(in srgb, var(--sage) 50%, transparent); top: 74%; right: -22%; animation-delay: -5s; }
+.lp-bg__blob--8 { --blob: color-mix(in srgb, var(--gold-soft) 36%, transparent); top: 86%; left: -16%; animation-delay: -11s; }
+
+@keyframes lp-blob-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4vw, 3vh, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(3vw, -2vh, 0) scale(0.95);
+  }
+}
+
+/* ---------- אנימציות כניסה בגלילה (המחלקות נוספות ב-useScrollAnimations) ---------- */
+
+.lp-anim {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--lp-anim-delay, 0ms);
+}
+
+.lp-anim.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.lp-pain-box.lp-anim,
+.lp-track__vitem.lp-anim {
+  transform: translate3d(-24px, 0, 0);
+}
+
+.lp-pain-box.lp-anim.is-in,
+.lp-track__vitem.lp-anim.is-in {
+  transform: none;
+}
+
+/* ---------- המסילה: שבירת שורה בטקסט, ורשימה אנכית במובייל ---------- */
+
+.lp .lp-track__text {
+  white-space: pre-line;
+}
+
+.lp-track__vlist {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .lp-track {
+    display: none;
+  }
+
+  .lp .lp-track__vlist {
+    position: relative;
+    display: grid;
+    gap: 16px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* קו המסילה עובר במרכז העיגולים, לאורך כל הרשימה */
+  .lp-track__vlist::before {
+    content: "";
+    position: absolute;
+    inset-block: 20px;
+    inset-inline-start: 18px;
+    width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--gold), color-mix(in srgb, var(--gold) 35%, var(--beige)));
+  }
+
+  .lp .lp-track__vitem {
+    position: relative;
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 14px;
+    align-items: start;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lp-track__vitem .lp-track__num {
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+    box-shadow: 0 0 0 5px var(--cream);
+  }
+
+  .lp-track__vitem.is-in .lp-track__num,
+  .lp-track__vitem:not(.lp-anim) .lp-track__num {
+    background: var(--deep-green);
+    border-color: var(--deep-green);
+    color: var(--cream);
+    transition-delay: calc(var(--lp-anim-delay, 0ms) + 250ms);
+  }
+
+  .lp .lp-track__vbody,
+  .lp .lp-track__vbody * {
+    text-align: start;
+    text-align-last: auto;
+  }
+
+  .lp-track__vbody {
+    padding: 16px 16px 14px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--warm-white) 88%, transparent);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .lp-track__vbody .lp-track__name {
+    margin: 0;
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
+
+  .lp .lp-track__vbody .lp-track__text {
+    margin: 6px 0 0;
+    font-size: 1rem;
+  }
+}
+
+/* ---------- דחיפות במחיר: בתוקף עד 31/12 ---------- */
+
+.lp .lp-deadline__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fdf0e6;
+  border: 1px solid color-mix(in srgb, #d9662b 35%, transparent);
+  color: #9a3d12;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.lp-deadline__badge .lp-spots__dot {
+  margin-top: 0;
+  background: #d9662b;
+}
+
+.lp .lp-included__price .lp-price__amount {
+  margin-bottom: 10px;
+}
+
+.lp-deadline {
+  margin: 0 0 18px;
+  text-align: center;
+}
+
+.lp .lp-included p.lp-deadline__rise,
+.lp .lp-included p.lp-deadline__days,
+.lp .lp-included p.lp-deadline__badge {
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp .lp-deadline__rise {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.lp-deadline__rise strong {
+  display: block;
+  font-size: 1.2rem;
+  color: #b44a1c;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.lp .lp-deadline__days {
+  margin: 4px 0 0;
+  color: #9a3d12;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* ---------- הסרטון: כפתור הפעלת קול על הקיר הריק משמאל ---------- */
+
+.lp-vsl__unmute {
+  position: absolute;
+  left: 4%;
+  bottom: 7%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--deep-green);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  animation: lp-unmute-pulse 2.2s ease-in-out infinite;
+}
+
+.lp-vsl__unmute:hover,
+.lp-vsl__unmute:focus-visible {
+  transform: scale(1.05);
+}
+
+.lp-vsl__unmute:focus-visible {
+  outline: 3px solid var(--warm-white);
+  outline-offset: 2px;
+}
+
+@keyframes lp-unmute-pulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 0 0 color-mix(in srgb, var(--gold) 60%, transparent);
+  }
+  50% {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 0 10px transparent;
+  }
+}
+
+@media (max-width: 767px) {
+  .lp-vsl__unmute {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-bg__blob,
+  .lp-vsl__unmute {
+    animation: none;
+  }
+
+  .lp-anim {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

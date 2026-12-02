@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
@@ -33,6 +34,7 @@ import {
   landingTagline,
   WHATSAPP_ASK,
 } from "@/content/landing";
+import { useScrollAnimations } from "@/components/landing/useScrollAnimations";
 import "@/styles/landing.css";
 
 function CheckIcon() {
@@ -101,13 +103,41 @@ function OfferCard() {
         ))}
       </ul>
       <div className="lp-included__price">
+        <p className="lp-deadline__badge">
+          <span className="lp-spots__dot" aria-hidden="true" />
+          {landingOffer.priceDeadline.badge}
+        </p>
         <p className="lp-price__amount">{landingOffer.price}</p>
+        <PriceDeadline />
         <LandingCta source="landing_price" />
         <p className="lp-spots">
           <span className="lp-spots__dot" aria-hidden="true" />
           <span>{CTA_DETAILS}</span>
         </p>
       </div>
+    </div>
+  );
+}
+
+// כמה ימים נשארו עד שהמחיר עולה. מחושב רק בדפדפן (הדף עובר prerender), ונעלם אחרי התאריך.
+function PriceDeadline() {
+  const { endsAt, rise, nextPrice, daysLeft } = landingOffer.priceDeadline;
+  const [days, setDays] = useState<number | null>(null);
+
+  useEffect(() => {
+    const ms = new Date(endsAt).getTime() - Date.now();
+    setDays(ms > 0 ? Math.ceil(ms / 86_400_000) : 0);
+  }, [endsAt]);
+
+  if (days === 0) return null;
+
+  return (
+    <div className="lp-deadline">
+      <p className="lp-deadline__rise">
+        {rise}
+        <strong>{nextPrice}</strong>
+      </p>
+      {days ? <p className="lp-deadline__days">{daysLeft(days)}</p> : null}
     </div>
   );
 }
@@ -133,8 +163,20 @@ const faqItems = landingFaq.items.map((item, index) => ({
 }));
 
 export function LandingPage() {
+  useScrollAnimations();
+
   return (
     <div className="lp">
+      <div className="lp-bg" aria-hidden="true">
+        <span className="lp-bg__blob lp-bg__blob--1" />
+        <span className="lp-bg__blob lp-bg__blob--2" />
+        <span className="lp-bg__blob lp-bg__blob--3" />
+        <span className="lp-bg__blob lp-bg__blob--4" />
+        <span className="lp-bg__blob lp-bg__blob--5" />
+        <span className="lp-bg__blob lp-bg__blob--6" />
+        <span className="lp-bg__blob lp-bg__blob--7" />
+        <span className="lp-bg__blob lp-bg__blob--8" />
+      </div>
       <header className="lp-top">
         <div className="lp-top__inner">
           <Logo href="/#top" compact />
