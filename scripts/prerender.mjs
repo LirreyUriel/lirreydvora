@@ -1,6 +1,6 @@
 // מכניס את ה-HTML המרונדר של האפליקציה לתוך dist/index.html אחרי ה-build,
 // ויוצר קובץ HTML נפרד לכל דף נוסף (מאמרים) עם title ו-meta משלו.
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
@@ -10,11 +10,35 @@ const distDir = resolve(root, "dist");
 const indexPath = resolve(distDir, "index.html");
 const serverDir = resolve(root, "dist-ssr");
 
-const { render, prerenderPaths, resolveRoute, routeMeta, llmsFull, sitemap } = await import(
+const { render, prerenderPaths, resolveRoute, routeMeta, llmsFull, sitemap, calculatorMeta } = await import(
   pathToFileURL(resolve(serverDir, "entry-server.js")).href
 );
-const template = await readFile(indexPath, "utf8");
+// הפונט העברי נטען מראש: כותרת ההירו (ה-LCP במובייל) לא מחכה שה-CSS ייקרא כדי לגלות שהוא צריך אותו.
+const hebrewFont = (await readdir(resolve(distDir, "assets"))).find((name) => /^rubik-hebrew-wght-normal-.*\.woff2$/.test(name));
+if (!hebrewFont) throw new Error("prerender: Hebrew font file not found in dist/assets");
+const template = (await readFile(indexPath, "utf8")).replace(
+  '    <link rel="icon"',
+  `    <link rel="preload" as="font" type="font/woff2" href="/assets/${hebrewFont}" crossorigin />
+
+    <link rel="icon"`,
+);
 const marker = '<div id="root"></div>';
+
+// שאר הדפים טוענים את App כקובץ JS נפרד (main.tsx). טוענים אותו מראש, במקביל לקוד הראשי.
+const appChunk = (await readdir(resolve(distDir, "assets"))).find((name) => /^App-.*\.js$/.test(name));
+if (!appChunk) throw new Error("prerender: App chunk not found in dist/assets");
+const withAppPreload = (html) =>
+  html.replace("  </head>", `    <link rel="modulepreload" crossorigin href="/assets/${appChunk}" />
+  </head>`);
+
+// עמודי המחשבון טוענים את CalculatorApp כקובץ נפרד.
+const calcChunk = (await readdir(resolve(distDir, "assets"))).find((name) => /^CalculatorApp-.*\.js$/.test(name));
+if (!calcChunk) throw new Error("prerender: CalculatorApp chunk not found in dist/assets");
+const calcCss = (await readdir(resolve(distDir, "assets"))).find((name) => /^CalculatorApp-.*\.css$/.test(name));
+const withCalcPreload = (html) =>
+  html.replace("  </head>", `    <link rel="modulepreload" crossorigin href="/assets/${calcChunk}" />
+${calcCss ? `    <link rel="stylesheet" crossorigin href="/assets/${calcCss}" />
+` : ""}  </head>`);
 
 if (!template.includes(marker)) throw new Error("prerender: root marker not found in dist/index.html");
 
@@ -84,7 +108,7 @@ async function withMeta(html, meta) {
   if (meta.article) {
     extra.push(`<meta property="article:published_time" content="${meta.article.published}" />`);
     extra.push(`<meta property="article:modified_time" content="${meta.article.modified}" />`);
-    extra.push(`<meta property="article:author" content="${SITE}/about/" />`);
+    extra.push(`<meta property="article:author" content="${SITE}/#about" />`);
     extra.push(`<meta property="article:section" content="${escapeAttr(meta.article.section)}" />`);
     for (const tag of meta.article.tags) extra.push(`<meta property="article:tag" content="${escapeAttr(tag)}" />`);
   }
@@ -99,8 +123,17 @@ await writeFile(indexPath, template.replace(marker, `<div id="root">${render("/"
 
 for (const path of prerenderPaths()) {
   const meta = routeMeta(resolveRoute(path));
-  const html = (await withMeta(template, meta)).replace(marker, `<div id="root">${render(path)}</div>`);
+  const html = withAppPreload(await withMeta(template, meta)).replace(marker, `<div id="root">${render(path)}</div>`);
   const outDir = resolve(distDir, `.${path}`);
+  await mkdir(outDir, { recursive: true });
+  await writeFile(resolve(outDir, "index.html"), html);
+}
+
+for (const meta of calculatorMeta()) {
+  let html = withCalcPreload(await withMeta(template, meta));
+  if (meta.noindex) html = setMeta(html, "robots", "noindex, follow");
+  html = html.replace(marker, `<div id="root">${render(meta.path)}</div>`);
+  const outDir = resolve(distDir, `.${meta.path}`);
   await mkdir(outDir, { recursive: true });
   await writeFile(resolve(outDir, "index.html"), html);
 }
@@ -114,4 +147,4 @@ if (!homeModified) throw new Error("prerender: home dateModified not found in in
 await writeFile(resolve(distDir, "sitemap.xml"), sitemap(homeModified));
 
 await rm(serverDir, { recursive: true, force: true });
-console.log(`prerender: rendered / and ${prerenderPaths().join(", ")}`);
+console.log(`prerender: rendered / and ${[...prerenderPaths(), ...calculatorMeta().map((m) => m.path)].join(", ")}`);

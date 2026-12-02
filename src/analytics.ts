@@ -4,7 +4,6 @@ export type CtaSource =
   | "header"
   | "how_it_works"
   | "about"
-  | "about_page"
   | "final_cta"
   | "article"
   | "quiz_result"
@@ -108,9 +107,33 @@ function isLocalHost() {
 export function startAnalytics() {
   if (started || typeof window === "undefined" || !analyticsEnabled() || isLocalHost()) return;
   started = true;
-  if (googleTagIds.length) loadGoogleAnalytics(googleTagIds);
-  if (GTM_CONTAINER_ID) loadGoogleTagManager(GTM_CONTAINER_ID);
-  if (clarityId) loadClarity(clarityId);
+  // התורים (dataLayer, gtag, clarity) מוכנים מיד, כך שאירועים מהשניות הראשונות נשמרים.
+  // הסקריפטים עצמם כבדים, אז מזריקים אותם רק אחרי שהעמוד נטען והדפדפן פנוי,
+  // כדי שלא יתחרו בטעינה הראשונה ולא יעכבו את התגובה ללחיצות הראשונות (LCP ו-INP).
+  const scripts: (() => void)[] = [];
+  if (googleTagIds.length) scripts.push(loadGoogleAnalytics(googleTagIds));
+  if (GTM_CONTAINER_ID) scripts.push(loadGoogleTagManager(GTM_CONTAINER_ID));
+  if (clarityId) {
+    const inject = loadClarity(clarityId);
+    if (inject) scripts.push(inject);
+  }
+  whenIdleAfterLoad(() => scripts.forEach((inject) => inject()));
+}
+
+function whenIdleAfterLoad(run: () => void) {
+  const idle = () => {
+    if ("requestIdleCallback" in window) window.requestIdleCallback(run, { timeout: 3000 });
+    else setTimeout(run, 1000);
+  };
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
+}
+
+function injectScript(src: string) {
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = src;
+  document.head.appendChild(script);
 }
 
 // ?debug=1 בכתובת שולח את האירועים במצב דיבאג, כדי לראות אותם ב-DebugView של GA4.
@@ -139,23 +162,17 @@ function loadGoogleAnalytics(ids: string[]) {
     window.gtag("config", id, { send_page_view: false, ...(debug ? { debug_mode: true } : {}) });
   }
 
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${ids[0]}`;
-  document.head.appendChild(script);
+  return () => injectScript(`https://www.googletagmanager.com/gtag/js?id=${ids[0]}`);
 }
 
 function loadGoogleTagManager(id: string) {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
 
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtm.js?id=${id}`;
-  document.head.appendChild(script);
+  return () => injectScript(`https://www.googletagmanager.com/gtm.js?id=${id}`);
 }
 
-function loadClarity(id: string) {
+function loadClarity(id: string): (() => void) | undefined {
   if (window.clarity) return;
 
   const queued: unknown[][] = [];
@@ -165,17 +182,12 @@ function loadClarity(id: string) {
   clarity.q = queued;
   window.clarity = clarity;
 
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.clarity.ms/tag/${id}`;
-  const firstScript = document.getElementsByTagName("script")[0];
-  if (firstScript?.parentNode) firstScript.parentNode.insertBefore(script, firstScript);
-  else document.head.appendChild(script);
+  return () => injectScript(`https://www.clarity.ms/tag/${id}`);
 }
 
 // מה נמדד בעמוד הנוכחי. מצורף לכל אירוע, כך שאפשר לראות ב-GA4 ובקלריטי תוצאות לכל מאמר בנפרד.
 export type PageContext = {
-  page_type: "landing" | "home" | "projects" | "article" | "about";
+  page_type: "landing" | "home" | "projects" | "article" | "calculator" | "privacy";
   article_slug?: string;
   article_title?: string;
 };

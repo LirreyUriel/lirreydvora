@@ -6,7 +6,6 @@ export const hero = data.hero;
 export const shift = data.shift;
 export const statement = data.statement;
 export const about = data.about;
-export const aboutPage = data.aboutPage;
 export const outcomes = data.outcomes;
 export const story = data.story;
 export const leadForm = data.leadForm;

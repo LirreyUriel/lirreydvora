@@ -1,4 +1,5 @@
-import data from "./data/automations.json";
+// with { type: "json" }: בלי זה Node (שמריץ את npm test) מסרב לייבא קובץ JSON. Vite מקבל את זה כרגיל.
+import data from "./data/automations.json" with { type: "json" };
 
 // האוטומציות שהשאלון יכול להציע. אוטומציה שיש TODO בשם או בתיאור שלה לא תוצג באתר.
 

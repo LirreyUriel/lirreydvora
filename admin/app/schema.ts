@@ -29,7 +29,7 @@ export const groups: Group[] = [
       { id: "story", file: "site", path: ["story"], title: "איך ייראו אוטומציות (לשוניות)", preview: "/wellness/#automations" },
       { id: "projectsTeaser", file: "articles", path: ["projectsTeaser"], title: "סקשן הפרויקטים", preview: "/wellness/#projects" },
       { id: "shift", file: "site", path: ["shift"], title: "הזמנה לשאלון", preview: "/wellness/#quiz" },
-      { id: "about", file: "site", path: ["about"], title: "למה לעבוד איתי", hint: "מוצג גם בדף הבית וגם בעמוד אודות.", preview: "/wellness/#about" },
+      { id: "about", file: "site", path: ["about"], title: "למה לעבוד איתי", hint: "מוצג בדף ה-Wellness.", preview: "/wellness/#about" },
       { id: "howItWorks", file: "site", path: ["howItWorks"], title: "איך מתחילים", preview: "/wellness/#how-it-works" },
       { id: "faq", file: "site", path: ["faq"], title: "שאלות ותשובות", preview: "/wellness/#faq" },
       { id: "leadForm", file: "site", path: ["leadForm"], title: "טופס פנייה", preview: "/wellness/#contact" },
@@ -39,7 +39,6 @@ export const groups: Group[] = [
   {
     title: "עמוד אודות",
     sections: [
-      { id: "aboutPage", file: "site", path: ["aboutPage"], title: "עמוד אודות", hint: "הסיפור עצמו נלקח מ\"למה לעבוד איתי\" בדף הבית.", preview: "/about/" },
       { id: "author", file: "articles", path: ["author"], title: "תיבת הכותבת", hint: "מוצגת בכרטיסי הפרויקטים ובסוף כל פרויקט.", preview: "/articles/" },
     ],
   },

@@ -16,60 +16,30 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ArticlesPage } from "@/pages/ArticlesPage";
 import { ArticlePage } from "@/pages/ArticlePage";
-import { AboutPage } from "@/pages/AboutPage";
-import { LandingPage } from "@/pages/LandingPage";
-import { resolveRoute, routeMeta } from "@/routes";
-import { trackPageView } from "@/analytics";
-import { startScrollFallback } from "@/scrollEffects";
+import { LandingApp } from "@/LandingApp";
+import { resolveRoute, routeMeta, type Route } from "@/routes";
+import { usePageSetup } from "@/usePageSetup";
 import { useEffect } from "react";
 
+// כל הדפים. ב-build הוא מרנדר מראש את כולם (entry-server.tsx); בדפדפן הוא נטען רק בדפים שאינם דף הנחיתה (main.tsx).
 export default function App({ path }: { path: string }) {
   const route = resolveRoute(path);
+  if (route.kind === "landing") return <LandingApp />;
+  return <Site route={route} path={path} />;
+}
 
-  useEffect(() => {
-    trackPageView(
-      route.kind === "article"
-        ? { page_type: "article", article_slug: route.article.slug, article_title: route.article.title }
-        : {
-            page_type:
-              route.kind === "articles" ? "projects" : route.kind === "about" ? "about" : route.kind === "landing" ? "landing" : "home",
-          },
-    );
-    return startScrollFallback();
-  }, []);
-
-  // כתובת עם עוגן (lirrey.com/#contact) נפתחת על הסקשן. הדפדפן קופץ לבד רק אם הסקשן כבר קיים בטעינה,
-  // ותמונות שנטענות מעליו מזיזות אותו, אז קופצים שוב אחרי הרינדור ואחרי שהעמוד נטען.
-  useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (!id) return;
-    // instant: ה-scroll-behavior: smooth של העמוד היה מגלגל את כל הדף מההתחלה.
-    const jump = () => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "instant" });
-    requestAnimationFrame(jump);
-    if (document.readyState === "complete") return;
-    window.addEventListener("load", jump, { once: true });
-    return () => window.removeEventListener("load", jump);
-  }, []);
+function Site({ route, path }: { route: Exclude<Route, { kind: "landing" }>; path: string }) {
+  usePageSetup(
+    route.kind === "article"
+      ? { page_type: "article", article_slug: route.article.slug, article_title: route.article.title }
+      : { page_type: route.kind === "articles" ? "projects" : "home" },
+  );
 
   // ב-build הכותרת כבר נכתבת לכל דף; כאן זה בשביל סביבת הפיתוח.
   useEffect(() => {
     const meta = routeMeta(resolveRoute(path));
     if (meta) document.title = meta.title;
   }, [path]);
-
-  // דף האבחון בשיטת המסילה (/) עומד בפני עצמו: הדר, פוטר וכפתור דביק משלו.
-  if (route.kind === "landing") {
-    return (
-      <>
-        <ScrollProgress />
-        <a className="skip-link" href="#main">
-          דילוג לתוכן
-        </a>
-        <LandingPage />
-        <ConsentBanner />
-      </>
-    );
-  }
 
   return (
     <>
@@ -95,8 +65,6 @@ export default function App({ path }: { path: string }) {
           </>
         ) : route.kind === "articles" ? (
           <ArticlesPage />
-        ) : route.kind === "about" ? (
-          <AboutPage />
         ) : (
           <ArticlePage article={route.article} />
         )}

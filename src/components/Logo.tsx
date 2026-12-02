@@ -12,7 +12,8 @@ export function Logo({ href = `${WELLNESS_PATH}#top`, compact = false, inverted 
   return (
     <a href={href} className={`brand ${inverted ? "brand--inverted" : ""}`}>
       <img
-        src="/images/logo.png"
+        src="/images/logo-84.webp"
+        srcSet="/images/logo-84.webp 2x, /images/logo-128.webp 3x"
         alt=""
         width={42}
         height={39}

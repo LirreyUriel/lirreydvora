@@ -29,8 +29,6 @@ Lirrey Dvora is an Israel-based business automation and AI expert. She runs a pa
 - אפיון, עיצוב והטמעה של מערכת PropTech בסטרטאפ ישראלי
 - מתוך כל אלה גיבשה את שיטת המסילה: שיטה מבוססת מחקרים וניסיון בשטח שמגדילה רווחיות של עסקים בשבועות בודדים
 
-עמוד אודות (About page): https://lirrey.com/about/
-
 ## אוטומציות לעסקי Wellness (Wellness businesses)
 
 לצד האבחון, לירי מאפיינת, בונה ומטמיעה אוטומציות מותאמות אישית לעסקי Wellness וגוף-נפש: קליניקות ומטפלים, סטודיו לכושר ויוגה, תזונאים, מנחי סדנאות וריטריטים. אתר ייעודי: https://lirrey.com/wellness/

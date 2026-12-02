@@ -1,5 +1,4 @@
 import { WELLNESS_PATH, whatsappUrl } from "@/config";
-import { about, aboutPage } from "@/content/site";
 import {
   articleModified,
   articlePath,
@@ -17,7 +16,6 @@ export type Route =
   | { kind: "landing" }
   | { kind: "home" }
   | { kind: "articles" }
-  | { kind: "about" }
   | { kind: "article"; article: Article };
 
 export type RouteMeta = {
@@ -48,14 +46,13 @@ export function resolveRoute(path: string): Route {
   const current = normalize(path);
   if (current === WELLNESS_PATH) return { kind: "home" };
   if (current === articlesPage.path) return { kind: "articles" };
-  if (current === aboutPage.path) return { kind: "about" };
   const article = articles.find((item) => articlePath(item) === current);
   return article ? { kind: "article", article } : { kind: "landing" };
 }
 
 // דפים שמרונדרים מראש ב-build. דף הנחיתה ב-/ משתמש ב-meta שכבר נמצאים ב-index.html.
 export function prerenderPaths() {
-  return [WELLNESS_PATH, aboutPage.path, articlesPage.path, ...articles.map(articlePath)];
+  return [WELLNESS_PATH, articlesPage.path, ...articles.map(articlePath)];
 }
 
 const escapeXml = (value: string) =>
@@ -68,7 +65,6 @@ export function sitemap(homeModified: string) {
   const entries = [
     { path: "/", lastmod: homeModified, changefreq: "monthly", priority: "1.0", images: ["/og-masila.png", "/images/landing/lirrey.jpg"] },
     { path: WELLNESS_PATH, lastmod: homeModified, changefreq: "monthly", priority: "0.9", images: ["/og.png", "/images/about.jpg"] },
-    { path: aboutPage.path, lastmod: homeModified, changefreq: "monthly", priority: "0.8", images: [about.image] },
     { path: articlesPage.path, lastmod: latest, changefreq: "weekly", priority: "0.7", images: [] },
     ...articles.map((article) => ({
       path: articlePath(article),
@@ -182,60 +178,6 @@ export function routeMeta(route: Route): RouteMeta | null {
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${SITE}/#business` },
         primaryImageOfPage: `${SITE}/og.png`,
-      },
-    };
-  }
-
-  if (route.kind === "about") {
-    const url = `${SITE}${aboutPage.path}`;
-    return {
-      title: aboutPage.seoTitle,
-      description: aboutPage.description,
-      path: aboutPage.path,
-      image: about.image,
-      imageAlt: about.imageAlt,
-      type: "profile",
-      jsonLd: {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "ProfilePage",
-            "@id": `${url}#webpage`,
-            url,
-            name: aboutPage.seoTitle,
-            description: aboutPage.description,
-            inLanguage: "he-IL",
-            isPartOf: { "@id": `${SITE}/#website` },
-            mainEntity: { "@id": `${SITE}/#lirrey` },
-            primaryImageOfPage: `${SITE}${about.image}`,
-          },
-          {
-            "@type": "Person",
-            "@id": `${SITE}/#lirrey`,
-            name: author.name,
-            alternateName: "Lirrey Dvora",
-            jobTitle: "מומחית לאוטומציות ו-AI לעסקים",
-            description: about.paragraphs[0],
-            image: `${SITE}${about.image}`,
-            url,
-            worksFor: { "@id": `${SITE}/#business` },
-            knowsLanguage: ["he", "en"],
-            hasCredential: {
-              "@type": "EducationalOccupationalCredential",
-              credentialCategory: "degree",
-              name: "MBA בהצטיינות, התמחות בשיווק דיגיטלי",
-            },
-            knowsAbout: ["אוטומציה עסקית", "אוטומציות AI", "אבחון יעילות עסקית", "אסטרטגיה עסקית", "שיווק דיגיטלי", "ניהול לידים ו-CRM", "אוטומציות וואטסאפ", "Make", "Airtable"],
-          },
-          {
-            "@type": "BreadcrumbList",
-            "@id": `${url}#breadcrumb`,
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: articlesPage.home, item: `${SITE}${WELLNESS_PATH}` },
-              { "@type": "ListItem", position: 2, name: aboutPage.title, item: url },
-            ],
-          },
-        ],
       },
     };
   }

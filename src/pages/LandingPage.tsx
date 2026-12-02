@@ -318,13 +318,18 @@ export function LandingPage() {
           <Logo href="/#top" inverted compact />
           <p>{landingFooter.signature}</p>
           <SocialLinks />
-          <details className="site-footer__privacy">
-            <summary>{privacy.summary}</summary>
-            <p>{privacy.note}</p>
-            <button type="button" className="site-footer__consent" onClick={openConsentSettings}>
-              {privacy.settings}
-            </button>
-          </details>
+          <div className="lp-footer__meta">
+            <a className="lp-footer__projects" href={landingFooter.projects.href}>
+              {landingFooter.projects.label}
+            </a>
+            <details className="site-footer__privacy">
+              <summary>{privacy.summary}</summary>
+              <p>{privacy.note}</p>
+              <button type="button" className="site-footer__consent" onClick={openConsentSettings}>
+                {privacy.settings}
+              </button>
+            </details>
+          </div>
         </div>
       </footer>
 

@@ -29,3 +29,23 @@ export const QUIZ_WEBHOOK_URL =
 // מחובר לאוטומציה "טופס באתר ← מילאו טופס" בבסיס Clients ב-Airtable, שיוצרת שורה בטבלת "מילאו טופס".
 export const LEAD_FORM_WEBHOOK_URL =
   "https://hooks.airtable.com/workflows/v1/genericWebhook/appkBihHRyfzNadpq/wflMTouYD0xkWkSaV/wtr6NjU8Mv4VmVx4L";
+
+// ---------- מחשבון המתעניינים (/calculator/) ----------
+export const CALCULATOR_PATH = "/calculator/";
+export const CALCULATOR_THANKS_PATH = "/calculator/thanks/";
+export const PRIVACY_PATH = "/privacy/";
+
+// כתובת שמקבלת את טופס המחשבון (POST, גוף JSON לפי חוזה הנתונים: src/calculator/payload.ts).
+// מחובר לאוטומציה בבסיס Clients ב-Airtable, שיוצרת שורה, שולחת את קובץ שיטת המסילה ומתריעה כשהליד עבר את הסף.
+// הכתובת מאפשרת ליצור שורות, אז לא מדפיסים אותה ללוגים. בפיתוח מקומי לא שולחים אליה בכלל.
+export const CALCULATOR_WEBHOOK_URL =
+  "https://hooks.airtable.com/workflows/v1/genericWebhook/appkBihHRyfzNadpq/wfle6rX3oyviFuKsP/wtrjR61NJIpitbYo0";
+
+// קישור ליומן לשיחת ההיכרות (Calendly, Google Calendar וכו'). ריק = הכפתור לא מוצג.
+export const CALENDAR_URL = "https://cal.com/lirrey/rail";
+
+// סרטון קצר (30-60 שניות) בעמוד התודה למי שעבר את הסף, למשל "/videos/calculator-intro.mp4". ריק = בלי סרטון.
+export const CALCULATOR_VIDEO_URL = "";
+
+// מזהה פיקסל מטא (ספרות בלבד, מ-Events Manager). ריק = הפיקסל לא נטען.
+export const META_PIXEL_ID = "1036658516142468";

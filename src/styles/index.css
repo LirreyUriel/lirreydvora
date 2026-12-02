@@ -4404,53 +4404,6 @@ html.no-scroll-timeline .pull-quote.is-in .pull-quote__text {
 }
 
 /* עמוד אודות */
-.about-page__header {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.about-page__photo {
-  flex: none;
-  width: 132px;
-  height: 132px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--border);
-}
-
-.about-page__subtitle {
-  margin-top: 8px;
-  color: var(--muted-text);
-  font-size: 1.05rem;
-}
-
-.about-page__list {
-  display: grid;
-  gap: 10px;
-  padding-inline-start: 1.2em;
-}
-
-@media (max-width: 560px) {
-  .about-page__header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .about-page__photo {
-    width: 96px;
-    height: 96px;
-  }
-}
-
-.about-more {
-  font-weight: 600;
-  color: var(--deep-green);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 a.post__author {
   text-decoration: none;
 }
