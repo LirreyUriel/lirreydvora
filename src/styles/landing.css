@@ -4193,7 +4193,8 @@ button.lp-consult {
 /* במובייל כל הצילומים באותו גובה מקסימלי, כדי שהרצועה לא תהיה גבוהה וריקה */
 .lp-wall__item img {
   display: block;
-  width: min(80vw, 290px * var(--ratio));
+  /* 70% מרוחב המסך לכל היותר, כדי שבכל רזולוציה יציץ צילום מכל צד */
+  width: min(70vw, 290px * var(--ratio));
   height: auto;
   border-radius: 14px;
   box-shadow:

@@ -12,8 +12,6 @@ import { HeroVideo } from "@/components/landing/HeroVideo";
 import { WhatsAppAsk } from "@/components/landing/WhatsAppAsk";
 import { ProofWall } from "@/components/landing/ProofWall";
 import { SideNav } from "@/components/landing/SideNav";
-import { CALCULATOR_PATH } from "@/config";
-import { track } from "@/analytics";
 import { privacy } from "@/content/site";
 import { SocialLinks } from "@/components/SocialLinks";
 import {
@@ -184,19 +182,6 @@ export function LandingPage() {
             <Reveal>
               <Calculator />
             </Reveal>
-            <div className="lp-guide-link">
-              <p>{landingCalculator.guide.text}</p>
-              <a
-                className="btn btn--outline"
-                href={CALCULATOR_PATH}
-                onClick={() => track("calculator_link_click", { source: "landing_calculator" })}
-              >
-                <span className="btn__label">{landingCalculator.guide.cta}</span>
-                <span className="btn__arrow" aria-hidden="true">
-                  ←
-                </span>
-              </a>
-            </div>
           </div>
         </section>
 
