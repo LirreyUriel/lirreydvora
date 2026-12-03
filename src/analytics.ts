@@ -249,6 +249,18 @@ export function trackLeadForm(event: string, params: Record<string, unknown> = {
 
 export function trackCta(source: CtaSource) {
   push("cta_click", { source });
+  if (source.startsWith("landing_")) trackJoinClick(source);
+}
+
+// כפתורי "אני בפנים" בדף האבחון: אירוע כללי אחד בקלריטי (join_click), ואירוע נפרד לכל כפתור
+// (join_click_landing_hero וכו') כדי שאפשר יהיה לסנן הקלטות ולהשוות בין הכפתורים.
+// התגית join_button מוסיפה את שם הכפתור לסשן. לא נשלח שום מידע אישי.
+function trackJoinClick(source: CtaSource) {
+  if (typeof window === "undefined" || !analyticsEnabled()) return;
+  startAnalytics();
+  window.clarity?.("set", "join_button", source);
+  window.clarity?.("event", "join_click");
+  window.clarity?.("event", `join_click_${source}`);
 }
 
 export function trackWhatsApp(source: WhatsAppSource) {
