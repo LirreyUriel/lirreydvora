@@ -1,16 +1,17 @@
 import { CommunityForm } from "@/components/funnel/CommunityForm";
+import { INTRO_CALENDAR_URL } from "@/config";
 import { INTRO_FIELDS, introPage } from "@/content/funnel";
 import { loadBuckets } from "@/funnel/community";
 
-// טופס "בואו נבדוק אם זה מתאים": אותו רכיב בעמוד הראשי (source "contact") וב-/intro (source "intro").
+// טופס שיחת ההתאמה ב-/intro. אחרי שליחה מוצלחת עוברים ליומן לקביעת השיחה.
 // מי שהגיע מעמוד התודה של המדריך עם ?qualified=1 שולח גם את תשובות הסינון.
-export function IntroForm({ source }: { source: "intro" | "contact" }) {
+export function IntroForm() {
   return (
     <CommunityForm
-      source={source}
+      source="intro"
       fields={INTRO_FIELDS}
       submitLabel={introPage.submit}
-      successMessage={introPage.success}
+      redirectTo={INTRO_CALENDAR_URL}
       extra={() => {
         if (new URLSearchParams(location.search).get("qualified") !== "1") return {};
         return loadBuckets() ?? {};

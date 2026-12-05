@@ -1,4 +1,5 @@
 import { CommunityForm } from "@/components/funnel/CommunityForm";
+import { GuideBook } from "@/components/funnel/GuideBook";
 import { GUIDE_THANKS_PATH } from "@/config";
 import { GUIDE_FIELDS, guidePage as g } from "@/content/funnel";
 import { saveGuideLead } from "@/funnel/community";
@@ -9,7 +10,7 @@ export function GuidePage() {
       <section className="fn-hero" aria-labelledby="fn-title">
         <div className="container fn-guide">
           <div className="fn-guide__cover">
-            <img src={g.cover.src} width={g.cover.width} height={g.cover.height} alt={g.cover.alt} fetchPriority="high" decoding="async" />
+            <GuideBook />
           </div>
           <div className="fn-guide__copy">
             <p className="fn-eyebrow">{g.eyebrow}</p>

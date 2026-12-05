@@ -4364,3 +4364,24 @@ button.lp-consult {
   text-align: start;
   text-align-last: auto;
 }
+
+/* ---------- כותרות: סגנון אחיד בכל האתר, כמו כותרת המדריך ----------
+   משקל 800, ריווח אותיות צפוף וגובה שורה 1.2. כותרות הסקשנים (h2) באותו גודל של כותרת המדריך.
+   הצבע לא נקבע כאן, כדי שכותרות על רקע כהה (המאסטרקלאס) יישארו בהירות. */
+
+.lp :is(h1, h2),
+.lp .lp-included__title,
+.lp .lp-build__title {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.lp main h2.words {
+  color: var(--deep-green);
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+}
+
+.lp .lp-build__title {
+  color: var(--deep-green);
+}

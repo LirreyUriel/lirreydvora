@@ -217,11 +217,10 @@ export const landingNav = {
     { id: "stations", label: "המסילה" },
     { id: "calculator", label: "מחשבון" },
     { id: "free", label: "המדריך" },
+    { id: "price", label: "אבחון יעילות" },
     { id: "testimonials", label: "המלצות" },
-    { id: "price", label: "ההשקעה" },
     { id: "about", label: "מי אני" },
     { id: "masterclass", label: "מאסטרקלאס" },
-    { id: "contact", label: "בדיקת התאמה" },
   ],
 };
 

@@ -15,13 +15,13 @@ import type { RouteMeta } from "@/routes";
 export const SIGNATURE = "לירי דבורה | אוטומציות עסקיות בשיטת המסילה";
 
 // ---------- הדר ופוטר ----------
-// התפריט: המסילה (עוגן בעמוד הראשי), מאסטרקלאס ופרויקטים. /intro לא בתפריט.
+// התפריט: אבחון יעילות עסקית (עוגן לסקשן המחיר בעמוד הראשי), מאסטרקלאס ופרויקטים. /intro לא בתפריט.
 export const siteNav = {
   label: "ניווט ראשי",
   menu: "תפריט",
   close: "סגירת התפריט",
   items: [
-    { label: "המסילה", href: "/#stations" },
+    { label: "אבחון יעילות עסקית", href: "/#price" },
     { label: "מאסטרקלאס", href: MASTERCLASS_PATH },
     { label: "פרויקטים", href: ARTICLES_PATH },
   ],
@@ -39,8 +39,8 @@ export const formText = {
     name: "שם",
     email: "מייל",
     phone: "טלפון",
-    business_field: "תחום העסק",
-    motivation: "למה זה מעניין?",
+    business_field: "באיזה תחום העסק שלך?",
+    motivation: "למה דווקא עכשיו זה הזמן המתאים עבורך לייעל את העסק?",
   } satisfies Record<FieldName, string>,
   optional: "(לא חובה)",
   errors: {
@@ -48,7 +48,7 @@ export const formText = {
     email: "כתובת המייל לא נראית תקינה",
     phone: "מספר הטלפון לא נראה תקין",
     business_field: "צריך למלא את תחום העסק",
-    motivation: "כמה מילים יעזרו להבין מה מעניין",
+    motivation: "כמה מילים יעזרו להבין למה עכשיו",
   } satisfies Record<FieldName, string>,
   sending: "שולחים...",
   failed: "השליחה לא הצליחה. אפשר לנסות שוב בעוד רגע.",
@@ -58,19 +58,19 @@ export const formText = {
 };
 
 // השדות של כל טופס, לפי הסדר שבו הם מוצגים.
-// בדיקת ההתאמה: אותו טופס בעמוד הראשי (#contact) וב-/intro.
+// שיחת ההתאמה (/intro).
 export const INTRO_FIELDS: FieldSpec[] = [
   { name: "name", required: true },
-  { name: "business_field", required: true },
-  { name: "motivation", required: true },
   { name: "phone", required: true },
   { name: "email", required: true },
+  { name: "business_field", required: true },
+  { name: "motivation", required: true },
 ];
 
 export const GUIDE_FIELDS: FieldSpec[] = [
-  { name: "email", required: true },
-  { name: "phone", required: true },
   { name: "name", required: false },
+  { name: "phone", required: true },
+  { name: "email", required: true },
 ];
 
 export const MASTERCLASS_FIELDS: FieldSpec[] = [
@@ -79,11 +79,25 @@ export const MASTERCLASS_FIELDS: FieldSpec[] = [
   { name: "phone", required: false },
 ];
 
+// ---------- המדריך: מה תקבלו ----------
+// משותף לעמוד /guide ולסקשן המדריך בעמוד הראשי. כל פריט מבוסס על מה שיש בפועל ב-PDF.
+export const GUIDE_TITLE = "איך הפכתי כמה שיותר מהלידים שלי ללקוחות משלמים";
+export const GUIDE_BENEFITS_TITLE = "מה תקבלו?";
+export const GUIDE_BENEFITS = [
+  "מקום אחד שאליו נכנס כל ליד, מכל ערוץ, עם 8 הפרטים שחייבים להיות בכרטיס שלו",
+  "הודעת מענה ראשונה מוכנה להעתקה, שאפשר לשלוח כבר מחר בבוקר",
+  "3 שאלות לשיחה הראשונה, שמבהירות מהר אם יש התאמה",
+  "הודעת סיכום אחרי שיחה, מוכנה להעתקה, שמשאירה את המתעניין עם הצעד הבא",
+  "רצף פולואפ מסודר עד החלטה, וגם מתי נכון לעצור",
+  "בדיקה שבועית של 10 דקות על 4 מספרים שמראים איפה לידים נופלים",
+  "איך לדעת מתי הגיע הזמן להפוך את התהליך לאוטומטי",
+];
+
 // ---------- עמוד ראשי ----------
 // שני סקשנים נפרדים: המדריך החינמי (#free) וההרשמה למאסטרקלאס (#masterclass).
 export const homeGuide = {
   eyebrow: "מדריך חינמי",
-  title: "איך אף מתעניין לא נשכח בדרך ללקוח משלם",
+  title: GUIDE_TITLE,
   text: "מדריך פרקטי החל מקליטת הליד ועד שהוא מגיע ליום הראשון איתכם.",
   cta: "הורדת המדריך בחינם",
   href: GUIDE_PATH,
@@ -97,35 +111,21 @@ export const homeMasterclass = {
   href: MASTERCLASS_PATH,
 };
 
-export const homeContact = {
-  title: "בואו נבדוק אם זה מתאים",
-  intro: "כמה מילים על העסק, ואחזור אליך עם זמן לשיחת היכרות קצרה.",
-};
-
-export const heroSecondary = { label: "הורדת המדריך בחינם", href: GUIDE_PATH };
-
 // ---------- /intro ----------
 export const introPage = {
-  title: "בואו נבדוק אם זה מתאים",
-  subtitle: "שיחת היכרות קצרה של 15 דקות. כמה מילים על העסק, ואחזור אליך עם זמן לשיחה.",
-  submit: "שולחים",
-  success: "קיבלתי. אחזור אליך בקרוב עם זמן לשיחה.",
+  title: "בואו נכיר קצת לפני שאני שולחת אתכם ליומן שלי",
+  subtitle: "ספרו לי קצת על עצמכם ומיד תוכלו לקבוע שיחה!",
+  submit: "בואו נקבע!",
 };
 
 // ---------- /guide ----------
 export const guidePage = {
   eyebrow: "מדריך חינמי",
-  title: "איך אף מתעניין לא נשכח בדרך ללקוח משלם",
+  title: GUIDE_TITLE,
   // תת-הכותרת והשאלות מהעמוד הראשון של המדריך עצמו (public/files/lead-to-client-guide.pdf).
   subtitle: "מדריך פרקטי החל מקליטת הליד ועד שהוא מגיע ליום הראשון איתכם.",
-  // הכריכה: העמוד הראשון של ה-PDF.
-  cover: { src: "/images/guide-cover.webp", width: 560, height: 793, alt: "העמוד הראשון של המדריך: איך הפכתי כמה שיותר מהלידים שלי ללקוחות משלמים" },
-  insideTitle: "מה במדריך",
-  inside: [
-    "לאן מגיעה כל פנייה חדשה, ואיך היא מגיעה לשם",
-    "איך יוצרים את הקשר הראשוני עם המתעניין",
-    "מתי ואיך מבצעים פולואפים מול המתעניין",
-  ],
+  insideTitle: GUIDE_BENEFITS_TITLE,
+  inside: GUIDE_BENEFITS,
   formTitle: "לאן לשלוח את המדריך?",
   submit: "שולחים לי את המדריך",
 };
@@ -203,15 +203,15 @@ function webPage(path: string, name: string, description: string) {
 }
 
 export function funnelMeta(): FunnelMeta[] {
-  const guideTitle = "מדריך חינמי: איך אף מתעניין לא נשכח בדרך ללקוח משלם | לירי דבורה";
+  const guideTitle = `מדריך חינמי: ${GUIDE_TITLE} | לירי דבורה`;
   const guideDescription =
-    "מדריך פרקטי בשיטת המסילה, מקליטת הליד ועד היום הראשון של הלקוח: לאן מגיעה כל פנייה, איך יוצרים קשר ראשוני ואיך עוקבים עד החלטה. בחינם למייל.";
+    "מדריך פרקטי בשיטת המסילה, מקליטת הליד ועד היום הראשון של הלקוח: הודעות מוכנות להעתקה, שאלות לשיחה הראשונה ורצף פולואפ עד החלטה. בחינם למייל.";
   const masterclassTitle = "המאסטרקלאס הבא: בונים יחד את המסילה של העסק | לירי דבורה";
   const masterclassDescription =
     "מאסטרקלאס חי אחד, ובסופו כל הפניות במקום אחד, מענה ראשון מיידי ומעקב שלא נופל. לבעלי עסקים שהפניות אליהם מגיעות בוואטסאפ, בטופס או בטלפון.";
-  const introTitle = "בואו נבדוק אם זה מתאים: שיחת היכרות של 15 דקות | לירי דבורה";
+  const introTitle = "שיחת התאמה בחינם | לירי דבורה";
   const introDescription =
-    "שיחת היכרות קצרה של 15 דקות עם לירי דבורה, מומחית לאוטומציות עסקיות בשיטת המסילה. כמה מילים על העסק, ואחזור עם זמן לשיחה.";
+    "שיחת התאמה בחינם עם לירי דבורה, מומחית לאוטומציות עסקיות בשיטת המסילה. כמה מילים על העסק, ומיד אפשר לקבוע שיחה.";
 
   return [
     {

@@ -63,6 +63,9 @@ export const MASTERCLASS_PATH = "/masterclass/";
 export const INTRO_PATH = "/intro/";
 export const ARTICLES_PATH = "/articles/";
 
+// היומן של שיחת ההתאמה. רק טופס /intro מעביר לכאן, אחרי שליחה מוצלחת. שום כפתור באתר לא מקשר לכאן ישירות.
+export const INTRO_CALENDAR_URL = "https://cal.com/lirrey/intro";
+
 // כתובת שמקבלת את כל הטפסים החדשים (POST, גוף JSON: src/funnel/community.ts).
 // TODO: עדיין אין backend. כל עוד הכתובת ריקה, הטפסים מציגים שגיאה ורושמים אזהרה בקונסול, ולא מדווחים על הצלחה.
 export const COMMUNITY_WEBHOOK_URL = "";

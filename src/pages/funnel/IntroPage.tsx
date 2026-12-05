@@ -15,7 +15,7 @@ export function IntroPage() {
       <section className="fn-section" aria-label={introPage.title}>
         <div className="container fn-narrow">
           <div className="fn-card">
-            <IntroForm source="intro" />
+            <IntroForm />
           </div>
         </div>
       </section>

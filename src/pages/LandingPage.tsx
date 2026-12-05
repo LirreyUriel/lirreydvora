@@ -12,8 +12,8 @@ import { SideNav } from "@/components/landing/SideNav";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
-import { IntroForm } from "@/components/funnel/IntroForm";
-import { heroSecondary, homeContact, homeGuide, homeMasterclass, guidePage } from "@/content/funnel";
+import { GuideBook } from "@/components/funnel/GuideBook";
+import { GUIDE_BENEFITS, GUIDE_BENEFITS_TITLE, homeGuide, homeMasterclass } from "@/content/funnel";
 import { track } from "@/analytics";
 import type { PrimaryCtaSource } from "@/funnel/tracking";
 import {
@@ -37,30 +37,11 @@ function CheckIcon() {
   );
 }
 
-// הכפתור הראשי (PRIMARY_CTA), ומתחתיו השורה על דצמבר בעיצוב מודגש. בהירו יש גם כפתור משני למדריך.
-function CtaBlock({
-  source,
-  onDark = false,
-  spots = true,
-  secondary = false,
-}: {
-  source: PrimaryCtaSource;
-  onDark?: boolean;
-  spots?: boolean;
-  secondary?: boolean;
-}) {
+// הכפתור הראשי (PRIMARY_CTA), ומתחתיו השורה על דצמבר בעיצוב מודגש.
+function CtaBlock({ source, onDark = false, spots = true }: { source: PrimaryCtaSource; onDark?: boolean; spots?: boolean }) {
   return (
     <div className="lp-cta-block">
       <PrimaryCta source={source} variant={onDark ? "on-dark" : "primary"} />
-      {secondary ? (
-        <a
-          className="btn btn--outline lp-cta-secondary"
-          href={heroSecondary.href}
-          onClick={() => track("guide_cta_click", { source })}
-        >
-          <span className="btn__label">{heroSecondary.label}</span>
-        </a>
-      ) : null}
       {spots ? (
         <p className={`lp-spots${onDark ? " lp-spots--on-dark" : ""}`}>
           <span className="lp-spots__dot" aria-hidden="true" />
@@ -154,7 +135,7 @@ export function LandingPage() {
             </div>
 
             <div className="lp-hero__actions">
-              <CtaBlock source="landing_hero" secondary />
+              <CtaBlock source="landing_hero" />
             </div>
           </div>
         </section>
@@ -184,14 +165,7 @@ export function LandingPage() {
           <div className="container lp-guide__inner">
             <Reveal className="lp-guide__cover">
               <a href={homeGuide.href} tabIndex={-1} aria-hidden="true" onClick={() => track("guide_cta_click", { source: "home_guide_cover" })}>
-                <img
-                  src={guidePage.cover.src}
-                  alt=""
-                  width={guidePage.cover.width}
-                  height={guidePage.cover.height}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <GuideBook />
               </a>
             </Reveal>
             <div className="lp-guide__copy">
@@ -200,8 +174,9 @@ export function LandingPage() {
                 {homeGuide.title}
               </h2>
               <p className="lp-guide__text">{homeGuide.text}</p>
+              <h3 className="fn-guide__inside-title">{GUIDE_BENEFITS_TITLE}</h3>
               <ul className="fn-checks">
-                {guidePage.inside.map((item) => (
+                {GUIDE_BENEFITS.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
@@ -211,17 +186,6 @@ export function LandingPage() {
                   ←
                 </span>
               </a>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. הוכחות: קרוסלת צילומי מסך */}
-        <section className="section" id="testimonials" aria-labelledby="lp-proof-title">
-          <div className="container">
-            <WordReveal id="lp-proof-title" text={landingProof.title} />
-            <ProofWall />
-            <div className="lp-section-cta">
-              <CtaBlock source="landing_proof" />
             </div>
           </div>
         </section>
@@ -239,6 +203,17 @@ export function LandingPage() {
               <p className="lp-build__highlight">{landingOffer.build.highlight}</p>
               <p className="lp-build__text">{landingOffer.build.text}</p>
             </Reveal>
+          </div>
+        </section>
+
+        {/* 7.5 הוכחות: קרוסלת צילומי מסך (מעל "מי אני") */}
+        <section className="section" id="testimonials" aria-labelledby="lp-proof-title">
+          <div className="container">
+            <WordReveal id="lp-proof-title" text={landingProof.title} />
+            <ProofWall />
+            <div className="lp-section-cta">
+              <CtaBlock source="landing_proof" />
+            </div>
           </div>
         </section>
 
@@ -282,17 +257,6 @@ export function LandingPage() {
                 </span>
               </a>
             </Reveal>
-          </div>
-        </section>
-
-        {/* 9. בדיקת התאמה: אותו טופס כמו ב-/intro */}
-        <section className="section section--cream lp-contact" id="contact" aria-labelledby="lp-contact-title">
-          <div className="container lp-narrow">
-            <WordReveal id="lp-contact-title" text={homeContact.title} />
-            <p className="lp-lead lp-lead--muted">{homeContact.intro}</p>
-            <div className="fn-card">
-              <IntroForm source="contact" />
-            </div>
           </div>
         </section>
 

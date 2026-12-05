@@ -14,7 +14,7 @@ export type PrimaryCtaSource =
   | "calculator_thanks";
 
 // ערכי source של הטפסים, כפי שהם נשלחים ב-payload.
-export type FormSource = "guide" | "guide-thanks" | "masterclass" | "intro" | "contact";
+export type FormSource = "guide" | "guide-thanks" | "masterclass" | "intro";
 
 // צפייה בעמוד חדש: PageView של הפיקסל (בטעינה) ו-ViewContent עם שם העמוד.
 export function trackFunnelView(page: "guide" | "guide_thanks" | "intro" | "masterclass") {
