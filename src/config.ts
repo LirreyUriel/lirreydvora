@@ -67,8 +67,8 @@ export const ARTICLES_PATH = "/articles/";
 export const INTRO_CALENDAR_URL = "https://cal.com/lirrey/intro";
 
 // כתובת שמקבלת את כל הטפסים החדשים (POST, גוף JSON: src/funnel/community.ts).
-// TODO: עדיין אין backend. כל עוד הכתובת ריקה, הטפסים מציגים שגיאה ורושמים אזהרה בקונסול, ולא מדווחים על הצלחה.
-export const COMMUNITY_WEBHOOK_URL = "";
+// תרחיש ב-Make. מבדיל בין הטפסים לפי השדה source. אם הכתובת ריקה, הטפסים מציגים שגיאה ולא מדווחים על הצלחה.
+export const COMMUNITY_WEBHOOK_URL = "https://hook.eu1.make.com/w7kxgbnq49x55letq9kttyuzrd4bnjrj";
 
 // קובץ המדריך. ה-backend שולח אותו למייל; עמוד התודה מציג גם קישור הורדה ישיר. ריק = בלי קישור הורדה.
 export const GUIDE_PDF_URL = "/files/lead-to-client-guide.pdf";
