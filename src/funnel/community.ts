@@ -13,6 +13,7 @@ export class NotConfiguredError extends Error {
 // הערה ל-backend: גוף JSON מדפדפן דורש שהשרת יענה לבדיקת CORS (OPTIONS). ה-webhooks של Airtable לא עונים לה.
 // הרשמה למאסטרקלאס הולכת רק לתרחיש של המאסטרקלאס. כל שאר הטפסים (המדריך ובדיקת ההתאמה) ל-COMMUNITY_WEBHOOK_URL.
 export async function sendCommunity(payload: CommunityPayload) {
+  backupForm(payload);
   const url = payload.source === "masterclass" ? MASTERCLASS_WEBHOOK_URL : COMMUNITY_WEBHOOK_URL;
   if (!url) {
     console.warn(`[community] No webhook URL. The "${payload.source}" form was not sent.`);
@@ -25,6 +26,22 @@ export async function sendCommunity(payload: CommunityPayload) {
     keepalive: true,
   });
   if (!response.ok) throw new Error(`community webhook responded ${response.status}`);
+}
+
+// גיבוי עצמאי בבסיס הנתונים של האתר (api/backup.js), במקביל ל-Make ולפני בדיקת הכתובת שלו,
+// כדי שהפרטים יישמרו גם כשהתרחיש לא זמין. לא מחכים לו ולא מדווחים עליו: כישלון כאן לא נוגע בטופס.
+// בשרת הפיתוח המקומי אין /api, והבקשה פשוט נכשלת בשקט.
+function backupForm(payload: CommunityPayload) {
+  try {
+    fetch("/api/backup", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // דפדפן ישן בלי fetch/keepalive. הטופס ממשיך כרגיל.
+  }
 }
 
 // ---------- sessionStorage ----------
