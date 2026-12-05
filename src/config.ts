@@ -38,11 +38,11 @@ export const ARTICLES_PATH = "/articles/";
 // היומן של שיחת ההתאמה. רק טופס /intro מעביר לכאן, אחרי שליחה מוצלחת. שום כפתור באתר לא מקשר לכאן ישירות.
 export const INTRO_CALENDAR_URL = "https://cal.com/lirrey/intro";
 
-// כתובת שמקבלת את כל הטפסים החדשים (POST, גוף JSON: src/funnel/community.ts).
+// כתובת שמקבלת את הטפסים החדשים חוץ מהמאסטרקלאס: המדריך ובדיקת ההתאמה (POST, גוף JSON: src/funnel/community.ts).
 // תרחיש ב-Make. מבדיל בין הטפסים לפי השדה source. אם הכתובת ריקה, הטפסים מציגים שגיאה ולא מדווחים על הצלחה.
 export const COMMUNITY_WEBHOOK_URL = "https://hook.eu1.make.com/w7kxgbnq49x55letq9kttyuzrd4bnjrj";
 
-// תרחיש ב-Make שמקבל כל הרשמה למאסטרקלאס (בנוסף ל-COMMUNITY_WEBHOOK_URL), אחרי שההרשמה נשלחה בהצלחה. אותו גוף JSON.
+// תרחיש ב-Make של המאסטרקלאס: הרשמות למאסטרקלאס נשלחות רק לכאן (לא ל-COMMUNITY_WEBHOOK_URL). אותו גוף JSON.
 export const MASTERCLASS_WEBHOOK_URL = "https://hook.eu1.make.com/gkgupneop2kkhr8mqnld95sirmweedt3";
 
 // קובץ המדריך. ה-backend שולח אותו למייל; עמוד התודה מציג גם קישור הורדה ישיר. ריק = בלי קישור הורדה.

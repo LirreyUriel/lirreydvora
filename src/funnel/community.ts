@@ -11,30 +11,20 @@ export class NotConfiguredError extends Error {
 
 // POST JSON. בלי כתובת לא מזייפים הצלחה: זורקים שגיאה, והטופס מציג הודעת שגיאה כללית.
 // הערה ל-backend: גוף JSON מדפדפן דורש שהשרת יענה לבדיקת CORS (OPTIONS). ה-webhooks של Airtable לא עונים לה.
+// הרשמה למאסטרקלאס הולכת רק לתרחיש של המאסטרקלאס. כל שאר הטפסים (המדריך ובדיקת ההתאמה) ל-COMMUNITY_WEBHOOK_URL.
 export async function sendCommunity(payload: CommunityPayload) {
-  if (!COMMUNITY_WEBHOOK_URL) {
-    console.warn(`[community] COMMUNITY_WEBHOOK_URL is empty. The "${payload.source}" form was not sent.`);
+  const url = payload.source === "masterclass" ? MASTERCLASS_WEBHOOK_URL : COMMUNITY_WEBHOOK_URL;
+  if (!url) {
+    console.warn(`[community] No webhook URL. The "${payload.source}" form was not sent.`);
     throw new NotConfiguredError();
   }
-  const response = await fetch(COMMUNITY_WEBHOOK_URL, {
+  const response = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
     keepalive: true,
   });
   if (!response.ok) throw new Error(`community webhook responded ${response.status}`);
-}
-
-// אחרי הרשמה מוצלחת למאסטרקלאס: אותו גוף גם לתרחיש של המאסטרקלאס. keepalive, כי מיד אחר כך עוברים לעמוד התשלום.
-// כישלון כאן לא עוצר את המשתמש: ההרשמה כבר נקלטה ב-COMMUNITY_WEBHOOK_URL.
-export function sendMasterclassSignup(payload: CommunityPayload) {
-  if (!MASTERCLASS_WEBHOOK_URL) return;
-  fetch(MASTERCLASS_WEBHOOK_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-    keepalive: true,
-  }).catch((failure) => console.warn("[masterclass] webhook failed", failure));
 }
 
 // ---------- sessionStorage ----------

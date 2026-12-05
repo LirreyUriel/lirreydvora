@@ -1,7 +1,6 @@
 import { CommunityForm } from "@/components/funnel/CommunityForm";
 import { FormDialog, useFormDialog } from "@/components/funnel/FormDialog";
 import { MASTERCLASS_FIELDS, SIGNATURE, formText, masterclassPage as m } from "@/content/funnel";
-import { sendMasterclassSignup } from "@/funnel/community";
 import { EVENT_DATE_TEXT, EVENT_TIME, PAYMENT_URL, PRICE_TEXT, SEATS_LEFT } from "@/masterclass.config";
 import { track } from "@/analytics";
 
@@ -176,7 +175,6 @@ export function MasterclassPage() {
           optinRequired
           optinMessage={formText.optinRequiredMasterclass}
           extra={() => ({ masterclass_interest: true, event_date: EVENT_DATE_TEXT, event_time: EVENT_TIME })}
-          onSent={sendMasterclassSignup}
         />
       </FormDialog>
     </main>
