@@ -1,6 +1,9 @@
 import { useEffect, useId, useState } from "react";
-import { PRIMARY_CTA } from "@/config";
+import { PRIMARY_CTA, whatsappMessageUrl } from "@/config";
+import { trackWhatsApp } from "@/analytics";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { siteNav } from "@/content/funnel";
+import { floatingWhatsApp } from "@/content/site";
 import { trackPrimaryCta } from "@/funnel/tracking";
 import "@/styles/funnel.css";
 
@@ -49,6 +52,19 @@ export function SiteHeader({ current }: { current?: string }) {
             ))}
           </ul>
         </nav>
+
+        {/* אייקון וואטסאפ מימין לכפתור הראשי */}
+        <a
+          href={whatsappMessageUrl(floatingWhatsApp.message)}
+          className="sh__wa"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={floatingWhatsApp.label}
+          title={floatingWhatsApp.label}
+          onClick={() => trackWhatsApp("header")}
+        >
+          <WhatsAppIcon />
+        </a>
 
         <a
           href={PRIMARY_CTA.href}

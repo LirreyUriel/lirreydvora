@@ -16,8 +16,8 @@ export type CtaSource =
   | "landing_faq"
   | "landing_sticky";
 
-// הקישורים לוואטסאפ: הכפתור הצף, הטלפון בפוטר, והקישור שמופיע בטופס רק אם השליחה נכשלה.
-export type WhatsAppSource = "floating" | "footer" | "lead_form";
+// הקישורים לוואטסאפ: הכפתור הצף, האייקון בהדר, הטלפון בפוטר, והקישור שמופיע בטופס רק אם השליחה נכשלה.
+export type WhatsAppSource = "floating" | "header" | "footer" | "lead_form";
 
 const CONSENT_KEY = "lirrey-measurement-consent";
 const GA_ID_PATTERN = /^G-[A-Za-z0-9]+$/;

@@ -15,7 +15,6 @@ export function MasterclassPage() {
     <main id="main" className="fn">
       <section className="fn-hero fn-hero--center" aria-labelledby="fn-title">
         <div className="container fn-narrow">
-          <p className="fn-eyebrow">{m.eyebrow}</p>
           <h1 id="fn-title" className="fn-hero__title">
             {m.title}
           </h1>

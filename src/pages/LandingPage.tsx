@@ -6,7 +6,6 @@ import { StationsRail } from "@/components/landing/StationsRail";
 import { Calculator } from "@/components/landing/Calculator";
 import { StickyCta } from "@/components/landing/StickyCta";
 import { HeroVideo } from "@/components/landing/HeroVideo";
-import { WhatsAppAsk } from "@/components/landing/WhatsAppAsk";
 import { ProofWall } from "@/components/landing/ProofWall";
 import { SideNav } from "@/components/landing/SideNav";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -236,16 +235,12 @@ export function LandingPage() {
               <p className="lp-personal__text">{landingPersonal.text}</p>
             </div>
           </div>
-          <div className="container">
-            <WhatsAppAsk question={landingOffer.consult} source="about" />
-          </div>
         </section>
 
         {/* 8.5 המאסטרקלאס הבא */}
         <section className="section lp-mc" id="masterclass" aria-labelledby="lp-mc-title">
           <div className="container">
             <Reveal className="lp-mc__band">
-              <p className="lp-mc__eyebrow">{homeMasterclass.eyebrow}</p>
               <h2 id="lp-mc-title" className="lp-mc__title">
                 {homeMasterclass.title}
               </h2>

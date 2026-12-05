@@ -1,84 +1,38 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { landingStations } from "@/content/landing";
-import { TrainIllustration } from "@/components/landing/TrainIllustration";
+import { RAIL_SCENES } from "@/components/landing/RailScenes";
 
 const stations = landingStations.stations;
-const LAST = stations.length - 1;
+const N = stations.length;
+const pad = (n: number) => String(n).padStart(2, "0");
+const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
-const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-
-// הרכבת עוצרת רגע קצר בכל תחנה: בכל מקטע גלילה היא עומדת, נוסעת, ועוצרת בבאה.
-const HOLD = 0.12;
-function stopAndGo(progress: number) {
-  const raw = clamp(progress) * LAST;
-  const index = Math.min(Math.floor(raw), LAST - 1);
-  const t = clamp((raw - index - HOLD) / (1 - 2 * HOLD));
-  return index + t * t * (3 - 2 * t);
-}
-
-// הגלילה קובעת יעד, והרכבת גולשת אליו ברכות במקום לקפוץ עם כל סיבוב של גלגלת העכבר.
-// קבוע הזמן במילישניות (לפי זמן ולא לפי פריימים, כך שזה מרגיש אותו דבר במסך 60Hz וב-120Hz).
-const GLIDE_MS = 140;
-
-// "איך עולים על המסילה": הבמה ננעצת למסך (sticky) והגלילה מסיעה את הרכבת לאורך המסילה,
-// עם עצירה בכל תחנה. המשפט של התחנה צף מעל הרכבת בזמן שהיא עומדת בה.
+// "איך עולים על המסילה": הקטע ננעץ למסך (sticky), והגלילה בתוכו לא מזיזה את הדף אלא רק מחליפה תחנה.
+// בצד אחד מפת המסילה עם התחנה הפעילה, ובצד השני חלון עם ההמחשה שלה. אחרי התחנה האחרונה הדף ממשיך כרגיל.
 export function StationsRail({ header }: { header?: ReactNode }) {
-  const baseId = useId();
   const [active, setActive] = useState(0);
   const rideRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const measure = () => {
+    const ride = rideRef.current;
+    if (!ride) return null;
+    const pin = ride.firstElementChild as HTMLElement;
+    return { ride, travel: Math.max(1, ride.offsetHeight - pin.offsetHeight) };
+  };
 
   useEffect(() => {
-    const ride = rideRef.current;
-    const track = trackRef.current;
-    if (!ride || !track) return;
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
-    let target = 0;
-    let current = -1;
-    let lastActive = -1;
-    let lastTime = 0;
-
-    const readTarget = () => {
-      const rect = ride.getBoundingClientRect();
-      const stage = ride.firstElementChild as HTMLElement;
-      const travel = rect.height - stage.offsetHeight;
-      target = travel > 0 ? clamp(-rect.top / travel) : 0;
-    };
-
-    const render = () => {
-      const pos = stopAndGo(current);
-      track.style.setProperty("--lp-pos", pos.toFixed(4));
-      const nextActive = Math.round(pos);
-      if (nextActive !== lastActive) {
-        lastActive = nextActive;
-        setActive(nextActive);
-      }
-    };
-
-    const tick = (now: number) => {
+    const update = () => {
       frame = 0;
-      const dt = lastTime ? Math.min(now - lastTime, 100) : 16;
-      lastTime = now;
-      const diff = target - current;
-      const moving = Math.abs(diff) > 0.0004 && !reduce;
-      current = moving ? current + diff * (1 - Math.exp(-dt / GLIDE_MS)) : target;
-      if (!moving) lastTime = 0;
-      track.classList.toggle("is-moving", moving);
-      render();
-      if (moving) frame = requestAnimationFrame(tick);
+      const m = measure();
+      if (!m) return;
+      const progress = clamp(-m.ride.getBoundingClientRect().top / m.travel);
+      setActive(Math.min(N - 1, Math.floor(progress * N)));
     };
-
     const onScroll = () => {
-      readTarget();
-      if (!frame) frame = requestAnimationFrame(tick);
+      if (!frame) frame = requestAnimationFrame(update);
     };
-
-    readTarget();
-    current = target;
-    render();
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -88,83 +42,116 @@ export function StationsRail({ header }: { header?: ReactNode }) {
     };
   }, []);
 
-  // לחיצה על תחנה גוללת את הדף לנקודה שבה הרכבת עומדת בה.
-  const goTo = (index: number, focus = false) => {
-    const ride = rideRef.current;
-    const next = clamp(index, 0, LAST);
-    if (focus) tabsRef.current[next]?.focus({ preventScroll: true });
-    if (!ride) return;
-    const stage = ride.firstElementChild as HTMLElement;
-    const travel = ride.offsetHeight - stage.offsetHeight;
-    const rideTop = ride.getBoundingClientRect().top + window.scrollY;
+  // לחיצה על תחנה גוללת לנקודה שבה היא פעילה (באמצע המקטע שלה).
+  const goTo = (index: number) => {
+    const m = measure();
+    if (!m) return;
+    const top = m.ride.getBoundingClientRect().top + window.scrollY + ((index + 0.5) / N) * m.travel;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: rideTop + (next / LAST) * travel + 1, behavior: reduce ? "auto" : "smooth" });
+    window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
   };
 
-  // ב-RTL חץ שמאלה מתקדם לתחנה הבאה.
-  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    const keys: Record<string, number> = {
-      ArrowLeft: active + 1,
-      ArrowRight: active - 1,
-      Home: 0,
-      End: LAST,
-    };
-    if (!(event.key in keys)) return;
-    event.preventDefault();
-    goTo(keys[event.key], true);
-  };
+  const current = stations[active];
 
   return (
-    <div className="lp-ride" ref={rideRef} style={{ ["--lp-stops" as string]: stations.length }}>
-      <div className="lp-ride__stage">
+    <div className="lp-tl">
+      <div className="lp-tl__intro">
         {header}
+        <p className="lp-lead lp-lead--muted">{landingStations.lead}</p>
+      </div>
 
-        <div className="lp-track" ref={trackRef}>
-          {/* המשפט של כל תחנה צף מעל הרכבת כשהיא מגיעה אליה, ונמוג כשהיא ממשיכה */}
-          <div className="lp-float">
-            {stations.map((text, index) => (
-              <p
-                key={text}
-                className="lp-float__item"
-                style={{ ["--i" as string]: index }}
-                aria-hidden={index !== active}
-                aria-live={index === active ? "polite" : undefined}
+      <div className="lp-tl__ride" ref={rideRef} style={{ ["--n" as string]: N } as CSSProperties}>
+        <div className="lp-tl__pin">
+          <div className="lp-tl__grid">
+            <div className="lp-tl__side">
+              <ol
+                className="lp-tl__map"
+                aria-label={landingStations.title}
+                style={{ ["--p" as string]: active / (N - 1) } as CSSProperties}
               >
-                {text}
-              </p>
-            ))}
+                {stations.map((station, index) => {
+                  const state = index === active ? " is-active" : index < active ? " is-done" : "";
+                  return (
+                    <li key={station.name} className={`lp-tl__stop${state}`}>
+                      <button
+                        type="button"
+                        className="lp-tl__btn"
+                        aria-current={index === active ? "step" : undefined}
+                        onClick={() => goTo(index)}
+                      >
+                        <span className="lp-tl__dot" aria-hidden="true">
+                          {index + 1}
+                        </span>
+                        <span className="lp-tl__name">
+                          <span className="lp-tl__label">
+                            {landingStations.stationLabel} {index + 1}:{" "}
+                          </span>
+                          {/* בתחנה הפעילה המשפט המלא מחליף את השם הקצר */}
+                          {index === active ? (
+                            <span className="lp-tl__long">{station.text}</span>
+                          ) : (
+                            <span className="lp-tl__short">{station.name}</span>
+                          )}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+
+              {/* במובייל: המשפט של התחנה הפעילה, מתחת לשורת הנקודות */}
+              <div className="lp-tl__now" aria-hidden="true">
+                <p key={active} className="lp-tl__now-text">
+                  {current.text}
+                </p>
+              </div>
+            </div>
+
+            <div className="lp-tl__stage" aria-hidden="true">
+              <div className="lp-tl__window">
+                <div className="lp-tl__board">
+                  <span className="lp-tl__board-label">{landingStations.stationLabel}</span>
+                  <span className="lp-tl__board-num">
+                    {stations.map((_, index) => (
+                      <span key={index} className={index === active ? "is-on" : ""}>
+                        {pad(index + 1)}
+                      </span>
+                    ))}
+                  </span>
+                  <span className="lp-tl__board-name">
+                    {stations.map((station, index) => (
+                      <span key={station.name} className={index === active ? "is-on" : ""}>
+                        {station.name}
+                      </span>
+                    ))}
+                  </span>
+                </div>
+
+                <div className="lp-tl__screens">
+                  {RAIL_SCENES.map((Scene, index) => (
+                    <div
+                      key={index}
+                      className={`lp-tl__screen${index === active ? " is-on" : ""}${index < active ? " is-past" : ""}`}
+                    >
+                      <Scene />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="lp-tl__meter">
+                  {stations.map((station, index) => (
+                    <span key={station.name} className={index <= active ? "is-on" : ""} />
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="lp-track__rail">
-            <div className="lp-track__scene" aria-hidden="true">
-              <span className="lp-track__rails" />
-              <span className="lp-track__progress" />
-              <span className="lp-track__rider">
-                <TrainIllustration className="lp-train" />
-              </span>
-            </div>
-            <div className="lp-track__stops" role="tablist" aria-label={landingStations.title}>
-              {stations.map((text, index) => (
-                <button
-                  key={text}
-                  ref={(node) => {
-                    tabsRef.current[index] = node;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={`${baseId}-tab-${index}`}
-                  aria-selected={index === active}
-                  aria-label={`${landingStations.stationLabel} ${index + 1}: ${text}`}
-                  tabIndex={index === active ? 0 : -1}
-                  className={`lp-track__stop${index === active ? " is-active" : ""}${index < active ? " is-done" : ""}`}
-                  onClick={() => goTo(index)}
-                  onKeyDown={onKeyDown}
-                >
-                  <span className="lp-track__num">{index + 1}</span>
-                </button>
-              ))}
-            </div>
-          </div>
+          {/* רמז עדין שיש עוד תחנות למטה. נעלם בתחנה האחרונה */}
+          <span className={`lp-tl__hint${active === N - 1 ? " is-done" : ""}`} aria-hidden="true">
+            <span className="lp-tl__hint-line" />
+            <span className="lp-tl__hint-dot" />
+          </span>
         </div>
       </div>
     </div>

@@ -18,7 +18,6 @@ const SELECTOR = [
   ".lp-included__price",
   ".lp-personal__text",
   ".lp-join",
-  ".lp-wa-ask",
   ".lp-wall__item",
   ".faq__glass-stage",
 ].join(",");
