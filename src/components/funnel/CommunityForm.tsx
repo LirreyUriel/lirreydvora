@@ -1,0 +1,193 @@
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { captureUtm, type Utm } from "@/calculator/session";
+import { formText as t } from "@/content/funnel";
+import { NotConfiguredError, sendCommunity } from "@/funnel/community";
+import {
+  EMPTY_VALUES,
+  OPTIN_TEXT,
+  buildCommunityPayload,
+  firstInvalid,
+  type CommunityPayload,
+  type FieldName,
+  type FieldSpec,
+  type FieldValues,
+} from "@/funnel/payload";
+import { trackFormFailed, trackFormSubmit, type FormSource } from "@/funnel/tracking";
+
+type Props = {
+  source: Exclude<FormSource, "guide-thanks">;
+  fields: FieldSpec[];
+  submitLabel: string;
+  // אחרי שליחה מוצלחת: הודעה במקום הטופס, או מעבר לעמוד אחר.
+  successMessage?: string;
+  redirectTo?: string;
+  // שדות נוספים ל-payload לפי העמוד (business_field ו-motivation נלקחים מהטופס עצמו).
+  extra?: () => Record<string, unknown>;
+  onSent?: (payload: CommunityPayload) => void;
+  className?: string;
+};
+
+type Status = "idle" | "sending" | "failed" | "sent";
+
+// רכיב הטופס המשותף לכל העמודים, עם תיבת הקהילה היחידה (לא מסומנת מראש, לא חובה).
+export function CommunityForm({ source, fields, submitLabel, successMessage, redirectTo, extra, onSent, className = "" }: Props) {
+  const id = useId();
+  const [values, setValues] = useState<FieldValues>({ ...EMPTY_VALUES });
+  const [optin, setOptin] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [error, setError] = useState<FieldName | null>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const utm = useRef<Utm>({});
+
+  useEffect(() => {
+    utm.current = captureUtm();
+  }, []);
+
+  const update = (name: FieldName, value: string) => {
+    setValues((current) => ({ ...current, [name]: value }));
+    if (error === name) setError(null);
+  };
+
+  const onSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (status === "sending") return;
+    const problem = firstInvalid(fields, values);
+    if (problem) {
+      setError(problem);
+      document.getElementById(`${id}-${problem}`)?.focus();
+      return;
+    }
+    setError(null);
+    setStatus("sending");
+
+    const fromForm: Record<string, unknown> = {};
+    for (const { name } of fields) {
+      if (name === "business_field" || name === "motivation") fromForm[name] = values[name].trim();
+    }
+    const payload = buildCommunityPayload({
+      source,
+      values,
+      optin,
+      utm: utm.current,
+      page: location.pathname,
+      extra: { ...fromForm, ...extra?.() },
+    });
+
+    // שדה המלכודת מולא: כנראה בוט. לא שולחים, ומתנהגים כמו אחרי שליחה.
+    if (honeypot) {
+      setStatus("sent");
+      return;
+    }
+
+    try {
+      await sendCommunity(payload);
+      trackFormSubmit(source);
+      onSent?.(payload);
+      if (redirectTo) {
+        location.assign(redirectTo);
+        return;
+      }
+      setStatus("sent");
+    } catch (failure) {
+      trackFormFailed(source, failure instanceof NotConfiguredError ? "not_configured" : "network");
+      setStatus("failed");
+    }
+  };
+
+  if (status === "sent" && successMessage) {
+    return (
+      <div className={`cf cf--sent ${className}`.trim()} role="status">
+        <span className="cf__check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26">
+            <path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+        <p className="cf__success">{successMessage}</p>
+      </div>
+    );
+  }
+
+  return (
+    <form className={`cf ${className}`.trim()} onSubmit={onSubmit} noValidate>
+      {fields.map(({ name, required }) => {
+        const inputId = `${id}-${name}`;
+        const errorId = `${inputId}-error`;
+        const common = {
+          id: inputId,
+          name,
+          required,
+          "aria-required": required,
+          "aria-invalid": error === name,
+          "aria-describedby": error === name ? errorId : undefined,
+          value: values[name],
+        };
+        return (
+          <div className={`cf__field${name === "motivation" ? " cf__field--wide" : ""}`} key={name}>
+            <label htmlFor={inputId}>
+              {t.labels[name]}
+              {required ? null : <span className="cf__optional"> {t.optional}</span>}
+            </label>
+            {name === "motivation" ? (
+              <textarea {...common} rows={4} onChange={(event) => update(name, event.target.value)} />
+            ) : (
+              <input
+                {...common}
+                type={name === "email" ? "email" : name === "phone" ? "tel" : "text"}
+                inputMode={name === "email" ? "email" : name === "phone" ? "tel" : undefined}
+                dir={name === "email" || name === "phone" ? "ltr" : undefined}
+                autoComplete={name === "name" ? "name" : name === "email" ? "email" : name === "phone" ? "tel" : "organization-title"}
+                onChange={(event) => update(name, event.target.value)}
+              />
+            )}
+            {error === name ? (
+              <p className="cf__error" id={errorId} role="alert">
+                {t.errors[name]}
+              </p>
+            ) : null}
+          </div>
+        );
+      })}
+
+      <div className="cf__optin">
+        <input id={`${id}-optin`} type="checkbox" checked={optin} onChange={(event) => setOptin(event.target.checked)} />
+        <label htmlFor={`${id}-optin`}>{OPTIN_TEXT}</label>
+      </div>
+
+      <div className="cf__trap" aria-hidden="true">
+        <label htmlFor={`${id}-website`}>Website</label>
+        <input
+          id={`${id}-website`}
+          name="website_hp"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(event) => setHoneypot(event.target.value)}
+        />
+      </div>
+
+      {status === "failed" ? (
+        <p className="cf__failed" role="alert">
+          {t.failed}
+        </p>
+      ) : null}
+
+      <button type="submit" className="btn btn--primary cf__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
+        {status === "sending" ? <span className="btn__spinner" aria-hidden="true" /> : null}
+        <span className="btn__label">{status === "sending" ? t.sending : submitLabel}</span>
+        {status === "sending" ? null : (
+          <span className="btn__arrow" aria-hidden="true">
+            ←
+          </span>
+        )}
+      </button>
+
+      <p className="cf__privacy">
+        {t.privacyBefore}
+        <a href={t.privacyPath} target="_blank" rel="noopener">
+          {t.privacyLink}
+        </a>
+      </p>
+    </form>
+  );
+}

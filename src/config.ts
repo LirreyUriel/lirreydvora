@@ -41,11 +41,31 @@ export const PRIVACY_PATH = "/privacy/";
 export const CALCULATOR_WEBHOOK_URL =
   "https://hooks.airtable.com/workflows/v1/genericWebhook/appkBihHRyfzNadpq/wfle6rX3oyviFuKsP/wtrjR61NJIpitbYo0";
 
-// קישור ליומן לשיחת ההיכרות (Calendly, Google Calendar וכו'). ריק = הכפתור לא מוצג.
-export const CALENDAR_URL = "https://cal.com/lirrey/rail";
 
 // סרטון קצר (30-60 שניות) בעמוד התודה למי שעבר את הסף, למשל "/videos/calculator-intro.mp4". ריק = בלי סרטון.
 export const CALCULATOR_VIDEO_URL = "";
 
 // מזהה פיקסל מטא (ספרות בלבד, מ-Events Manager). ריק = הפיקסל לא נטען.
 export const META_PIXEL_ID = "1036658516142468";
+
+// ---------- הכפתור הראשי ----------
+// כל כפתור ראשי באתר (הדר, הירו, כפתור דביק, עמוד התודה של המדריך, עמוד התודה של המחשבון) קורא מכאן.
+// כדי להחליף את היעד או את הטקסט בכל האתר, משנים רק כאן. הקישור הוא עם / בסוף, כי Vercel מוסיף אותו (trailingSlash).
+export const PRIMARY_CTA = {
+  label: "בואו נבדוק אם זה מתאים",
+  href: "/intro/",
+} as const;
+
+// ---------- עמודי המגנט, המאסטרקלאס ובדיקת ההתאמה ----------
+export const GUIDE_PATH = "/guide/";
+export const GUIDE_THANKS_PATH = "/guide/thanks/";
+export const MASTERCLASS_PATH = "/masterclass/";
+export const INTRO_PATH = "/intro/";
+export const ARTICLES_PATH = "/articles/";
+
+// כתובת שמקבלת את כל הטפסים החדשים (POST, גוף JSON: src/funnel/community.ts).
+// TODO: עדיין אין backend. כל עוד הכתובת ריקה, הטפסים מציגים שגיאה ורושמים אזהרה בקונסול, ולא מדווחים על הצלחה.
+export const COMMUNITY_WEBHOOK_URL = "";
+
+// קובץ המדריך. ה-backend שולח אותו למייל; עמוד התודה מציג גם קישור הורדה ישיר. ריק = בלי קישור הורדה.
+export const GUIDE_PDF_URL = "/files/rail-method.pdf";

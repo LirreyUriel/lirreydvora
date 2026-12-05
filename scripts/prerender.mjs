@@ -10,7 +10,7 @@ const distDir = resolve(root, "dist");
 const indexPath = resolve(distDir, "index.html");
 const serverDir = resolve(root, "dist-ssr");
 
-const { render, prerenderPaths, resolveRoute, routeMeta, llmsFull, sitemap, calculatorMeta } = await import(
+const { render, prerenderPaths, resolveRoute, routeMeta, llmsFull, sitemap, calculatorMeta, funnelMeta } = await import(
   pathToFileURL(resolve(serverDir, "entry-server.js")).href
 );
 // הפונט העברי נטען מראש: כותרת ההירו (ה-LCP במובייל) לא מחכה שה-CSS ייקרא כדי לגלות שהוא צריך אותו.
@@ -38,6 +38,15 @@ const calcCss = (await readdir(resolve(distDir, "assets"))).find((name) => /^Cal
 const withCalcPreload = (html) =>
   html.replace("  </head>", `    <link rel="modulepreload" crossorigin href="/assets/${calcChunk}" />
 ${calcCss ? `    <link rel="stylesheet" crossorigin href="/assets/${calcCss}" />
+` : ""}  </head>`);
+
+// המדריך, המאסטרקלאס ובדיקת ההתאמה טוענים את FunnelApp כקובץ נפרד.
+const funnelChunk = (await readdir(resolve(distDir, "assets"))).find((name) => /^FunnelApp-.*\.js$/.test(name));
+if (!funnelChunk) throw new Error("prerender: FunnelApp chunk not found in dist/assets");
+const funnelCss = (await readdir(resolve(distDir, "assets"))).find((name) => /^FunnelApp-.*\.css$/.test(name));
+const withFunnelPreload = (html) =>
+  html.replace("  </head>", `    <link rel="modulepreload" crossorigin href="/assets/${funnelChunk}" />
+${funnelCss ? `    <link rel="stylesheet" crossorigin href="/assets/${funnelCss}" />
 ` : ""}  </head>`);
 
 if (!template.includes(marker)) throw new Error("prerender: root marker not found in dist/index.html");
@@ -138,6 +147,16 @@ for (const meta of calculatorMeta()) {
   await writeFile(resolve(outDir, "index.html"), html);
 }
 
+// /guide, /guide/thanks (noindex), /masterclass, /intro.
+for (const meta of funnelMeta()) {
+  let html = withFunnelPreload(await withMeta(template, meta));
+  if (meta.noindex) html = setMeta(html, "robots", "noindex, follow");
+  html = html.replace(marker, `<div id="root">${render(meta.path)}</div>`);
+  const outDir = resolve(distDir, `.${meta.path}`);
+  await mkdir(outDir, { recursive: true });
+  await writeFile(resolve(outDir, "index.html"), html);
+}
+
 // הטקסט המלא של כל הפרויקטים בקובץ אחד, למנועי AI שקוראים את llms.txt.
 await writeFile(resolve(distDir, "llms-full.txt"), llmsFull());
 
@@ -147,4 +166,4 @@ if (!homeModified) throw new Error("prerender: home dateModified not found in in
 await writeFile(resolve(distDir, "sitemap.xml"), sitemap(homeModified));
 
 await rm(serverDir, { recursive: true, force: true });
-console.log(`prerender: rendered / and ${[...prerenderPaths(), ...calculatorMeta().map((m) => m.path)].join(", ")}`);
+console.log(`prerender: rendered / and ${[...prerenderPaths(), ...calculatorMeta().map((m) => m.path), ...funnelMeta().map((m) => m.path)].join(", ")}`);

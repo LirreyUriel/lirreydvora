@@ -1,8 +1,5 @@
-import { useEffect, useState } from "react";
-import { Logo } from "@/components/Logo";
 import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
-import { openConsentSettings } from "@/components/ConsentBanner";
 import { Rich } from "@/components/landing/Rich";
 import { LandingCta } from "@/components/landing/LandingCta";
 import { StationsRail } from "@/components/landing/StationsRail";
@@ -12,19 +9,22 @@ import { HeroVideo } from "@/components/landing/HeroVideo";
 import { WhatsAppAsk } from "@/components/landing/WhatsAppAsk";
 import { ProofWall } from "@/components/landing/ProofWall";
 import { SideNav } from "@/components/landing/SideNav";
-import { privacy } from "@/content/site";
-import { SocialLinks } from "@/components/SocialLinks";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { PrimaryCta } from "@/components/site/PrimaryCta";
+import { IntroForm } from "@/components/funnel/IntroForm";
+import { heroSecondary, homeContact, homeFree, guidePage } from "@/content/funnel";
+import { track } from "@/analytics";
+import type { PrimaryCtaSource } from "@/funnel/tracking";
 import {
   CTA_DETAILS,
   landingCalculator,
-  landingFooter,
   landingNav,
   landingHero,
   landingOffer,
   landingPersonal,
   landingProof,
   landingStations,
-  landingTagline,
 } from "@/content/landing";
 import { useScrollAnimations } from "@/components/landing/useScrollAnimations";
 import "@/styles/landing.css";
@@ -37,19 +37,30 @@ function CheckIcon() {
   );
 }
 
-// כפתור הפעולה, ומתחתיו השורה על דצמבר בעיצוב מודגש.
+// הכפתור הראשי (PRIMARY_CTA), ומתחתיו השורה על דצמבר בעיצוב מודגש. בהירו יש גם כפתור משני למדריך.
 function CtaBlock({
   source,
   onDark = false,
   spots = true,
+  secondary = false,
 }: {
-  source: Parameters<typeof LandingCta>[0]["source"];
+  source: PrimaryCtaSource;
   onDark?: boolean;
   spots?: boolean;
+  secondary?: boolean;
 }) {
   return (
     <div className="lp-cta-block">
-      <LandingCta source={source} variant={onDark ? "on-dark" : "primary"} />
+      <PrimaryCta source={source} variant={onDark ? "on-dark" : "primary"} />
+      {secondary ? (
+        <a
+          className="btn btn--outline lp-cta-secondary"
+          href={heroSecondary.href}
+          onClick={() => track("guide_cta_click", { source })}
+        >
+          <span className="btn__label">{heroSecondary.label}</span>
+        </a>
+      ) : null}
       {spots ? (
         <p className={`lp-spots${onDark ? " lp-spots--on-dark" : ""}`}>
           <span className="lp-spots__dot" aria-hidden="true" />
@@ -60,7 +71,11 @@ function CtaBlock({
   );
 }
 
-// ההצעה: כרטיס עם כל מה שיוצא איתכם מהתהליך (V, כותרת מודגשת והסבר), ומתחתיו המחיר והכפתור.
+const shekel = new Intl.NumberFormat("he-IL", { maximumFractionDigits: 0 });
+// סכום השווי של כל הפריטים (5,500 ₪), מוצג מחוק מעל המחיר בפועל.
+const totalValue = landingOffer.items.reduce((sum, row) => sum + row.value, 0);
+
+// ההצעה: כרטיס עם כל מה שיוצא איתכם מהתהליך (V, כותרת, הסבר והשווי של כל פריט), ומתחתיו השווי הכולל מחוק, המחיר והכפתור.
 function OfferCard() {
   return (
     <div className="lp-included">
@@ -75,46 +90,24 @@ function OfferCard() {
             <p className="lp-included__body">
               <strong>{row.title}</strong> – {row.text}
             </p>
+            <span className="lp-included__value">
+              <span dir="ltr">{shekel.format(row.value)}</span> ₪
+            </span>
           </li>
         ))}
       </ul>
       <div className="lp-included__price">
-        <PriceDeadline />
-        <LandingCta source="landing_price" />
-        <p className="lp-spots">
-          <span className="lp-spots__dot" aria-hidden="true" />
-          <span>{CTA_DETAILS}</span>
+        <p className="lp-included__total">
+          <span>{landingOffer.totalLabel}</span>{" "}
+          <s className="lp-deadline__was">
+            <span dir="ltr">{shekel.format(totalValue)}</span> ₪
+          </s>
         </p>
+        <p className="lp-included__now">{landingOffer.priceLabel}</p>
+        <p className="lp-price__amount">{landingOffer.price}</p>
+        <LandingCta source="landing_price" />
       </div>
     </div>
-  );
-}
-
-// המחיר עם הדחיפות: תגית "עד סוף 2026 · נשארו X ימים", וצמוד אליה המחיר הבא מחוק בקו אדום.
-// הספירה מחושבת רק בדפדפן (הדף עובר prerender). אחרי התאריך מוצג רק המחיר.
-function PriceDeadline() {
-  const { endsAt, badge, daysLeft, nextPrice } = landingOffer.priceDeadline;
-  const [days, setDays] = useState<number | null>(null);
-
-  useEffect(() => {
-    const ms = new Date(endsAt).getTime() - Date.now();
-    setDays(ms > 0 ? Math.ceil(ms / 86_400_000) : 0);
-  }, [endsAt]);
-
-  if (days === 0) return <p className="lp-price__amount">{landingOffer.price}</p>;
-
-  return (
-    <>
-      <div className="lp-deadline__row">
-        <p className="lp-deadline__badge">
-          <span className="lp-spots__dot" aria-hidden="true" />
-          {badge}
-          {days ? <span className="lp-deadline__days"> · {daysLeft(days)}</span> : null}
-        </p>
-        <s className="lp-deadline__was">{nextPrice}</s>
-      </div>
-      <p className="lp-price__amount">{landingOffer.price}</p>
-    </>
   );
 }
 
@@ -133,12 +126,7 @@ export function LandingPage() {
         <span className="lp-bg__blob lp-bg__blob--7" />
         <span className="lp-bg__blob lp-bg__blob--8" />
       </div>
-      <header className="lp-top">
-        <div className="lp-top__inner">
-          <Logo href="/#top" compact />
-          <span className="lp-top__tagline">{landingTagline}</span>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="main">
         {/* 1. הירו */}
@@ -157,10 +145,12 @@ export function LandingPage() {
               ))}
             </p>
 
-            <HeroVideo />
+            <div id="video" className="lp-video-anchor">
+              <HeroVideo />
+            </div>
 
             <div className="lp-hero__actions">
-              <CtaBlock source="landing_hero" />
+              <CtaBlock source="landing_hero" secondary />
             </div>
           </div>
         </section>
@@ -182,6 +172,53 @@ export function LandingPage() {
             <Reveal>
               <Calculator />
             </Reveal>
+          </div>
+        </section>
+
+        {/* 4.5 משאבים חינמיים: המדריך והמאסטרקלאס */}
+        <section className="section lp-free" id="free" aria-labelledby="lp-free-title">
+          <div className="container">
+            <WordReveal id="lp-free-title" text={homeFree.title} />
+            <div className="lp-free__grid">
+              <Reveal className="lp-free__card">
+                <a className="lp-free__link" href={homeFree.guide.href} onClick={() => track("guide_cta_click", { source: "home_free" })}>
+                  <img
+                    className="lp-free__cover"
+                    src={guidePage.cover.src}
+                    alt=""
+                    width={guidePage.cover.width}
+                    height={guidePage.cover.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="lp-free__body">
+                    <span className="lp-free__eyebrow">{homeFree.guide.eyebrow}</span>
+                    <span className="lp-free__title">{homeFree.guide.title}</span>
+                    <span className="lp-free__text">{homeFree.guide.text}</span>
+                    <span className="lp-free__cta">
+                      {homeFree.guide.cta} <span aria-hidden="true">←</span>
+                    </span>
+                  </span>
+                </a>
+              </Reveal>
+              <Reveal className="lp-free__card lp-free__card--dark">
+                <a className="lp-free__link" href={homeFree.masterclass.href} onClick={() => track("masterclass_cta_click", { source: "home_free" })}>
+                  <span className="lp-free__badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="34" height="34" focusable="false">
+                      <path d="M3 18h18M5 18V9l7-4 7 4v9M9 18v-5h6v5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <span className="lp-free__body">
+                    <span className="lp-free__eyebrow">{homeFree.masterclass.eyebrow}</span>
+                    <span className="lp-free__title">{homeFree.masterclass.title}</span>
+                    <span className="lp-free__text">{homeFree.masterclass.text}</span>
+                    <span className="lp-free__cta">
+                      {homeFree.masterclass.cta} <span aria-hidden="true">←</span>
+                    </span>
+                  </span>
+                </a>
+              </Reveal>
+            </div>
           </div>
         </section>
 
@@ -236,28 +273,21 @@ export function LandingPage() {
           </div>
         </section>
 
+        {/* 9. בדיקת התאמה: אותו טופס כמו ב-/intro */}
+        <section className="section section--cream lp-contact" id="contact" aria-labelledby="lp-contact-title">
+          <div className="container lp-narrow">
+            <WordReveal id="lp-contact-title" text={homeContact.title} />
+            <p className="lp-lead lp-lead--muted">{homeContact.intro}</p>
+            <div className="fn-card">
+              <IntroForm source="contact" />
+            </div>
+          </div>
+        </section>
+
       </main>
 
       {/* 10. פוטר */}
-      <footer className="site-footer lp-footer" id="footer">
-        <div className="container site-footer__brand">
-          <Logo href="/#top" inverted compact />
-          <p>{landingFooter.signature}</p>
-          <SocialLinks />
-          <div className="lp-footer__meta">
-            <a className="lp-footer__projects" href={landingFooter.projects.href}>
-              {landingFooter.projects.label}
-            </a>
-            <details className="site-footer__privacy">
-              <summary>{privacy.summary}</summary>
-              <p>{privacy.note}</p>
-              <button type="button" className="site-footer__consent" onClick={openConsentSettings}>
-                {privacy.settings}
-              </button>
-            </details>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <StickyCta />
       <SideNav label={landingNav.label} items={landingNav.items} />
