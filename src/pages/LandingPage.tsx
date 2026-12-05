@@ -119,6 +119,7 @@ export function LandingPage() {
               <h2 id="lp-guide-title" className="lp-guide__title">
                 {homeGuide.title}
               </h2>
+              <p className="fn-guide__subtitle">{homeGuide.subtitle}</p>
               <p className="lp-guide__text">{homeGuide.text}</p>
               <h3 className="fn-guide__inside-title">{GUIDE_BENEFITS_TITLE}</h3>
               <ul className="fn-checks">

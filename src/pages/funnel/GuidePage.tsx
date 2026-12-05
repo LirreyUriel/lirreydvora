@@ -17,7 +17,8 @@ export function GuidePage() {
             <h1 id="fn-title" className="fn-hero__title">
               {g.title}
             </h1>
-            <p className="fn-hero__subtitle">{g.subtitle}</p>
+            <p className="fn-guide__subtitle">{g.subtitle}</p>
+            <p className="fn-hero__subtitle">{g.text}</p>
             <h2 className="fn-guide__inside-title">{g.insideTitle}</h2>
             <ul className="fn-checks">
               {g.inside.map((item) => (

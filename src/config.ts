@@ -43,6 +43,7 @@ export const INTRO_CALENDAR_URL = "https://cal.com/lirrey/intro";
 export const COMMUNITY_WEBHOOK_URL = "https://hook.eu1.make.com/w7kxgbnq49x55letq9kttyuzrd4bnjrj";
 
 // קובץ המדריך. ה-backend שולח אותו למייל; עמוד התודה מציג גם קישור הורדה ישיר. ריק = בלי קישור הורדה.
-export const GUIDE_PDF_URL = "/files/lead-to-client-guide.pdf";
+// שם הקובץ בכתובת באותיות לטיניות (תעתיק של שם המדריך), כדי שהקישור יעבוד בכל מקום, גם במייל.
+export const GUIDE_PDF_URL = "/files/7-hatachanot-shegarmu-lamitanyenim-shelachem-liknot.pdf";
 // שם הקובץ כשמורידים אותו מעמוד התודה.
-export const GUIDE_PDF_NAME = "לירי דבורה - המדריך מליד ללקוח משלם.pdf";
+export const GUIDE_PDF_NAME = "לירי דבורה - 7-התחנות-שיגרמו-למתעניינים-שלכם-לקנות.pdf";
