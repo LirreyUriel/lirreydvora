@@ -47,6 +47,6 @@ export const MASTERCLASS_WEBHOOK_URL = "https://hook.eu1.make.com/gkgupneop2kkhr
 
 // קובץ המדריך. ה-backend שולח אותו למייל; עמוד התודה מציג גם קישור הורדה ישיר. ריק = בלי קישור הורדה.
 // שם הקובץ בכתובת באותיות לטיניות (תעתיק של שם המדריך), כדי שהקישור יעבוד בכל מקום, גם במייל.
-export const GUIDE_PDF_URL = "/files/7-hatachanot-shegarmu-lamitanyenim-shelachem-liknot.pdf";
+export const GUIDE_PDF_URL = "/files/lirrey-dvora-rail-7-stations.pdf";
 // שם הקובץ כשמורידים אותו מעמוד התודה.
-export const GUIDE_PDF_NAME = "לירי דבורה - 7-התחנות-שיגרמו-למתעניינים-שלכם-לקנות.pdf";
+export const GUIDE_PDF_NAME = "lirrey-dvora-rail-7-stations.pdf";
