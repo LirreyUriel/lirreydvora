@@ -209,7 +209,6 @@ export const landingNav = {
   items: [
     { id: "top", label: "פתיחה" },
     { id: "stations", label: "המסילה" },
-    { id: "calculator", label: "מחשבון" },
     { id: "free", label: "המדריך" },
     { id: "price", label: "אבחון יעילות" },
     { id: "testimonials", label: "המלצות" },

@@ -1,9 +1,9 @@
+import { GlassBackdrop } from "@/components/GlassBackdrop";
 import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
 import { Rich } from "@/components/landing/Rich";
 import { OfferSection } from "@/components/landing/OfferSection";
 import { StationsRail } from "@/components/landing/StationsRail";
-import { Calculator } from "@/components/landing/Calculator";
 import { StickyCta } from "@/components/landing/StickyCta";
 import { HeroVideo } from "@/components/landing/HeroVideo";
 import { ProofWall } from "@/components/landing/ProofWall";
@@ -17,7 +17,6 @@ import { track } from "@/analytics";
 import type { PrimaryCtaSource } from "@/funnel/tracking";
 import {
   CTA_DETAILS,
-  landingCalculator,
   landingNav,
   landingHero,
   landingPersonal,
@@ -46,17 +45,8 @@ export function LandingPage() {
   useScrollAnimations();
 
   return (
-    <div className="lp">
-      <div className="lp-bg" aria-hidden="true">
-        <span className="lp-bg__blob lp-bg__blob--1" />
-        <span className="lp-bg__blob lp-bg__blob--2" />
-        <span className="lp-bg__blob lp-bg__blob--3" />
-        <span className="lp-bg__blob lp-bg__blob--4" />
-        <span className="lp-bg__blob lp-bg__blob--5" />
-        <span className="lp-bg__blob lp-bg__blob--6" />
-        <span className="lp-bg__blob lp-bg__blob--7" />
-        <span className="lp-bg__blob lp-bg__blob--8" />
-      </div>
+    <div className="lp glass-page">
+      <GlassBackdrop />
       <SiteHeader />
 
       <main id="main">
@@ -92,17 +82,6 @@ export function LandingPage() {
             <StationsRail
               header={<WordReveal id="lp-stations-title" text={landingStations.title} className="measure-wide" />}
             />
-          </div>
-        </section>
-
-        {/* 4. המחשבון */}
-        <section className="section section--cream lp-calc-section" id="calculator" aria-labelledby="lp-calc-title">
-          <div className="container lp-narrow">
-            <WordReveal id="lp-calc-title" text={landingCalculator.title} />
-            <p className="lp-lead lp-lead--muted">{landingCalculator.intro}</p>
-            <Reveal>
-              <Calculator />
-            </Reveal>
           </div>
         </section>
 

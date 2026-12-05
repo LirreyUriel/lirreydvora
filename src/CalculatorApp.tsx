@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { ConsentBanner, openConsentSettings } from "@/components/ConsentBanner";
+import { GlassBackdrop } from "@/components/GlassBackdrop";
 import { PrivacyPage } from "@/pages/PrivacyPage";
 import { PRIVACY_PATH, whatsappUrl } from "@/config";
 import { privacy } from "@/content/site";
@@ -19,7 +20,8 @@ export function CalculatorApp({ path }: { path: string }) {
   }, [path]);
 
   return (
-    <div className="calc-shell">
+    <div className="calc-shell glass-page">
+      <GlassBackdrop />
       <header className="calc-top">
         {/* לוגו בלי קישור: מי שהגיע ממודעה לא יוצא מהדף. */}
         <span className="brand calc-top__brand">

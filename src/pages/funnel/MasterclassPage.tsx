@@ -1,6 +1,7 @@
-import { useRef } from "react";
-import { CommunityForm, FormPrivacy } from "@/components/funnel/CommunityForm";
-import { MASTERCLASS_FIELDS, SIGNATURE, masterclassPage as m } from "@/content/funnel";
+import { CommunityForm } from "@/components/funnel/CommunityForm";
+import { FormDialog, useFormDialog } from "@/components/funnel/FormDialog";
+import { MASTERCLASS_FIELDS, SIGNATURE, formText, masterclassPage as m } from "@/content/funnel";
+import { sendMasterclassSignup } from "@/funnel/community";
 import { EVENT_DATE_TEXT, EVENT_TIME, PAYMENT_URL, PRICE_TEXT, SEATS_LEFT } from "@/masterclass.config";
 import { track } from "@/analytics";
 
@@ -33,20 +34,11 @@ function SeatButton({ onOpen, source }: { onOpen: () => void; source: string }) 
 }
 
 export function MasterclassPage() {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const open = () => {
-    dialog.current?.showModal();
-    dialog.current?.querySelector<HTMLInputElement>("input")?.focus();
-  };
-  const close = () => dialog.current?.close();
+  const dialog = useFormDialog();
+  const open = dialog.open;
 
   return (
     <main id="main" className="fn fn-mc">
-      <div className="fn-mc__bg" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
       <section className="fn-hero fn-hero--center" aria-labelledby="fn-title">
         <div className="container fn-narrow">
           <p className="fn-eyebrow">{m.eyebrow}</p>
@@ -174,33 +166,19 @@ export function MasterclassPage() {
         </div>
       </section>
 
-      <dialog
-        ref={dialog}
-        className="fn-mc__dialog"
-        aria-labelledby="fn-mc-dialog-title"
-        onClick={(event) => {
-          // לחיצה על הרקע מחוץ לכרטיס סוגרת.
-          if (event.target === event.currentTarget) close();
-        }}
-      >
-        <div className="fn-card fn-mc__dialog-card">
-          <button type="button" className="fn-mc__close" onClick={close} aria-label={m.close}>
-            ×
-          </button>
-          <h2 id="fn-mc-dialog-title" className="fn-card__title">
-            {m.cta}
-          </h2>
-          <CommunityForm
-            source="masterclass"
-            fields={MASTERCLASS_FIELDS}
-            submitLabel={m.submit}
-            redirectTo={paymentUrl || undefined}
-            successMessage={paymentUrl ? undefined : m.success}
-            extra={() => ({ masterclass_interest: true, event_date: EVENT_DATE_TEXT, event_time: EVENT_TIME })}
-          />
-        </div>
-        <FormPrivacy className="fn-form-privacy fn-mc__dialog-privacy" />
-      </dialog>
+      <FormDialog dialogRef={dialog.ref} onClose={dialog.close} titleId="fn-mc-dialog-title" title={m.cta} closeLabel={m.close}>
+        <CommunityForm
+          source="masterclass"
+          fields={MASTERCLASS_FIELDS}
+          submitLabel={m.submit}
+          redirectTo={paymentUrl || undefined}
+          successMessage={paymentUrl ? undefined : m.success}
+          optinRequired
+          optinMessage={formText.optinRequiredMasterclass}
+          extra={() => ({ masterclass_interest: true, event_date: EVENT_DATE_TEXT, event_time: EVENT_TIME })}
+          onSent={sendMasterclassSignup}
+        />
+      </FormDialog>
     </main>
   );
 }

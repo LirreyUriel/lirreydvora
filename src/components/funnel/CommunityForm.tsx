@@ -25,14 +25,15 @@ type Props = {
   extra?: () => Record<string, unknown>;
   onSent?: (payload: CommunityPayload) => void;
   className?: string;
-  // תיבת הקהילה חובה (בטופס המדריך): בלי סימון הטופס לא נשלח.
+  // תיבת הקהילה חובה (מדריך, מאסטרקלאס): בלי סימון הטופס לא נשלח, ונפתח חלון עם optinMessage.
   optinRequired?: boolean;
+  optinMessage?: string;
 };
 
 type Status = "idle" | "sending" | "failed" | "sent";
 
 // רכיב הטופס המשותף לכל העמודים, עם תיבת הקהילה היחידה (לא מסומנת מראש; חובה רק עם optinRequired).
-export function CommunityForm({ source, fields, submitLabel, successMessage, redirectTo, extra, onSent, className = "", optinRequired = false }: Props) {
+export function CommunityForm({ source, fields, submitLabel, successMessage, redirectTo, extra, onSent, className = "", optinRequired = false, optinMessage = t.optinRequired }: Props) {
   const id = useId();
   const [values, setValues] = useState<FieldValues>({ ...EMPTY_VALUES });
   const [optin, setOptin] = useState(false);
@@ -41,6 +42,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
   const [error, setError] = useState<FieldName | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const utm = useRef<Utm>({});
+  const optinAlert = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     utm.current = captureUtm();
@@ -63,7 +65,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
     setError(null);
     if (optinRequired && !optin) {
       setOptinError(true);
-      document.getElementById(`${id}-optin`)?.focus();
+      optinAlert.current?.showModal();
       return;
     }
     setStatus("sending");
@@ -179,10 +181,31 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
         <label htmlFor={`${id}-optin`}>{OPTIN_TEXT}</label>
       </div>
       {optinError ? (
-        <p className="cf__error cf__optin-error" id={`${id}-optin-error`} role="alert">
-          {t.optinRequired}
+        <p className="cf__error cf__optin-error" id={`${id}-optin-error`}>
+          {optinMessage}
         </p>
       ) : null}
+
+      {/* חלון קטן כשמנסים לשלוח בלי לסמן את התיבה. בסגירה הפוקוס עובר לתיבה. */}
+      <dialog
+        ref={optinAlert}
+        className="cf__alert"
+        role="alertdialog"
+        aria-labelledby={`${id}-optin-alert`}
+        onClose={() => document.getElementById(`${id}-optin`)?.focus()}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) optinAlert.current?.close();
+        }}
+      >
+        <div className="cf__alert-card">
+          <p id={`${id}-optin-alert`} className="cf__alert-text">
+            {optinMessage}
+          </p>
+          <button type="button" className="btn btn--primary cf__alert-ok" onClick={() => optinAlert.current?.close()}>
+            <span className="btn__label">{t.optinOk}</span>
+          </button>
+        </div>
+      </dialog>
 
       <div className="cf__trap" aria-hidden="true">
         <label htmlFor={`${id}-website`}>Website</label>

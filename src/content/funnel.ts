@@ -1,7 +1,6 @@
 // הטקסטים של העמודים החדשים (/guide, /guide/thanks, /masterclass, /intro), של הדר האתר ושל טופס בדיקת ההתאמה.
 // לשון נייטרלית בגוף שני, בלי שמות כלים, "מתעניין" ולא "פונה", ובלי הבטחת זמן תגובה.
 import {
-  ARTICLES_PATH,
   GUIDE_PATH,
   GUIDE_THANKS_PATH,
   INTRO_PATH,
@@ -15,7 +14,8 @@ import type { RouteMeta } from "@/routes";
 export const SIGNATURE = "לירי דבורה | אוטומציות עסקיות בשיטת המסילה";
 
 // ---------- הדר ופוטר ----------
-// התפריט: אבחון יעילות עסקית (עוגן לסקשן המחיר בעמוד הראשי), המדריך החינמי, מאסטרקלאס ופרויקטים. /intro לא בתפריט.
+// התפריט: אבחון יעילות עסקית (עוגן לסקשן המחיר בעמוד הראשי), המדריך החינמי ומאסטרקלאס. /intro לא בתפריט.
+// דף הפרויקטים (ARTICLES_PATH) מוסתר כרגע מהתפריט ומהפוטר. כדי להחזיר: { label: "פרויקטים", href: ARTICLES_PATH } בשתי הרשימות.
 export const siteNav = {
   label: "ניווט ראשי",
   menu: "תפריט",
@@ -24,14 +24,12 @@ export const siteNav = {
     { label: "אבחון יעילות עסקית", href: "/#price" },
     { label: "המדריך החינמי", href: GUIDE_PATH },
     { label: "מאסטרקלאס", href: MASTERCLASS_PATH },
-    { label: "פרויקטים", href: ARTICLES_PATH },
   ],
 };
 
 export const siteFooterLinks = [
   { label: "המדריך החינמי", href: GUIDE_PATH },
   { label: "המאסטרקלאס הבא", href: MASTERCLASS_PATH },
-  { label: "פרויקטים", href: ARTICLES_PATH },
 ];
 
 // ---------- הטופס ----------
@@ -52,7 +50,10 @@ export const formText = {
     motivation: "כמה מילים יעזרו להבין למה עכשיו",
   } satisfies Record<FieldName, string>,
   // כשתיבת הקהילה חובה (טופס המדריך) ולא סומנה.
-  optinRequired: "כדי לקבל את המדריך צריך לסמן את התיבה",
+  // נפתח בחלון כשמנסים לשלוח בלי לסמן את תיבת הקהילה (בטופס המדריך ובטופס המאסטרקלאס).
+  optinRequired: "יש לאשר קבלת תוכן חינמי מלירי כדי לקבל את המדריך",
+  optinRequiredMasterclass: "יש לאשר קבלת תוכן חינמי מלירי כדי להירשם למאסטרקלאס",
+  optinOk: "הבנתי",
   sending: "שולחים...",
   failed: "השליחה לא הצליחה. אפשר לנסות שוב בעוד רגע.",
   privacyBefore: "הפרטים נשמרים לפי ",
@@ -125,13 +126,13 @@ export const introPage = {
 export const guidePage = {
   eyebrow: "מדריך חינמי",
   title: GUIDE_TITLE,
-  // תת-הכותרת כמו על כריכת המדריך עצמו (GUIDE_PDF_URL ב-src/config.ts), ואחריה משפט שמתאר אותו.
-  subtitle: GUIDE_SUBTITLE,
-  text: "מדריך פרקטי החל מקליטת המתעניין ועד שהוא מגיע ליום הראשון איתכם.",
   insideTitle: GUIDE_BENEFITS_TITLE,
   inside: GUIDE_BENEFITS,
+  // הכפתור בעמוד, שפותח את הטופס בחלון.
+  cta: "לקבלת המדריך",
   formTitle: "לאן לשלוח את המדריך?",
   submit: "לקבלת המדריך",
+  close: "סגירה",
 };
 
 // ---------- /guide/thanks ----------
