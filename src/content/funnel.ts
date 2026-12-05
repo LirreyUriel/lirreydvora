@@ -84,14 +84,15 @@ export const MASTERCLASS_FIELDS: FieldSpec[] = [
 
 // ---------- המדריך: מה תקבלו ----------
 // משותף לעמוד /guide ולסקשן המדריך בעמוד הראשי. כל פריט מבוסס על מה שיש בפועל ב-PDF.
-export const GUIDE_TITLE = "איך הפכתי כמה שיותר מהלידים שלי ללקוחות משלמים";
+export const GUIDE_TITLE = "7 התחנות שיגרמו למתעניינים שלכם לקנות";
+export const GUIDE_SUBTITLE = "המדריך לשיטת המסילה";
 export const GUIDE_BENEFITS_TITLE = "מה תקבלו?";
 export const GUIDE_BENEFITS = [
-  "איזה פרטים חייבים לשמור על כל ליד חדש",
+  "איזה פרטים חייבים לשמור על כל מתעניין חדש",
   "פורמטים להודעות ללקוחות שתוכלו להפעיל כבר עכשיו בוואטסאפ",
   "3 שאלות לשיחה הראשונה, שמבהירות מהר אם יש התאמה",
   "איך עושים פולואפ? החוקים והנוסחים שבאמת עובדים",
-  "בדיקה שבועית של 10 דקות שתראה לכם איפה הלידים נופלים",
+  "בדיקה שבועית של 10 דקות שתראה לכם איפה המתעניינים נופלים",
   "איך תדעו מתי הגיע הזמן להפוך את התהליך לאוטומטי",
 ];
 
@@ -100,7 +101,8 @@ export const GUIDE_BENEFITS = [
 export const homeGuide = {
   eyebrow: "מדריך חינמי",
   title: GUIDE_TITLE,
-  text: "מדריך פרקטי החל מקליטת הליד ועד שהוא מגיע ליום הראשון איתכם.",
+  subtitle: GUIDE_SUBTITLE,
+  text: "מדריך פרקטי החל מקליטת המתעניין ועד שהוא מגיע ליום הראשון איתכם.",
   cta: "הורדת המדריך בחינם",
   href: GUIDE_PATH,
 };
@@ -123,12 +125,13 @@ export const introPage = {
 export const guidePage = {
   eyebrow: "מדריך חינמי",
   title: GUIDE_TITLE,
-  // תת-הכותרת והשאלות מהעמוד הראשון של המדריך עצמו (public/files/lead-to-client-guide.pdf).
-  subtitle: "מדריך פרקטי החל מקליטת הליד ועד שהוא מגיע ליום הראשון איתכם.",
+  // תת-הכותרת כמו על כריכת המדריך עצמו (GUIDE_PDF_URL ב-src/config.ts), ואחריה משפט שמתאר אותו.
+  subtitle: GUIDE_SUBTITLE,
+  text: "מדריך פרקטי החל מקליטת המתעניין ועד שהוא מגיע ליום הראשון איתכם.",
   insideTitle: GUIDE_BENEFITS_TITLE,
   inside: GUIDE_BENEFITS,
   formTitle: "לאן לשלוח את המדריך?",
-  submit: "שלחי לי את המדריך",
+  submit: "לקבלת המדריך",
 };
 
 // ---------- /guide/thanks ----------
@@ -232,7 +235,7 @@ function webPage(path: string, name: string, description: string) {
 export function funnelMeta(): FunnelMeta[] {
   const guideTitle = `מדריך חינמי: ${GUIDE_TITLE} | לירי דבורה`;
   const guideDescription =
-    "מדריך פרקטי בשיטת המסילה, מקליטת הליד ועד היום הראשון של הלקוח: הודעות מוכנות להעתקה, שאלות לשיחה הראשונה ורצף פולואפ עד החלטה. בחינם למייל.";
+    `${GUIDE_SUBTITLE}, מקליטת המתעניין ועד היום הראשון של הלקוח: הודעות מוכנות להעתקה, שאלות לשיחה הראשונה ורצף פולואפ עד החלטה. בחינם למייל.`;
   const masterclassTitle = "מאסטרקלאס: בונים יחד את התחנה הראשונה במסילה של העסק | לירי דבורה";
   const masterclassDescription =
     "מאסטרקלאס של 3 שעות בזום, עד 15 משתתפים, בליווי אישי של לירי דבורה. בסוף המפגש כל הפניות של העסק נכנסות למקום אחד ואף מתעניין לא הולך לאיבוד.";
@@ -246,7 +249,7 @@ export function funnelMeta(): FunnelMeta[] {
       title: guideTitle,
       description: guideDescription,
       image: "/og-masila.png",
-      imageAlt: "לירי דבורה | מדריך שיטת המסילה",
+      imageAlt: `לירי דבורה | ${GUIDE_SUBTITLE}`,
       type: "website",
       jsonLd: webPage(GUIDE_PATH, guideTitle, guideDescription),
     },

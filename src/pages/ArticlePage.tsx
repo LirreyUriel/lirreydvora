@@ -2,6 +2,7 @@ import { CtaButton } from "@/components/CtaButton";
 import { RichText } from "@/components/Ltr";
 import { track, trackArticleRead } from "@/analytics";
 import { GUIDE_PATH } from "@/config";
+import { GUIDE_SUBTITLE, GUIDE_TITLE } from "@/content/funnel";
 import { useInView } from "@/hooks/useInView";
 import {
   articleCta,
@@ -154,7 +155,9 @@ export function ArticlePage({ article }: { article: Article }) {
 
         {/* בסוף כל מאמר: המדריך החינמי, עם utm של המאמר. */}
         <aside className="post__guide" aria-label="המדריך החינמי">
-          <p className="post__guide-text">איך אף מתעניין לא נשכח בדרך ללקוח משלם: מדריך מעשי עם הודעות מוכנות להעתקה.</p>
+          <p className="post__guide-text">
+            <strong>{GUIDE_TITLE}</strong>: {GUIDE_SUBTITLE}, עם הודעות מוכנות להעתקה.
+          </p>
           <a
             className="btn btn--outline"
             href={`${GUIDE_PATH}?utm_source=article&utm_content=${encodeURIComponent(article.slug)}`}
