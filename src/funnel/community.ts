@@ -33,7 +33,7 @@ export async function sendCommunity(payload: CommunityPayload) {
 // בשרת הפיתוח המקומי אין /api, והבקשה פשוט נכשלת בשקט.
 function backupForm(payload: CommunityPayload) {
   try {
-    fetch("/api/backup", {
+    fetch("/api/backup/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
