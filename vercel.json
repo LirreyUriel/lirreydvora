@@ -6,6 +6,7 @@
     { "source": "/wellness/", "destination": "/", "permanent": true },
     { "source": "/calculator/", "destination": "/", "permanent": true },
     { "source": "/calculator/thanks/", "destination": "/", "permanent": true },
-    { "source": "/files/lead-to-client-guide.pdf", "destination": "/files/7-hatachanot-shegarmu-lamitanyenim-shelachem-liknot.pdf", "permanent": false }
+    { "source": "/files/lead-to-client-guide.pdf", "destination": "/files/lirrey-dvora-rail-7-stations.pdf", "permanent": false },
+    { "source": "/files/7-hatachanot-shegarmu-lamitanyenim-shelachem-liknot.pdf", "destination": "/files/lirrey-dvora-rail-7-stations.pdf", "statusCode": 301 }
   ]
 }
