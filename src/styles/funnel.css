@@ -648,16 +648,97 @@
   margin-bottom: 16px;
 }
 
-.fn-thanks__download {
-  margin-top: 16px;
-  font-weight: 700;
+/* פס דק למעלה: המדריך נשלח + הורדה */
+.fn-thanks__bar {
+  padding-block: 10px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--cream) 70%, transparent);
+  font-size: 0.92rem;
+  text-align: center;
 }
 
-.fn-thanks__download a {
+.fn-thanks__bar p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  margin: 0;
+}
+
+.fn-thanks__bar-check {
   color: var(--deep-green);
+  font-weight: 800;
+}
+
+.fn-thanks__bar a {
+  color: var(--deep-green);
+  font-weight: 700;
   text-decoration: underline;
   text-decoration-color: var(--gold);
-  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.fn-thanks__coupon {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--gold-soft) 45%, #fff);
+  border: 1px solid var(--gold);
+  color: var(--deep-green);
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+/* המחיר הרגיל, מחוק בקו, מעל ההנחה (בסקשן ההשקעה בעמוד התודה) */
+.lp .lp-included__was-price {
+  margin: 6px 0 0;
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp .lp-included__was-price .lp-deadline__was {
+  font-size: 1.35rem;
+}
+
+/* בגרסה עם הנחה: "המחיר שלכם" גדול יותר, ותגית ההנחה בין המחיר המחוק למחיר הסופי */
+.lp .lp-included__price--discount .lp-included__now {
+  margin-top: 18px;
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  font-weight: 800;
+}
+
+.lp .lp-included__discount {
+  margin: 12px 0 0;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f4d27a, var(--gold));
+  color: var(--deep-green);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: 0 6px 16px rgba(217, 168, 63, 0.35);
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp .lp-included__discount + .lp-price__amount {
+  margin-top: 10px;
+}
+
+.fn-thanks__call {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.fn-thanks__call a {
+  color: var(--deep-green);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
   text-underline-offset: 4px;
 }
 
@@ -1032,34 +1113,62 @@
   color: var(--cream);
 }
 
-/* עמוד ראשי: קישור לסדנה ליד כפתור המדריך */
-.lp-guide__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-  margin-top: 26px;
+/* #masterclass: רצועה כהה עם הכפתור למאסטרקלאס */
+
+.lp-mc__band {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 40px;
+  border-radius: 32px;
+  background:
+    radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 60%),
+    var(--deep-green);
+  color: var(--cream);
+  text-align: center;
 }
 
-.lp-guide__actions .lp-guide__cta {
-  margin-top: 0;
+.lp .lp-mc__band p {
+  text-align: center;
+  text-align-last: center;
 }
 
-.lp-guide__mc {
-  color: var(--deep-green);
+.lp-mc__eyebrow {
+  margin-bottom: 10px;
+  color: var(--gold-soft);
+  font-size: 0.9rem;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-color: color-mix(in srgb, var(--gold) 70%, transparent);
 }
 
-.lp-guide__mc:hover {
-  color: color-mix(in srgb, var(--gold) 60%, var(--deep-green));
+.lp-mc__title {
+  max-width: 22em;
+  margin-inline: auto;
+  color: var(--cream);
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.25;
 }
 
-@media (max-width: 860px) {
-  .lp-guide__actions {
-    justify-content: center;
+.lp-mc__text {
+  max-width: 36rem;
+  margin: 14px auto 0;
+  color: color-mix(in srgb, var(--cream) 80%, transparent);
+  font-size: 1.08rem;
+}
+
+.lp-mc__cta {
+  margin-top: 28px;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .lp-mc__band {
+    padding: 40px 20px;
+    border-radius: 24px;
+  }
+
+  .lp-mc__cta {
+    width: 100%;
   }
 }
 

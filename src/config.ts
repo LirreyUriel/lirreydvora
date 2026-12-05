@@ -23,6 +23,8 @@ export const META_PIXEL_ID = "1036658516142468";
 // כדי להחליף את היעד או את הטקסט בכל האתר, משנים רק כאן. הקישור הוא עם / בסוף, כי Vercel מוסיף אותו (trailingSlash).
 export const PRIMARY_CTA = {
   label: "לשיחת התאמה בחינם",
+  // הטקסט הקצר של הכפתור בתפריט העליון.
+  headerLabel: "לשיחת התאמה",
   href: "/intro/",
 } as const;
 

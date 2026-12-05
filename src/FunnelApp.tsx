@@ -44,7 +44,7 @@ export function FunnelApp({ path }: { path: FunnelPath }) {
       <a className="skip-link" href="#main">
         דילוג לתוכן
       </a>
-      <SiteHeader current={path === MASTERCLASS_PATH ? MASTERCLASS_PATH : undefined} />
+      <SiteHeader current={path === MASTERCLASS_PATH || path === GUIDE_PATH ? path : undefined} />
       <Component />
       <SiteFooter />
       <ConsentBanner />

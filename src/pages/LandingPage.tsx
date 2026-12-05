@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
 import { Rich } from "@/components/landing/Rich";
-import { LandingCta } from "@/components/landing/LandingCta";
+import { OfferSection } from "@/components/landing/OfferSection";
 import { StationsRail } from "@/components/landing/StationsRail";
 import { Calculator } from "@/components/landing/Calculator";
 import { StickyCta } from "@/components/landing/StickyCta";
@@ -20,21 +20,12 @@ import {
   landingCalculator,
   landingNav,
   landingHero,
-  landingOffer,
   landingPersonal,
   landingProof,
   landingStations,
 } from "@/content/landing";
 import { useScrollAnimations } from "@/components/landing/useScrollAnimations";
 import "@/styles/landing.css";
-
-function CheckIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-      <path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 // הכפתור הראשי (PRIMARY_CTA), ומתחתיו השורה על דצמבר בעיצוב מודגש.
 function CtaBlock({ source, onDark = false, spots = true }: { source: PrimaryCtaSource; onDark?: boolean; spots?: boolean }) {
@@ -47,50 +38,6 @@ function CtaBlock({ source, onDark = false, spots = true }: { source: PrimaryCta
           <span>{CTA_DETAILS}</span>
         </p>
       ) : null}
-    </div>
-  );
-}
-
-const shekel = new Intl.NumberFormat("he-IL", { maximumFractionDigits: 0 });
-// סכום השווי של כל הפריטים (5,500 ₪), מוצג מחוק מעל המחיר בפועל.
-const totalValue = landingOffer.items.reduce((sum, row) => sum + row.value, 0);
-
-// ההצעה: כרטיס עם כל מה שיוצא איתכם מהתהליך (V, כותרת, הסבר והשווי של כל פריט), ומתחתיו השווי הכולל מחוק, המחיר והכפתור.
-function OfferCard() {
-  return (
-    <div className="lp-included">
-      <h3 className="lp-included__title">{landingOffer.product}</h3>
-      <p className="lp-included__intro">{landingOffer.intro}</p>
-      <ul className="lp-included__list">
-        {landingOffer.items.map((row) => (
-          <li key={row.title}>
-            <span className="lp-included__check">
-              <CheckIcon />
-            </span>
-            <p className="lp-included__body">
-              <strong>{row.title}</strong> – {row.text}
-            </p>
-            <s className="lp-included__value">
-              <span dir="ltr">{shekel.format(row.value)}</span> ₪
-            </s>
-          </li>
-        ))}
-      </ul>
-      <div className="lp-included__price">
-        <p className="lp-included__total">
-          <span>{landingOffer.totalLabel}</span>{" "}
-          <s className="lp-deadline__was">
-            <span dir="ltr">{shekel.format(totalValue)}</span> ₪
-          </s>
-        </p>
-        <p className="lp-included__now">{landingOffer.priceLabel}</p>
-        <p className="lp-price__amount">{landingOffer.price}</p>
-        <p className="lp-spots lp-included__spots">
-          <span className="lp-spots__dot" aria-hidden="true" />
-          <span>{CTA_DETAILS}</span>
-        </p>
-        <LandingCta source="landing_price" />
-      </div>
     </div>
   );
 }
@@ -179,17 +126,12 @@ export function LandingPage() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <div className="lp-guide__actions">
-                <a className="btn btn--primary lp-guide__cta" href={homeGuide.href} onClick={() => track("guide_cta_click", { source: "home_guide" })}>
-                  <span className="btn__label">{homeGuide.cta}</span>
-                  <span className="btn__arrow" aria-hidden="true">
-                    ←
-                  </span>
-                </a>
-                <a className="lp-guide__mc" href={homeMasterclass.href} onClick={() => track("masterclass_cta_click", { source: "home_guide" })}>
-                  {homeMasterclass.guideLink}
-                </a>
-              </div>
+              <a className="btn btn--primary lp-guide__cta" href={homeGuide.href} onClick={() => track("guide_cta_click", { source: "home_guide" })}>
+                <span className="btn__label">{homeGuide.cta}</span>
+                <span className="btn__arrow" aria-hidden="true">
+                  ←
+                </span>
+              </a>
             </div>
           </div>
         </section>
@@ -197,16 +139,7 @@ export function LandingPage() {
         {/* 7. ההשקעה: מה כלול, המחיר והכפתור */}
         <section className="section section--cream" id="price" aria-labelledby="lp-price-title">
           <div className="container">
-            <WordReveal id="lp-price-title" text={landingOffer.title} />
-            <p className="lp-lead lp-offer__lead">{landingOffer.lead}</p>
-            <Reveal className="lp-offer">
-              <OfferCard />
-            </Reveal>
-            <Reveal className="lp-build">
-              <h3 className="lp-build__title">{landingOffer.build.title}</h3>
-              <p className="lp-build__highlight">{landingOffer.build.highlight}</p>
-              <p className="lp-build__text">{landingOffer.build.text}</p>
-            </Reveal>
+            <OfferSection titleId="lp-price-title" ctaSource="landing_price" />
           </div>
         </section>
 
@@ -239,6 +172,24 @@ export function LandingPage() {
             <div className="lp-personal__copy">
               <p className="lp-personal__text">{landingPersonal.text}</p>
             </div>
+          </div>
+        </section>
+
+        {/* 8.5 המאסטרקלאס הבא */}
+        <section className="section lp-mc" id="masterclass" aria-labelledby="lp-mc-title">
+          <div className="container">
+            <Reveal className="lp-mc__band">
+              <h2 id="lp-mc-title" className="lp-mc__title">
+                {homeMasterclass.title}
+              </h2>
+              <p className="lp-mc__text">{homeMasterclass.text}</p>
+              <a className="btn btn--primary lp-mc__cta" href={homeMasterclass.href} onClick={() => track("masterclass_cta_click", { source: "home_masterclass" })}>
+                <span className="btn__label">{homeMasterclass.cta}</span>
+                <span className="btn__arrow" aria-hidden="true">
+                  ←
+                </span>
+              </a>
+            </Reveal>
           </div>
         </section>
 
