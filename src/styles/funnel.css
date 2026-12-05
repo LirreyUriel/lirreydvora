@@ -217,7 +217,7 @@
 .cf__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px 16px;
+  gap: 18px;
 }
 
 @container (min-width: 520px) {
@@ -245,7 +245,7 @@
 .cf__field label {
   justify-self: start;
   text-align: start;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 650;
   letter-spacing: 0.01em;
   color: color-mix(in srgb, var(--deep-green) 72%, transparent);
@@ -259,14 +259,14 @@
 .cf__field input,
 .cf__field textarea {
   width: 100%;
-  min-height: 50px;
-  padding: 12px 16px;
+  min-height: 58px;
+  padding: 14px 18px;
   border: 1px solid transparent;
   border-radius: 14px;
   background: color-mix(in srgb, var(--deep-green) 5%, var(--warm-white));
   color: var(--text);
   font: inherit;
-  font-size: 1rem;
+  font-size: 1.08rem;
   line-height: 1.5;
   text-align: start;
   transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
@@ -279,7 +279,7 @@
 
 .cf__field textarea {
   resize: vertical;
-  min-height: 96px;
+  min-height: 130px;
 }
 
 .cf__field input[dir="ltr"] {
@@ -378,13 +378,13 @@
   white-space: nowrap;
 }
 
-/* הכפתור, ומתחתיו שורת הפרטיות בקטן. */
+/* הכפתור ממורכז. שורת הפרטיות מוצגת מחוץ לכרטיס (FormPrivacy). */
 .cf__footer {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 22px;
 }
 
 .cf .cf__submit {
@@ -402,6 +402,13 @@
   color: color-mix(in srgb, var(--muted-text) 85%, transparent);
   text-align: start;
   text-align-last: auto;
+}
+
+.lp .fn-form-privacy,
+.fn-form-privacy {
+  margin-top: 14px;
+  text-align: center;
+  text-align-last: center;
 }
 
 .cf__privacy a {
@@ -607,16 +614,6 @@
   letter-spacing: -0.02em;
   text-align: start;
   text-align-last: auto;
-}
-
-/* הכפתור וההערה על הפרטיות ממורכזים */
-.fn-guide__form .cf__footer {
-  align-items: center;
-}
-
-.lp .fn-guide__form .cf__privacy {
-  text-align: center;
-  text-align-last: center;
 }
 
 .lp .fn-guide__inside-title {
@@ -880,13 +877,26 @@
   }
 }
 
-/* #masterclass: רצועה כהה עם הכפתור למאסטרקלאס */
+/* ---------- /masterclass: עמוד הסדנה ---------- */
 
-.lp-mc__band {
-  position: relative;
-  overflow: hidden;
-  padding: 56px 40px;
-  border-radius: 32px;
+.fn-mc__details {
+  margin-top: 22px;
+  color: var(--deep-green);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.fn-mc__dot {
+  color: var(--gold);
+}
+
+.fn-mc__get {
+  max-width: 40rem;
+}
+
+.fn-mc__promise {
+  padding: 32px 28px;
+  border-radius: 28px;
   background:
     radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 60%),
     var(--deep-green);
@@ -894,48 +904,162 @@
   text-align: center;
 }
 
-.lp .lp-mc__band p {
+.fn-mc__promise-title {
+  margin-bottom: 12px;
+  color: var(--gold-soft);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 800;
+}
+
+.lp .fn-mc__promise p,
+.fn-mc__promise p {
   text-align: center;
   text-align-last: center;
 }
 
-.lp-mc__eyebrow {
-  margin-bottom: 10px;
-  color: var(--gold-soft);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.lp-mc__title {
-  max-width: 22em;
-  margin-inline: auto;
+.fn-mc__promise-text {
   color: var(--cream);
-  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
-  font-weight: 800;
-  line-height: 1.25;
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.6;
 }
 
-.lp-mc__text {
-  max-width: 36rem;
-  margin: 14px auto 0;
-  color: color-mix(in srgb, var(--cream) 80%, transparent);
-  font-size: 1.08rem;
+.fn-mc__promise-condition {
+  margin-top: 12px;
+  color: color-mix(in srgb, var(--cream) 75%, transparent);
+  font-size: 0.95rem;
 }
 
-.lp-mc__cta {
-  margin-top: 28px;
-  white-space: normal;
-  text-align: center;
+.fn-mc__steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-@media (max-width: 767px) {
-  .lp-mc__band {
-    padding: 40px 20px;
-    border-radius: 24px;
+.fn-mc__steps .fn-block p {
+  color: var(--text);
+}
+
+@media (max-width: 1000px) {
+  .fn-mc__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .lp-mc__cta {
-    width: 100%;
+@media (max-width: 600px) {
+  .fn-mc__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fn-mc__final {
+  text-align: center;
+  padding-block: 48px 56px;
+}
+
+.lp .fn-mc__final p,
+.fn-mc__final p {
+  text-align: center;
+  text-align-last: center;
+}
+
+.fn-mc__final .fn-hero__cta {
+  margin-top: 0;
+}
+
+.fn-mc__seats {
+  margin-bottom: 14px;
+  color: #b4532a;
+  font-weight: 750;
+}
+
+.fn-mc__signature {
+  margin-top: 28px;
+  color: var(--lp-muted, var(--muted-text));
+  font-size: 0.95rem;
+}
+
+/* הטופס נפתח בחלון מעל העמוד */
+.fn-mc__dialog {
+  width: min(34rem, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.fn-mc__dialog::backdrop {
+  background: rgba(16, 28, 25, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.fn-mc__dialog-card {
+  position: relative;
+  max-height: calc(100dvh - 70px);
+  overflow-y: auto;
+  background: var(--warm-white, #fbfaf6);
+}
+
+.fn-mc__dialog-card .fn-card__title {
+  padding-inline-end: 36px;
+}
+
+.fn-mc__close {
+  position: absolute;
+  top: 14px;
+  inset-inline-end: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--deep-green) 7%, transparent);
+  color: var(--deep-green);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fn-mc__close:hover {
+  background: color-mix(in srgb, var(--deep-green) 12%, transparent);
+}
+
+.lp .fn-mc__dialog-privacy,
+.fn-mc__dialog-privacy {
+  color: var(--cream);
+}
+
+.fn-mc__dialog-privacy a {
+  color: var(--cream);
+}
+
+/* עמוד ראשי: קישור לסדנה ליד כפתור המדריך */
+.lp-guide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 26px;
+}
+
+.lp-guide__actions .lp-guide__cta {
+  margin-top: 0;
+}
+
+.lp-guide__mc {
+  color: var(--deep-green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--gold) 70%, transparent);
+}
+
+.lp-guide__mc:hover {
+  color: color-mix(in srgb, var(--gold) 60%, var(--deep-green));
+}
+
+@media (max-width: 860px) {
+  .lp-guide__actions {
+    justify-content: center;
   }
 }
 

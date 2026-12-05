@@ -189,13 +189,19 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
           )}
         </button>
 
-        <p className="cf__privacy">
-          {t.privacyBefore}
-          <a href={t.privacyPath} target="_blank" rel="noopener">
-            {t.privacyLink}
-          </a>
-        </p>
       </div>
     </form>
+  );
+}
+
+// שורת הפרטיות מוצגת מחוץ לכרטיס הטופס: כל עמוד שם אותה מתחת לכרטיס.
+export function FormPrivacy({ className = "" }: { className?: string }) {
+  return (
+    <p className={`cf__privacy ${className}`.trim()}>
+      {t.privacyBefore}
+      <a href={t.privacyPath} target="_blank" rel="noopener">
+        {t.privacyLink}
+      </a>
+    </p>
   );
 }

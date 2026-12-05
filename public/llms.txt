@@ -30,7 +30,7 @@ Lirrey Dvora is an Israel-based business automation and AI expert. She runs a pa
 
 ## אוטומציות לעסקי Wellness (Wellness businesses)
 
-לצד האבחון, לירי מאפיינת, בונה ומטמיעה אוטומציות מותאמות אישית לעסקי Wellness וגוף-נפש: קליניקות ומטפלים, סטודיו לכושר ויוגה, תזונאים, מנחי סדנאות וריטריטים. אתר ייעודי: https://lirrey.com/wellness/
+לצד האבחון, לירי מאפיינת, בונה ומטמיעה אוטומציות מותאמות אישית לעסקי Wellness וגוף-נפש: קליניקות ומטפלים, סטודיו לכושר ויוגה, תזונאים, מנחי סדנאות וריטריטים.
 
 ## מה אפשר להפוך לאוטומטי (What gets automated)
 
@@ -82,9 +82,7 @@ Lirrey Dvora is an Israel-based business automation and AI expert. She runs a pa
 
 ## יצירת קשר (Contact)
 
-- טופס לקביעת שיחת ייעוץ (Contact form): https://lirrey.com/wellness/#contact
+- שיחת התאמה בחינם (Free intro call): https://lirrey.com/intro/
 - וואטסאפ / WhatsApp: https://wa.me/972553015612
 - טלפון / Phone: 055-301-5612 (הודעות וואטסאפ)
 - אבחון יעילות עסקית בשיטת המסילה: https://lirrey.com/
-- אתר אוטומציות ל-Wellness: https://lirrey.com/wellness/
-- שאלות נפוצות: https://lirrey.com/wellness/#faq

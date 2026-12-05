@@ -11,39 +11,9 @@ export const whatsappMessageUrl = (message: string) => `${whatsappUrl}?text=${en
 // המספר כפי שהוא מוצג בפוטר. הלחיצה עליו פותחת הודעת וואטסאפ.
 export const PHONE_DISPLAY = `0${WHATSAPP_PHONE.slice(3, 5)}-${WHATSAPP_PHONE.slice(5, 8)}-${WHATSAPP_PHONE.slice(8)}`;
 
-// האתר של אוטומציות ל-Wellness (שהיה עמוד הבית עד שדף האבחון עבר ל-/).
-export const WELLNESS_PATH = "/wellness/";
-
-// טופס הפנייה בעמוד ה-Wellness. כתובת מלאה כדי שתעבוד גם מעמודי הפרויקטים.
-export const contactFormUrl = `${WELLNESS_PATH}#contact`;
-
 export const SITE_URL = "https://lirrey.com";
 
-// כתובת שמקבלת את תשובות השאלון (POST ב-JSON). כל עוד היא ריקה, השאלון מציג תוצאה ולא שולח כלום.
-// מחובר לאוטומציה "שאלון באתר ← מתעניינים" בבסיס Clients ב-Airtable, שיוצרת שורה בטבלת "מילאו שאלון".
-// האוטומציה מפנה לטבלה לפי המזהה שלה, כך ששינוי שם הטבלה לא שובר אותה.
-export const QUIZ_WEBHOOK_URL =
-  "https://hooks.airtable.com/workflows/v1/genericWebhook/appkBihHRyfzNadpq/wflmIZkWuhqEbyQL8/wtrbxc6uSZLR0Ckgn";
-
-// כתובת שמקבלת את טופס "נדבר בקרוב" (POST כטופס רגיל: name, phone, business, notes, submitted_at, page_url).
-// מחובר לאוטומציה "טופס באתר ← מילאו טופס" בבסיס Clients ב-Airtable, שיוצרת שורה בטבלת "מילאו טופס".
-export const LEAD_FORM_WEBHOOK_URL =
-  "https://hooks.airtable.com/workflows/v1/genericWebhook/appkBihHRyfzNadpq/wflMTouYD0xkWkSaV/wtr6NjU8Mv4VmVx4L";
-
-// ---------- מחשבון המתעניינים (/calculator/) ----------
-export const CALCULATOR_PATH = "/calculator/";
-export const CALCULATOR_THANKS_PATH = "/calculator/thanks/";
 export const PRIVACY_PATH = "/privacy/";
-
-// כתובת שמקבלת את טופס המחשבון (POST, גוף JSON לפי חוזה הנתונים: src/calculator/payload.ts).
-// מחובר לאוטומציה בבסיס Clients ב-Airtable, שיוצרת שורה, שולחת את קובץ שיטת המסילה ומתריעה כשהליד עבר את הסף.
-// הכתובת מאפשרת ליצור שורות, אז לא מדפיסים אותה ללוגים. בפיתוח מקומי לא שולחים אליה בכלל.
-export const CALCULATOR_WEBHOOK_URL =
-  "https://hooks.airtable.com/workflows/v1/genericWebhook/appkBihHRyfzNadpq/wfle6rX3oyviFuKsP/wtrjR61NJIpitbYo0";
-
-
-// סרטון קצר (30-60 שניות) בעמוד התודה למי שעבר את הסף, למשל "/videos/calculator-intro.mp4". ריק = בלי סרטון.
-export const CALCULATOR_VIDEO_URL = "";
 
 // מזהה פיקסל מטא (ספרות בלבד, מ-Events Manager). ריק = הפיקסל לא נטען.
 export const META_PIXEL_ID = "1036658516142468";

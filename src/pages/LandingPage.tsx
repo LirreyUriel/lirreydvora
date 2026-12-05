@@ -179,12 +179,17 @@ export function LandingPage() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <a className="btn btn--primary lp-guide__cta" href={homeGuide.href} onClick={() => track("guide_cta_click", { source: "home_guide" })}>
-                <span className="btn__label">{homeGuide.cta}</span>
-                <span className="btn__arrow" aria-hidden="true">
-                  ←
-                </span>
-              </a>
+              <div className="lp-guide__actions">
+                <a className="btn btn--primary lp-guide__cta" href={homeGuide.href} onClick={() => track("guide_cta_click", { source: "home_guide" })}>
+                  <span className="btn__label">{homeGuide.cta}</span>
+                  <span className="btn__arrow" aria-hidden="true">
+                    ←
+                  </span>
+                </a>
+                <a className="lp-guide__mc" href={homeMasterclass.href} onClick={() => track("masterclass_cta_click", { source: "home_guide" })}>
+                  {homeMasterclass.guideLink}
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -234,24 +239,6 @@ export function LandingPage() {
             <div className="lp-personal__copy">
               <p className="lp-personal__text">{landingPersonal.text}</p>
             </div>
-          </div>
-        </section>
-
-        {/* 8.5 המאסטרקלאס הבא */}
-        <section className="section lp-mc" id="masterclass" aria-labelledby="lp-mc-title">
-          <div className="container">
-            <Reveal className="lp-mc__band">
-              <h2 id="lp-mc-title" className="lp-mc__title">
-                {homeMasterclass.title}
-              </h2>
-              <p className="lp-mc__text">{homeMasterclass.text}</p>
-              <a className="btn btn--primary lp-mc__cta" href={homeMasterclass.href} onClick={() => track("masterclass_cta_click", { source: "home_masterclass" })}>
-                <span className="btn__label">{homeMasterclass.cta}</span>
-                <span className="btn__arrow" aria-hidden="true">
-                  ←
-                </span>
-              </a>
-            </Reveal>
           </div>
         </section>
 
