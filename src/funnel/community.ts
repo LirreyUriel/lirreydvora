@@ -1,6 +1,6 @@
 // הטפסים החדשים (מדריך, מאסטרקלאס, בדיקת התאמה בעמוד הראשי וב-/intro): ולידציה, גוף הבקשה ושליחה.
 // כולם שולחים לאותה כתובת (COMMUNITY_WEBHOOK_URL) באותו מבנה, ונבדלים ב-source ובשדות הנוספים.
-import { COMMUNITY_WEBHOOK_URL } from "@/config";
+import { COMMUNITY_WEBHOOK_URL, MASTERCLASS_WEBHOOK_URL } from "@/config";
 import type { CommunityPayload, InquiriesBucket, ValueBucket } from "@/funnel/payload";
 
 export class NotConfiguredError extends Error {
@@ -23,6 +23,18 @@ export async function sendCommunity(payload: CommunityPayload) {
     keepalive: true,
   });
   if (!response.ok) throw new Error(`community webhook responded ${response.status}`);
+}
+
+// אחרי הרשמה מוצלחת למאסטרקלאס: אותו גוף גם לתרחיש של המאסטרקלאס. keepalive, כי מיד אחר כך עוברים לעמוד התשלום.
+// כישלון כאן לא עוצר את המשתמש: ההרשמה כבר נקלטה ב-COMMUNITY_WEBHOOK_URL.
+export function sendMasterclassSignup(payload: CommunityPayload) {
+  if (!MASTERCLASS_WEBHOOK_URL) return;
+  fetch(MASTERCLASS_WEBHOOK_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    keepalive: true,
+  }).catch((failure) => console.warn("[masterclass] webhook failed", failure));
 }
 
 // ---------- sessionStorage ----------

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { ConsentBanner } from "@/components/ConsentBanner";
+import { GlassBackdrop } from "@/components/GlassBackdrop";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -39,7 +40,8 @@ export function FunnelApp({ path }: { path: FunnelPath }) {
   }, [page, path]);
 
   return (
-    <div className="lp fn-shell">
+    <div className="lp fn-shell glass-page">
+      <GlassBackdrop />
       <ScrollProgress />
       <a className="skip-link" href="#main">
         דילוג לתוכן

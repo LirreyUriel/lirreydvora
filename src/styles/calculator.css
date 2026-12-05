@@ -443,3 +443,12 @@
   letter-spacing: -0.03em;
   line-height: 1.2;
 }
+
+/* רקע זכוכית (index.css, .glass-page): הכרטיס שקוף למחצה, כך שהכדורים נראים דרכו. */
+.glass-page .calc-card {
+  background: var(--glass-fill);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}

@@ -1518,103 +1518,34 @@ main.fn-mc .fn-mc__final p {
   text-align-last: center;
 }
 
-/* /masterclass: רקע זכוכית (glassmorphism). שלושה כדורי צבע מטושטשים (זהב, ירוק מרווה ושמפניה) שזזים לאט
-   מאחורי העמוד, והסקשנים הבהירים והכרטיסים שקופים למחצה עם טשטוש, כך שהצבע נראה דרכם. */
-main.fn-mc {
-  position: relative;
-  isolation: isolate;
-}
-
-.fn-mc__bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.fn-mc__bg span {
-  position: absolute;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  filter: blur(70px);
-  will-change: transform;
-}
-
-/* כל כדור נוסע לאורך המסך כולו, בצבע עדין, ובמהירות אחרת, כך שהצבעים מתערבבים ונפרדים כל הזמן. */
-.fn-mc__bg span:nth-child(1) {
-  top: 0;
-  left: 0;
-  width: min(48vw, 520px);
-  background: radial-gradient(circle, #f1d48a, var(--gold) 50%, transparent 70%);
-  opacity: 0.3;
-  animation: fn-mc-travel-1 24s ease-in-out infinite;
-}
-
-.fn-mc__bg span:nth-child(2) {
-  top: 0;
-  left: 0;
-  width: min(54vw, 580px);
-  background: radial-gradient(circle, #b6d0c3, #6f9b8b 50%, transparent 70%);
-  opacity: 0.26;
-  animation: fn-mc-travel-2 30s ease-in-out infinite;
-}
-
-.fn-mc__bg span:nth-child(3) {
-  top: 0;
-  left: 0;
-  width: min(40vw, 440px);
-  background: radial-gradient(circle, #f8e9c2, #ecd08c 50%, transparent 70%);
-  opacity: 0.3;
-  animation: fn-mc-travel-3 20s ease-in-out infinite;
-}
-
-/* המיקום נמדד מהפינה השמאלית העליונה של המסך, והכדור מתחיל ומסיים באותה נקודה כדי שהלולאה תהיה רציפה. */
-@keyframes fn-mc-travel-1 {
-  0%, 100% { transform: translate(70vw, -15vh) scale(1); }
-  25% { transform: translate(20vw, 30vh) scale(1.2); }
-  50% { transform: translate(-15vw, 65vh) scale(0.9); }
-  75% { transform: translate(45vw, 55vh) scale(1.1); }
-}
-
-@keyframes fn-mc-travel-2 {
-  0%, 100% { transform: translate(-20vw, 60vh) scale(1.1); }
-  25% { transform: translate(40vw, 70vh) scale(0.9); }
-  50% { transform: translate(75vw, 20vh) scale(1.2); }
-  75% { transform: translate(25vw, -15vh) scale(1); }
-}
-
-@keyframes fn-mc-travel-3 {
-  0%, 100% { transform: translate(30vw, 20vh) scale(0.9); }
-  33% { transform: translate(80vw, 55vh) scale(1.15); }
-  66% { transform: translate(-10vw, 10vh) scale(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fn-mc__bg span {
-    animation: none;
-  }
-}
-
-main.fn-mc .fn-section--cream {
+/* סקשנים בהירים ברקע הזכוכית (index.css, .glass-page): הסקשן עצמו שקוף, והתוכן שלו יושב במלבן זכוכית. */
+.glass-page .fn-section--cream {
   background: transparent;
 }
 
-main.fn-mc .fn-section--cream > .container,
+.glass-page .fn-section--cream > .container,
+.glass-page .fn-card,
 .fn-mc__stop-card,
 .fn-mc__bonus {
-  background: rgba(255, 252, 246, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow:
-    0 10px 40px rgba(23, 37, 34, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
-main.fn-mc .fn-section--cream > .container {
+.glass-page .fn-section--cream > .container {
   padding-block: 32px;
   border-radius: 28px;
+}
+
+/* כרטיס עם קישור למדריך בתוך מאמר. */
+.glass-page .post__guide {
+  background: var(--glass-fill);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 /* ההטבה יושבת ישירות בתוך מלבן הזכוכית של הסקשן, בלי מלבן פנימי, והתווית מעל הכותרת. */
@@ -1822,4 +1753,82 @@ main.fn-mc .fn-mc__bonus-text {
 .fn-mc__dialog::backdrop {
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
+}
+
+/* כותרת ממורכזת בחלון הטופס (המדריך). ריווח שווה משני הצדדים, כדי שכפתור הסגירה לא יזיז אותה. */
+.lp .fn-mc__dialog-card .fn-card__title--center,
+.fn-mc__dialog-card .fn-card__title--center {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 36px;
+  text-align: center;
+  text-align-last: center;
+}
+
+/* /guide: בלי הטופס בעמוד. כפתור ממורכז שפותח אותו בחלון, ופריטי "מה תקבלו?" במשקל רגיל. */
+.fn-guide__form {
+  text-align: center;
+}
+
+.fn-guide__form .fn-hero__cta {
+  margin-top: 4px;
+}
+
+.lp main .fn-guide .fn-checks li,
+.fn-guide .fn-checks li {
+  font-weight: 400;
+}
+
+/* החלון שנפתח כשמנסים לשלוח בלי לסמן את תיבת הקהילה. */
+.cf__alert {
+  width: min(24rem, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cf__alert::backdrop {
+  background: rgba(16, 28, 25, 0.45);
+}
+
+.cf__alert-card {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 28px 24px 24px;
+  border-radius: 22px;
+  background: var(--warm-white, #fbfaf6);
+  border-top: 4px solid var(--gold);
+  box-shadow: 0 24px 60px rgba(23, 37, 34, 0.3);
+  text-align: center;
+}
+
+.lp .cf__alert-text,
+.cf__alert-text {
+  margin: 0;
+  color: var(--deep-green);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-align-last: center;
+}
+
+/* חלון הטופס נשאר אטום גם ברקע הזכוכית, כדי שהשדות יהיו קריאים מעל הרקע הכהה. */
+.glass-page .fn-mc__dialog-card {
+  background: var(--warm-white, #fbfaf6);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* עמודים קצרים (המדריך, התודה, /intro): המעטפת בגובה המסך לפחות, והתוכן מתמתח, כך שהפוטר צמוד לתחתית. */
+.fn-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.fn-shell > main {
+  flex: 1 0 auto;
 }

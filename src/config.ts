@@ -42,6 +42,9 @@ export const INTRO_CALENDAR_URL = "https://cal.com/lirrey/intro";
 // תרחיש ב-Make. מבדיל בין הטפסים לפי השדה source. אם הכתובת ריקה, הטפסים מציגים שגיאה ולא מדווחים על הצלחה.
 export const COMMUNITY_WEBHOOK_URL = "https://hook.eu1.make.com/w7kxgbnq49x55letq9kttyuzrd4bnjrj";
 
+// תרחיש ב-Make שמקבל כל הרשמה למאסטרקלאס (בנוסף ל-COMMUNITY_WEBHOOK_URL), אחרי שההרשמה נשלחה בהצלחה. אותו גוף JSON.
+export const MASTERCLASS_WEBHOOK_URL = "https://hook.eu1.make.com/gkgupneop2kkhr8mqnld95sirmweedt3";
+
 // קובץ המדריך. ה-backend שולח אותו למייל; עמוד התודה מציג גם קישור הורדה ישיר. ריק = בלי קישור הורדה.
 // שם הקובץ בכתובת באותיות לטיניות (תעתיק של שם המדריך), כדי שהקישור יעבוד בכל מקום, גם במייל.
 export const GUIDE_PDF_URL = "/files/7-hatachanot-shegarmu-lamitanyenim-shelachem-liknot.pdf";

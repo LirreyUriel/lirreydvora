@@ -4855,46 +4855,6 @@ button.lp-consult {
   background: transparent;
 }
 
-.lp-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.lp-bg__blob {
-  position: absolute;
-  width: clamp(340px, 62vw, 820px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--blob), transparent);
-  opacity: 0.9;
-  animation: lp-blob-drift 26s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.lp-bg__blob--1 { --blob: color-mix(in srgb, var(--sage) 55%, transparent); top: 4%;  right: -18%; }
-.lp-bg__blob--2 { --blob: color-mix(in srgb, var(--gold-soft) 40%, transparent); top: 13%; left: -22%; animation-delay: -6s; }
-.lp-bg__blob--3 { --blob: color-mix(in srgb, #7fb8a4 42%, transparent); top: 24%; right: -16%; animation-delay: -12s; }
-.lp-bg__blob--4 { --blob: color-mix(in srgb, var(--sage) 48%, transparent); top: 37%; left: -20%; animation-delay: -3s; }
-.lp-bg__blob--5 { --blob: color-mix(in srgb, var(--gold-soft) 42%, transparent); top: 50%; right: -20%; animation-delay: -9s; }
-.lp-bg__blob--6 { --blob: color-mix(in srgb, #7fb8a4 38%, transparent); top: 62%; left: -18%; animation-delay: -15s; }
-.lp-bg__blob--7 { --blob: color-mix(in srgb, var(--sage) 50%, transparent); top: 74%; right: -22%; animation-delay: -5s; }
-.lp-bg__blob--8 { --blob: color-mix(in srgb, var(--gold-soft) 36%, transparent); top: 86%; left: -16%; animation-delay: -11s; }
-
-@keyframes lp-blob-drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-4vw, 3vh, 0) scale(1.08);
-  }
-  100% {
-    transform: translate3d(3vw, -2vh, 0) scale(0.95);
-  }
-}
-
 /* ---------- אנימציות כניסה בגלילה (המחלקות נוספות ב-useScrollAnimations) ---------- */
 
 .lp-anim {
@@ -5039,7 +4999,6 @@ button.lp-consult {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-bg__blob,
   .lp-vsl__unmute {
     animation: none;
   }
@@ -5290,4 +5249,19 @@ button.lp-consult {
 
 .lp .lp-build__title {
   color: var(--deep-green);
+}
+
+/* ---------- רקע זכוכית (index.css, .glass-page): הכרטיסים הבהירים שקופים למחצה, כך שהכדורים נראים דרכם ---------- */
+
+.glass-page .lp-calc,
+.glass-page .lp-included,
+.lp.glass-page .lp-build {
+  background: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.glass-page .lp-calc {
+  border-color: var(--glass-border);
 }

@@ -4497,3 +4497,110 @@ body :is(.lp, .calc-shell, .post__guide) .btn {
 .site-footer .brand__name {
   font-size: 0.9rem;
 }
+
+/* =====================================================================
+   רקע זכוכית (glassmorphism), משותף לכל הדפים. נולד בדף המאסטרקלאס.
+   שלושה כדורי צבע מטושטשים (זהב, ירוק מרווה ושמפניה) שנוסעים לאט מאחורי העמוד (GlassBackdrop),
+   והכרטיסים הבהירים שקופים למחצה עם טשטוש, כך שהצבע נראה דרכם.
+   המעטפת של הדף מקבלת .glass-page: היא יוצרת שכבה משלה, כך שהכדורים יושבים מעל הרקע שלה ומתחת לתוכן.
+   ===================================================================== */
+
+:root {
+  --glass-fill: rgba(255, 252, 246, 0.5);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-shadow:
+    0 10px 40px rgba(23, 37, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --glass-blur: blur(18px) saturate(140%);
+}
+
+.glass-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.glass-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glass-bg span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+/* כל כדור נוסע לאורך המסך כולו, בצבע עדין, ובמהירות אחרת, כך שהצבעים מתערבבים ונפרדים כל הזמן. */
+.glass-bg span:nth-child(1) {
+  width: min(48vw, 520px);
+  background: radial-gradient(circle, #f1d48a, var(--gold) 50%, transparent 70%);
+  opacity: 0.3;
+  animation: glass-travel-1 24s ease-in-out infinite;
+}
+
+.glass-bg span:nth-child(2) {
+  width: min(54vw, 580px);
+  background: radial-gradient(circle, #b6d0c3, #6f9b8b 50%, transparent 70%);
+  opacity: 0.26;
+  animation: glass-travel-2 30s ease-in-out infinite;
+}
+
+.glass-bg span:nth-child(3) {
+  width: min(40vw, 440px);
+  background: radial-gradient(circle, #f8e9c2, #ecd08c 50%, transparent 70%);
+  opacity: 0.3;
+  animation: glass-travel-3 20s ease-in-out infinite;
+}
+
+/* המיקום נמדד מהפינה השמאלית העליונה של המסך, והכדור מתחיל ומסיים באותה נקודה כדי שהלולאה תהיה רציפה. */
+@keyframes glass-travel-1 {
+  0%, 100% { transform: translate(70vw, -15vh) scale(1); }
+  25% { transform: translate(20vw, 30vh) scale(1.2); }
+  50% { transform: translate(-15vw, 65vh) scale(0.9); }
+  75% { transform: translate(45vw, 55vh) scale(1.1); }
+}
+
+@keyframes glass-travel-2 {
+  0%, 100% { transform: translate(-20vw, 60vh) scale(1.1); }
+  25% { transform: translate(40vw, 70vh) scale(0.9); }
+  50% { transform: translate(75vw, 20vh) scale(1.2); }
+  75% { transform: translate(25vw, -15vh) scale(1); }
+}
+
+@keyframes glass-travel-3 {
+  0%, 100% { transform: translate(30vw, 20vh) scale(0.9); }
+  33% { transform: translate(80vw, 55vh) scale(1.15); }
+  66% { transform: translate(-10vw, 10vh) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-bg span {
+    animation: none;
+  }
+}
+
+/* עמודי הפרויקטים: הרקע של הרשימה ושל המאמר שקוף, והתיבות בתוך המאמר מזכוכית. */
+.glass-page .blog,
+.glass-page .post {
+  background: transparent;
+}
+
+.glass-page .post__summary,
+.glass-page .author-box {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.glass-page .post__summary {
+  border-inline-start: 3px solid var(--gold-soft);
+}

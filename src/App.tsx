@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { GlassBackdrop } from "@/components/GlassBackdrop";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ArticlesPage } from "@/pages/ArticlesPage";
 import { ArticlePage } from "@/pages/ArticlePage";
@@ -31,7 +32,8 @@ function Site({ route, path }: { route: Exclude<Route, { kind: "landing" }>; pat
   }, [path]);
 
   return (
-    <>
+    <div className="glass-page">
+      <GlassBackdrop />
       <ScrollProgress />
       <a className="skip-link" href="#main">
         דילוג לתוכן
@@ -47,6 +49,6 @@ function Site({ route, path }: { route: Exclude<Route, { kind: "landing" }>; pat
       <Footer />
       <ConsentBanner />
       <FloatingWhatsApp />
-    </>
+    </div>
   );
 }
