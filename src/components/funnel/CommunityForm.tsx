@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { captureUtm, type Utm } from "@/calculator/session";
 import { formText as t } from "@/content/funnel";
 import { NotConfiguredError, sendCommunity } from "@/funnel/community";
@@ -111,9 +111,27 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
   if (status === "sent" && successMessage) {
     return (
       <div className={`cf cf--sent ${className}`.trim()} role="status">
-        <span className="cf__check" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="26" height="26">
-            <path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        {/* כרטיס כניסה זהוב עם ניצוץ, טבעת זוהרת וקונפטי שמתפזר. */}
+        <span className="cf__badge" aria-hidden="true">
+          <span className="cf__badge-ring" />
+          <span className="cf__confetti">
+            {Array.from({ length: 10 }, (_, i) => (
+              <i key={i} style={{ "--i": i } as CSSProperties} />
+            ))}
+          </span>
+          <svg className="cf__ticket" viewBox="0 0 24 24" width="48" height="48">
+            <defs>
+              <linearGradient id="cf-ticket-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#f3dc9b" />
+                <stop offset="1" stopColor="#d9a83f" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.4a2.6 2.6 0 0 0 0 5.2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.4a2.6 2.6 0 0 0 0-5.2Z"
+              fill="url(#cf-ticket-gold)"
+            />
+            <path d="M15.5 6.5v11" stroke="#172522" strokeOpacity=".35" strokeWidth="1" strokeDasharray="1.4 1.4" />
+            <path className="cf__spark" d="M9.5 8.2l.95 2.6 2.6.95-2.6.95-.95 2.6-.95-2.6-2.6-.95 2.6-.95Z" fill="#172522" />
           </svg>
         </span>
         <p className="cf__success">{successMessage}</p>

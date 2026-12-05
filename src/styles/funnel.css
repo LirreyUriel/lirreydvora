@@ -433,20 +433,118 @@
   padding-block: 16px;
 }
 
-.cf__check {
+/* בהודעת ההצלחה אין כותרת לחלון: רק האייקון והטקסט. */
+.fn-mc__dialog-card:has(.cf--sent) .fn-card__title {
+  display: none;
+}
+
+.cf__badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 6px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--gold-soft) 35%, var(--warm-white));
-  color: var(--deep-green);
+  background: radial-gradient(circle at 30% 25%, var(--green), var(--deep-green) 70%);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold-soft) 28%, transparent), 0 14px 30px -12px rgba(23, 37, 34, 0.55);
+  animation: cf-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
-.cf__success {
+.cf__ticket {
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 3px 6px rgba(217, 168, 63, 0.45));
+  animation: cf-float 3s ease-in-out 0.6s infinite;
+}
+
+.cf__spark {
+  transform-origin: 9.5px 11.75px;
+  animation: cf-twinkle 1.8s ease-in-out 0.6s infinite;
+}
+
+.cf__badge-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  animation: cf-ring 2.4s ease-out 0.3s infinite;
+}
+
+.cf__confetti {
+  position: absolute;
+  inset: 50% auto auto 50%;
+}
+
+.cf__confetti i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0;
+  transform: rotate(calc(var(--i) * 36deg)) translateY(0);
+  animation: cf-burst 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) 0.25s forwards;
+}
+
+.cf__confetti i:nth-child(3n + 1) {
+  background: var(--gold-soft);
+  border-radius: 50%;
+}
+
+.cf__confetti i:nth-child(3n + 2) {
+  background: var(--green);
+  width: 4px;
+  height: 10px;
+}
+
+@keyframes cf-pop {
+  from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes cf-float {
+  0%, 100% { transform: rotate(-14deg) translateY(0); }
+  50% { transform: rotate(-6deg) translateY(-3px); }
+}
+
+@keyframes cf-twinkle {
+  0%, 100% { transform: scale(1) rotate(0); }
+  50% { transform: scale(1.35) rotate(45deg); }
+}
+
+@keyframes cf-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes cf-burst {
+  0% { opacity: 1; transform: rotate(calc(var(--i) * 36deg)) translateY(0) scale(0.6); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(calc(var(--i) * 36deg + 40deg)) translateY(-62px) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf__badge,
+  .cf__ticket,
+  .cf__spark,
+  .cf__badge-ring,
+  .cf__confetti i {
+    animation: none;
+  }
+  .cf__badge-ring,
+  .cf__confetti {
+    display: none;
+  }
+}
+
+/* .cf--sent מוסיף ספציפיות: גובר על יישור ה-justify של פסקאות בעמוד. */
+.cf--sent .cf__success {
   font-size: 1.2rem;
   font-weight: 700;
+  line-height: 1.7;
+  white-space: pre-line;
   color: var(--deep-green);
   text-align: center;
   text-align-last: center;
@@ -1513,7 +1611,9 @@ main.fn-mc :is(.fn-hero, .fn-mc__promise) p {
 .lp main.fn-mc .fn-mc__details,
 .lp main.fn-mc .fn-mc__final p,
 main.fn-mc .fn-mc__details,
-main.fn-mc .fn-mc__final p {
+main.fn-mc .fn-mc__final p,
+.lp main.fn-mc .cf__success,
+main.fn-mc .cf__success {
   text-align: center;
   text-align-last: center;
 }
