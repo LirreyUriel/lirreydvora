@@ -1,4 +1,3 @@
-import { WELLNESS_PATH } from "@/config";
 
 type Props = {
   // לאן הלוגו מוביל. באתר ה-Wellness הוא חוזר לראש עמוד ה-Wellness.
@@ -8,7 +7,7 @@ type Props = {
   mobileLine?: boolean;
 };
 
-export function Logo({ href = `${WELLNESS_PATH}#top`, compact = false, inverted = false, mobileLine = false }: Props) {
+export function Logo({ href = "/", compact = false, inverted = false, mobileLine = false }: Props) {
   return (
     <a href={href} className={`brand ${inverted ? "brand--inverted" : ""}`}>
       <img

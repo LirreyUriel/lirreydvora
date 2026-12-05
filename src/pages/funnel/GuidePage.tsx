@@ -1,4 +1,4 @@
-import { CommunityForm } from "@/components/funnel/CommunityForm";
+import { CommunityForm, FormPrivacy } from "@/components/funnel/CommunityForm";
 import { GuideBook } from "@/components/funnel/GuideBook";
 import { GUIDE_THANKS_PATH } from "@/config";
 import { GUIDE_FIELDS, guidePage as g } from "@/content/funnel";
@@ -25,13 +25,15 @@ export function GuidePage() {
               ))}
             </ul>
           </div>
-          <div className="fn-card fn-guide__form" id="guide-form">
+          <div className="fn-guide__form" id="guide-form">
+            <div className="fn-card">
             <h2 className="fn-card__title">{g.formTitle}</h2>
             <CommunityForm
               source="guide"
               fields={GUIDE_FIELDS}
               submitLabel={g.submit}
               redirectTo={GUIDE_THANKS_PATH}
+              optinRequired
               onSent={(payload) =>
                 saveGuideLead({
                   name: payload.name,
@@ -42,6 +44,8 @@ export function GuidePage() {
                 })
               }
             />
+            </div>
+            <FormPrivacy className="fn-form-privacy" />
           </div>
         </div>
       </section>

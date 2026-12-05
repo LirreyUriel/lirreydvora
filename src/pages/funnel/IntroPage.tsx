@@ -1,4 +1,5 @@
 import { IntroForm } from "@/components/funnel/IntroForm";
+import { FormPrivacy } from "@/components/funnel/CommunityForm";
 import { introPage } from "@/content/funnel";
 
 export function IntroPage() {
@@ -17,6 +18,7 @@ export function IntroPage() {
           <div className="fn-card">
             <IntroForm />
           </div>
+          <FormPrivacy className="fn-form-privacy" />
         </div>
       </section>
     </main>

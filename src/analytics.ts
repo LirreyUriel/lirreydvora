@@ -14,7 +14,9 @@ export type CtaSource =
   | "landing_final"
   | "landing_proof"
   | "landing_faq"
-  | "landing_sticky";
+  | "landing_sticky"
+  // הכפתור לסליקה בעמוד התודה של המדריך.
+  | "guide_thanks";
 
 // הקישורים לוואטסאפ: הכפתור הצף, האייקון בהדר, הטלפון בפוטר, והקישור שמופיע בטופס רק אם השליחה נכשלה.
 export type WhatsAppSource = "floating" | "header" | "footer" | "lead_form";

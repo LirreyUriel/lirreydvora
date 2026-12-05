@@ -1982,19 +1982,21 @@ h2.measure-wide {
 .site-footer {
   background: #101c19;
   color: var(--cream);
-  padding: 40px 0 96px;
+  padding: 22px 0 72px;
+  font-size: 0.85rem;
 }
 
 .site-footer__brand p {
   color: color-mix(in srgb, var(--cream) 78%, var(--sage));
-  margin-top: 12px;
+  margin-top: 6px;
   max-width: 28rem;
+  font-size: 0.85rem;
 }
 
 .site-footer__brand .site-footer__phone {
   display: flex;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 8px;
 }
 
 .site-footer__phone a {
@@ -2004,10 +2006,11 @@ h2.measure-wide {
   text-underline-offset: 3px;
 }
 
+/* האייקונים בצבעי המותג של כל רשת, כדי שיבלטו על הרקע הכהה. */
 .social-links {
   display: flex;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 10px;
   padding: 0;
   list-style: none;
 }
@@ -2016,18 +2019,35 @@ h2.measure-wide {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--cream) 30%, transparent);
-  color: var(--cream);
-  transition: color 0.2s, border-color 0.2s;
+  color: #fff;
+  background: #555;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.social-links .social-links__facebook {
+  background: #1877f2;
+}
+
+.social-links .social-links__x {
+  background: #fff;
+  color: #000;
+}
+
+.social-links .social-links__linkedin {
+  background: #0a66c2;
+}
+
+.social-links .social-links__youtube {
+  background: #ff0000;
 }
 
 .social-links a:hover,
 .social-links a:focus-visible {
-  color: var(--gold-soft);
-  border-color: var(--gold-soft);
+  transform: translateY(-2px);
+  filter: brightness(1.12);
 }
 
 .lp-footer .social-links {
@@ -2035,7 +2055,7 @@ h2.measure-wide {
 }
 
 .site-footer__privacy {
-  margin-top: 18px;
+  margin-top: 10px;
   max-width: 36rem;
 }
 
@@ -2043,13 +2063,13 @@ h2.measure-wide {
   cursor: pointer;
   width: fit-content;
   color: color-mix(in srgb, var(--cream) 88%, var(--gold-soft));
-  font-size: 0.92rem;
+  font-size: 0.8rem;
 }
 
 .site-footer__privacy p {
-  margin-top: 8px;
+  margin-top: 6px;
   max-width: 36rem;
-  font-size: 0.92rem;
+  font-size: 0.8rem;
   text-align: start;
 }
 
@@ -2379,7 +2399,7 @@ h2.measure-wide {
   }
 
   .site-footer {
-    padding: 28px 0 88px;
+    padding: 18px 0 84px;
   }
 
   .consent-bar,
@@ -2475,7 +2495,7 @@ h2.measure-wide {
   }
 
   .site-footer {
-    padding-bottom: 56px;
+    padding-bottom: 28px;
   }
 
   .floating-wa {
@@ -4466,4 +4486,14 @@ a.post__author:hover {
 body :is(.lp, .calc-shell, .post__guide) .btn {
   font-size: clamp(1.15rem, 1.8vw, 1.35rem);
   font-weight: 700;
+}
+
+/* לוגו קטן יותר בפוטר */
+.site-footer .brand__mark {
+  width: 32px;
+  height: auto;
+}
+
+.site-footer .brand__name {
+  font-size: 0.9rem;
 }

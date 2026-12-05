@@ -71,7 +71,7 @@ export function SiteHeader({ current }: { current?: string }) {
           className="btn btn--primary sh__cta"
           onClick={() => trackPrimaryCta("header")}
         >
-          <span className="btn__label">{PRIMARY_CTA.label}</span>
+          <span className="btn__label">{PRIMARY_CTA.headerLabel}</span>
         </a>
 
         <button
