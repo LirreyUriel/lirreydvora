@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { CommunityForm, FormPrivacy } from "@/components/funnel/CommunityForm";
-import { LiquidGlassAccordion } from "@/components/ui/liquid-glass-accordion";
 import { MASTERCLASS_FIELDS, SIGNATURE, masterclassPage as m } from "@/content/funnel";
 import { EVENT_DATE_TEXT, EVENT_TIME, PAYMENT_URL, PRICE_TEXT, SEATS_LEFT } from "@/masterclass.config";
 import { track } from "@/analytics";
@@ -14,16 +13,6 @@ const details = [
 
 const seats = SEATS_LEFT.trim();
 const paymentUrl = PAYMENT_URL.trim();
-
-const faqItems = m.faq.map((item, index) => ({
-  id: `mc-q${index + 1}`,
-  title: item.q,
-  content: (
-    <div className="faq__answer">
-      <p>{item.a}</p>
-    </div>
-  ),
-}));
 
 function SeatButton({ onOpen, source }: { onOpen: () => void; source: string }) {
   return (
@@ -58,8 +47,15 @@ export function MasterclassPage() {
           <p className="fn-eyebrow">{m.eyebrow}</p>
           <h1 id="fn-title" className="fn-hero__title">
             {m.title}
+            <span className="fn-mc__title-line">{m.titleLine}</span>
           </h1>
-          <p className="fn-hero__subtitle">{m.subtitle}</p>
+          <div className="fn-mc__intro">
+            {m.intro.map((text) => (
+              <p key={text} className="fn-hero__subtitle">
+                {text}
+              </p>
+            ))}
+          </div>
           {details.length ? (
             <p className="fn-mc__details">
               {details.map((item, index) => (
@@ -79,7 +75,13 @@ export function MasterclassPage() {
           <h2 id="fn-mc-build" className="fn-section__title">
             {m.buildTitle}
           </h2>
-          <p className="fn-lead">{m.build}</p>
+          <div className="fn-mc__text">
+            {m.build.map((text) => (
+              <p key={text} className="fn-lead">
+                {text}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -90,7 +92,9 @@ export function MasterclassPage() {
           </h2>
           <ul className="fn-checks fn-mc__get">
             {m.get.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item.title}>
+                <strong>{item.title}</strong> – {item.text}
+              </li>
             ))}
           </ul>
         </div>
@@ -103,45 +107,65 @@ export function MasterclassPage() {
               {m.promiseTitle}
             </h2>
             <p className="fn-mc__promise-text">{m.promise}</p>
-            <p className="fn-mc__promise-condition">{m.promiseCondition}</p>
+            <p className="fn-mc__promise-condition">{m.promiseDetail}</p>
+            <p className="fn-mc__promise-goal">{m.promiseGoal}</p>
           </div>
         </div>
       </section>
 
-      <section className="fn-section fn-section--cream" aria-labelledby="fn-mc-steps">
+      <section className="fn-section fn-section--cream" aria-labelledby="fn-mc-next">
+        <div className="container fn-narrow">
+          <h2 id="fn-mc-next" className="fn-section__title">
+            {m.nextTitle}
+          </h2>
+          <div className="fn-mc__text">
+            {m.next.map((text) => (
+              <p key={text} className="fn-lead">
+                {text}
+              </p>
+            ))}
+          </div>
+          <div className="fn-mc__offer">
+            <span className="fn-mc__badge">{m.nextBadge}</span>
+            <p className="fn-mc__offer-text">{m.nextOffer}</p>
+            <p className="fn-mc__offer-note">{m.nextOfferNote}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="fn-section" aria-labelledby="fn-mc-steps">
         <div className="container">
           <h2 id="fn-mc-steps" className="fn-section__title">
             {m.stepsTitle}
           </h2>
           <ol className="fn-blocks fn-mc__steps">
             {m.steps.map((step, index) => (
-              <li key={step} className="fn-block">
+              <li key={step.title} className="fn-block">
                 <span className="fn-block__num" aria-hidden="true">
                   {index + 1}
                 </span>
-                <p>{step}</p>
+                <h3>{step.title}</h3>
+                {step.text.map((text) => (
+                  <p key={text}>{text}</p>
+                ))}
+                {step.note ? <p className="fn-mc__step-note">{step.note}</p> : null}
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="fn-section" aria-labelledby="fn-mc-audience">
+      <section className="fn-section fn-section--cream" aria-labelledby="fn-mc-audience">
         <div className="container fn-narrow">
           <h2 id="fn-mc-audience" className="fn-section__title">
             {m.audienceTitle}
           </h2>
-          <p className="fn-lead">{m.audience}</p>
-        </div>
-      </section>
-
-      <section className="fn-section fn-section--cream" aria-labelledby="fn-mc-faq">
-        <div className="container fn-narrow">
-          <h2 id="fn-mc-faq" className="fn-section__title">
-            {m.faqTitle}
-          </h2>
-          <div className="faq__glass-stage">
-            <LiquidGlassAccordion items={faqItems} />
+          <div className="fn-mc__text">
+            {m.audience.map((text) => (
+              <p key={text} className="fn-lead">
+                {text}
+              </p>
+            ))}
           </div>
         </div>
       </section>
