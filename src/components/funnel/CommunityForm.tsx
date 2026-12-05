@@ -25,15 +25,18 @@ type Props = {
   extra?: () => Record<string, unknown>;
   onSent?: (payload: CommunityPayload) => void;
   className?: string;
+  // תיבת הקהילה חובה (בטופס המדריך): בלי סימון הטופס לא נשלח.
+  optinRequired?: boolean;
 };
 
 type Status = "idle" | "sending" | "failed" | "sent";
 
-// רכיב הטופס המשותף לכל העמודים, עם תיבת הקהילה היחידה (לא מסומנת מראש, לא חובה).
-export function CommunityForm({ source, fields, submitLabel, successMessage, redirectTo, extra, onSent, className = "" }: Props) {
+// רכיב הטופס המשותף לכל העמודים, עם תיבת הקהילה היחידה (לא מסומנת מראש; חובה רק עם optinRequired).
+export function CommunityForm({ source, fields, submitLabel, successMessage, redirectTo, extra, onSent, className = "", optinRequired = false }: Props) {
   const id = useId();
   const [values, setValues] = useState<FieldValues>({ ...EMPTY_VALUES });
   const [optin, setOptin] = useState(false);
+  const [optinError, setOptinError] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [error, setError] = useState<FieldName | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -58,6 +61,11 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
       return;
     }
     setError(null);
+    if (optinRequired && !optin) {
+      setOptinError(true);
+      document.getElementById(`${id}-optin`)?.focus();
+      return;
+    }
     setStatus("sending");
 
     const fromForm: Record<string, unknown> = {};
@@ -155,9 +163,26 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
       </div>
 
       <div className="cf__optin">
-        <input id={`${id}-optin`} type="checkbox" checked={optin} onChange={(event) => setOptin(event.target.checked)} />
+        <input
+          id={`${id}-optin`}
+          type="checkbox"
+          checked={optin}
+          required={optinRequired}
+          aria-required={optinRequired}
+          aria-invalid={optinError}
+          aria-describedby={optinError ? `${id}-optin-error` : undefined}
+          onChange={(event) => {
+            setOptin(event.target.checked);
+            if (event.target.checked) setOptinError(false);
+          }}
+        />
         <label htmlFor={`${id}-optin`}>{OPTIN_TEXT}</label>
       </div>
+      {optinError ? (
+        <p className="cf__error cf__optin-error" id={`${id}-optin-error`} role="alert">
+          {t.optinRequired}
+        </p>
+      ) : null}
 
       <div className="cf__trap" aria-hidden="true">
         <label htmlFor={`${id}-website`}>Website</label>

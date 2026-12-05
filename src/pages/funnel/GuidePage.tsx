@@ -33,6 +33,7 @@ export function GuidePage() {
               fields={GUIDE_FIELDS}
               submitLabel={g.submit}
               redirectTo={GUIDE_THANKS_PATH}
+              optinRequired
               onSent={(payload) =>
                 saveGuideLead({
                   name: payload.name,

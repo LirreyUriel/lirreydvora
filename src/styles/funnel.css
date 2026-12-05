@@ -348,6 +348,15 @@
   transition: transform 160ms ease;
 }
 
+.cf__optin input[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.cf__optin-error {
+  margin-top: 6px;
+  padding-inline-start: 30px;
+}
+
 .cf__optin input:checked {
   background: var(--gold-soft);
   border-color: var(--gold);

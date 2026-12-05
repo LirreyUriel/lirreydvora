@@ -51,6 +51,8 @@ export const formText = {
     business_field: "צריך למלא את תחום העסק",
     motivation: "כמה מילים יעזרו להבין למה עכשיו",
   } satisfies Record<FieldName, string>,
+  // כשתיבת הקהילה חובה (טופס המדריך) ולא סומנה.
+  optinRequired: "כדי לקבל את המדריך צריך לסמן את התיבה",
   sending: "שולחים...",
   failed: "השליחה לא הצליחה. אפשר לנסות שוב בעוד רגע.",
   privacyBefore: "הפרטים נשמרים לפי ",
