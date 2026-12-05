@@ -1,4 +1,4 @@
-import { WELLNESS_PATH, whatsappUrl } from "@/config";
+import { GUIDE_PATH, INTRO_PATH, MASTERCLASS_PATH, WELLNESS_PATH, whatsappUrl } from "@/config";
 import {
   articleModified,
   articlePath,
@@ -64,6 +64,10 @@ export function sitemap(homeModified: string) {
   const latest = articles.map(articleModified).sort().at(-1) ?? homeModified;
   const entries = [
     { path: "/", lastmod: homeModified, changefreq: "monthly", priority: "1.0", images: ["/og-masila.png", "/images/landing/lirrey.jpg"] },
+    // העמודים החדשים. /guide/thanks/ לא נכנס (noindex).
+    { path: GUIDE_PATH, lastmod: homeModified, changefreq: "monthly", priority: "0.8", images: ["/images/guide-cover.webp"] },
+    { path: MASTERCLASS_PATH, lastmod: homeModified, changefreq: "monthly", priority: "0.8", images: [] },
+    { path: INTRO_PATH, lastmod: homeModified, changefreq: "monthly", priority: "0.7", images: [] },
     { path: WELLNESS_PATH, lastmod: homeModified, changefreq: "monthly", priority: "0.9", images: ["/og.png", "/images/about.jpg"] },
     { path: articlesPage.path, lastmod: latest, changefreq: "weekly", priority: "0.7", images: [] },
     ...articles.map((article) => ({

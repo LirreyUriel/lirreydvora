@@ -4459,3 +4459,11 @@ a.post__author:hover {
 .author-box + .post__cta {
   margin-top: 24px;
 }
+
+/* ---------- כפתורי CTA: אותו גודל ומשקל גופן בכל האתר הראשי ----------
+   העמוד הראשי ועמודי המשפך (.lp), המחשבון (.calc-shell) והכפתור בסוף כל מאמר (.post__guide).
+   עמוד ה-Wellness לא מושפע. הספציפיות (body + שתי מחלקות) גוברת על כללי הגודל הנקודתיים. */
+body :is(.lp, .calc-shell, .post__guide) .btn {
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+}

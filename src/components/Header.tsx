@@ -17,7 +17,8 @@ export function Header({ solid = false, active }: Props) {
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="site-header__inner">
-        <Logo compact mobileLine />
+        {/* בעמודי הפרויקטים הלוגו מוביל לעמוד הראשי; בעמוד ה-Wellness הוא נשאר בראש העמוד. */}
+        <Logo compact mobileLine href={active === "articles" ? "/" : undefined} />
         <nav className="site-nav" aria-label="ניווט ראשי">
           <a
             href={articlesPage.path}

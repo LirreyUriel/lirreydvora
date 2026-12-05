@@ -1,6 +1,7 @@
 import { CtaButton } from "@/components/CtaButton";
 import { RichText } from "@/components/Ltr";
-import { trackArticleRead } from "@/analytics";
+import { track, trackArticleRead } from "@/analytics";
+import { GUIDE_PATH } from "@/config";
 import { useInView } from "@/hooks/useInView";
 import {
   articleCta,
@@ -149,6 +150,21 @@ export function ArticlePage({ article }: { article: Article }) {
           <p className="post__signature">
             <RichText text={articleCta.signature} />
           </p>
+        </aside>
+
+        {/* בסוף כל מאמר: המדריך החינמי, עם utm של המאמר. */}
+        <aside className="post__guide" aria-label="המדריך החינמי">
+          <p className="post__guide-text">איך אף מתעניין לא נשכח בדרך ללקוח משלם: מדריך מעשי עם הודעות מוכנות להעתקה.</p>
+          <a
+            className="btn btn--outline"
+            href={`${GUIDE_PATH}?utm_source=article&utm_content=${encodeURIComponent(article.slug)}`}
+            onClick={() => track("guide_cta_click", { source: "article" })}
+          >
+            <span className="btn__label">הורדת המדריך בחינם</span>
+            <span className="btn__arrow" aria-hidden="true">
+              ←
+            </span>
+          </a>
         </aside>
 
         <nav className="post__related" aria-labelledby="post-related-title">

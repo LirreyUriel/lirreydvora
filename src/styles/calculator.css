@@ -435,3 +435,11 @@
     padding: 30px 32px;
   }
 }
+
+/* כותרות בסגנון האחיד של האתר (כמו כותרת המדריך). */
+.calc-hero__title,
+.calc-form__title {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}

@@ -4,7 +4,7 @@ import "@fontsource-variable/rubik/wght.css";
 import "@fontsource-variable/rubik/wght-italic.css";
 import "@/styles/index.css";
 import { LandingApp } from "@/LandingApp";
-import { calculatorPath, isLandingPath } from "@/landingPath";
+import { calculatorPath, funnelPath, isLandingPath } from "@/landingPath";
 import { markScrollTimelineSupport } from "@/scrollEffects";
 
 markScrollTimelineSupport();
@@ -21,6 +21,8 @@ function mount(page: ReactNode) {
 
 // דף הנחיתה (רוב התנועה) מקבל רק את הקוד שלו. שאר הדפים טוענים את App המלא כקובץ נפרד.
 const calcPath = calculatorPath(path);
+const funnel = funnelPath(path);
 if (isLandingPath(path)) mount(<LandingApp />);
+else if (funnel) import("@/FunnelApp").then(({ FunnelApp }) => mount(<FunnelApp path={funnel} />));
 else if (calcPath) import("@/CalculatorApp").then(({ CalculatorApp }) => mount(<CalculatorApp path={calcPath} />));
 else import("@/App").then(({ default: App }) => mount(<App path={path} />));

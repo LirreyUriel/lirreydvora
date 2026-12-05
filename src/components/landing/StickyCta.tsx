@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { LandingCta } from "@/components/landing/LandingCta";
+import { PrimaryCta } from "@/components/site/PrimaryCta";
 
-// כפתור דביק בתחתית המסך (רק במובייל, לפי ה-CSS): מופיע אחרי שגוללים מההירו ונעלם כשמגיעים להצעה.
+// הכפתור הראשי, דביק בתחתית המסך (רק במובייל, לפי ה-CSS): מופיע אחרי שגוללים מההירו ונעלם כשמגיעים להצעה.
 export function StickyCta() {
   const [visible, setVisible] = useState(false);
 
@@ -34,7 +34,7 @@ export function StickyCta() {
 
   return (
     <div className={`lp-sticky${visible ? " is-visible" : ""}`} inert={!visible}>
-      <LandingCta source="landing_sticky" />
+      <PrimaryCta source="landing_sticky" />
     </div>
   );
 }

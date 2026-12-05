@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>שיטת המסילה: איך לא לאבד אף מתעניין בדרך</title>
+<style>
+  @font-face {
+    font-family: "Rubik";
+    src: url("../../node_modules/@fontsource-variable/rubik/files/rubik-hebrew-wght-normal.woff2") format("woff2");
+    font-weight: 300 900;
+    unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+  }
+  @font-face {
+    font-family: "Rubik";
+    src: url("../../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2") format("woff2");
+    font-weight: 300 900;
+  }
+  :root {
+    --deep-green: #172522; --green: #30483d; --gold: #d9a83f; --gold-soft: #e8c97a;
+    --cream: #f7f3ea; --card: #fffcf6; --beige: #e9e0d1; --muted: #68736d; --text: #172522;
+  }
+  @page { size: A4; margin: 18mm 17mm 20mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: "Rubik", sans-serif; color: var(--text); font-size: 10.6pt; line-height: 1.65; }
+
+  /* כריכה */
+  .cover { height: 297mm; width: 210mm; background: var(--deep-green); color: #fcfbf8; position: relative; overflow: hidden; page-break-after: always; padding: 30mm 22mm; display: flex; flex-direction: column; }
+  .cover .rail { position: absolute; left: 0; right: 0; bottom: 62mm; height: 14mm; }
+  .cover .rail::before, .cover .rail::after { content: ""; position: absolute; left: 0; right: 0; height: 1.6mm; background: var(--gold); }
+  .cover .rail::before { top: 0; } .cover .rail::after { bottom: 0; }
+  .cover .ties { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 9mm, rgba(232,201,122,.45) 9mm 11mm); }
+  .cover .logo { width: 24mm; }
+  .cover .kicker { margin-top: 34mm; color: var(--gold-soft); font-weight: 500; letter-spacing: .02em; font-size: 12pt; }
+  .cover h1 { font-size: 34pt; line-height: 1.15; margin: 4mm 0 6mm; font-weight: 700; }
+  .cover .sub { font-size: 14pt; color: #d9ddd6; max-width: 140mm; font-weight: 300; }
+  .cover .by { margin-top: auto; font-size: 11pt; color: #d9ddd6; }
+  .cover .by strong { color: #fcfbf8; font-weight: 600; }
+
+  h2 { font-size: 17pt; color: var(--deep-green); margin: 0 0 3mm; padding-bottom: 2mm; border-bottom: .6mm solid var(--gold); break-after: avoid; }
+  h2 .n { color: var(--gold); margin-left: 2mm; }
+  h3 { font-size: 11.5pt; color: var(--green); margin: 5mm 0 1.5mm; break-after: avoid; }
+  section { margin-bottom: 9mm; }
+  section.page { break-before: page; }
+  p { margin: 0 0 2.6mm; }
+  strong { font-weight: 600; color: var(--deep-green); }
+  ol, ul { margin: 0 0 3mm; padding-inline-start: 6mm; }
+  li { margin-bottom: 1mm; }
+  li::marker { color: var(--gold); font-weight: 600; }
+
+  .msg { background: var(--cream); border-right: 1.2mm solid var(--gold); border-radius: 2mm; padding: 3.2mm 4.5mm; margin: 1.5mm 0 4mm; break-inside: avoid; }
+  .msg .label { display: block; font-size: 8.5pt; font-weight: 600; color: var(--muted); margin-bottom: 1mm; }
+  .msg ol { margin: 1.5mm 0 0; }
+  .ph { color: #9a6f12; font-weight: 500; }
+  .rule { background: var(--deep-green); color: #fcfbf8; border-radius: 2mm; padding: 3mm 4.5mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .rule strong { color: var(--gold-soft); }
+  .note { color: var(--muted); font-size: 9.6pt; }
+  .touch { display: grid; grid-template-columns: 22mm 1fr; gap: 3mm; margin-bottom: 1mm; break-inside: avoid; }
+  .touch .day { background: var(--deep-green); color: var(--gold-soft); border-radius: 2mm; text-align: center; font-weight: 600; font-size: 9pt; padding: 2mm 1mm; height: fit-content; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0 4mm; }
+  .tier { background: var(--card); border: .3mm solid var(--beige); border-radius: 2mm; padding: 3mm; break-inside: avoid; }
+  .tier b { display: block; font-size: 12pt; margin-bottom: 1mm; }
+  .tier.hot b { color: #b5502f; } .tier.warm b { color: var(--gold); } .tier.cold b { color: #4f7186; }
+
+  .cta { background: var(--deep-green); color: #fcfbf8; border-radius: 3mm; padding: 6mm 7mm; margin-top: 6mm; break-inside: avoid; }
+  .cta p { margin-bottom: 3mm; }
+  .cta a { display: inline-block; background: var(--gold); color: var(--deep-green); font-weight: 700; text-decoration: none; padding: 2.5mm 6mm; border-radius: 6mm; }
+  .cta .site { color: var(--gold-soft); margin-top: 3mm; font-size: 9.5pt; }
+  .src { font-size: 8.2pt; color: var(--muted); }
+  .station { display: inline-block; background: var(--gold); color: var(--deep-green); font-weight: 700; font-size: 9.5pt; padding: .8mm 4mm; border-radius: 4mm; margin-bottom: 2mm; }
+  .track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 4mm 0 5mm; position: relative; }
+  .stop { background: var(--deep-green); color: #fcfbf8; border-radius: 2mm; padding: 3mm; font-size: 9.6pt; line-height: 1.45; border-bottom: 1.2mm solid var(--gold); }
+  .stop span { display: block; color: var(--gold-soft); font-weight: 700; font-size: 9pt; margin-bottom: 1mm; }
+  .part { font-size: 22pt; font-weight: 700; color: var(--deep-green); margin: 0 0 7mm; padding-bottom: 3mm; border-bottom: 1.6mm double var(--gold); }
+  .page { break-before: page; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <img class="logo" src="../../public/images/logo.png" alt="">
+  <div class="kicker">קובץ שיטת המסילה</div>
+  <h1>איך לא לאבד אף מתעניין בדרך</h1>
+  <div class="sub">איך מטפלים נכון במתעניין חדש: מדריך מעשי למענה ראשון ולמעקב, עם הודעות מוכנות להעתקה</div>
+  <div class="rail"><div class="ties"></div></div>
+  <div class="by"><strong>לירי דבורה</strong> | אוטומציות עסקיות בשיטת המסילה · lirrey.com</div>
+</div>
+
+<section>
+  <h2>לפני שמתחילים</h2>
+  <p>כל מתעניין חדש הוא תוצאה של כסף, זמן או מאמץ ששילמתם כדי שיגיע. מה שקורה בדקות הראשונות ובשבועיים שאחריהן קובע אם הוא יהפוך ללקוח משלם או יעלם בשקט.</p>
+  <p>המדריך הזה עוסק בשלושה דברים: איפה נמצאת כל פנייה, איך עונים בדקות הראשונות, ואיך עוקבים עד שמתקבלת החלטה. הוא מכסה את שלוש התחנות הראשונות בשיטת המסילה, ואפשר ליישם אותו מחר בבוקר, בלי מערכת ובלי כלים. כל מה שצריך הוא רשימה מסודרת והודעות מוכנות.</p>
+  <div class="track">
+    <div class="stop"><span>תחנה 1</span>כל הפניות והמתעניינים מתרכזים במאגר אחד</div>
+    <div class="stop"><span>תחנה 2</span>כל מתעניין מקבל מענה ראשוני מיידי</div>
+    <div class="stop"><span>תחנה 3</span>פולואפים עד שמתקבלת החלטה</div>
+  </div>
+  <p><strong>איך להשתמש בו:</strong> קראו את הכול פעם אחת, העתיקו את ההודעות למקום שנוח לכם (פתקים בטלפון, מסמך משותף), ובחרו אחד: או מענה ראשון, או מעקב. את השני מוסיפים בשבוע שאחרי.</p>
+  <p class="note">כל ההודעות כתובות בלשון נייטרלית ככל האפשר. התאימו אותן לשפה שלכם ולמתעניין שמולכם.</p>
+</section>
+
+<section class="page">
+  <div class="station">תחנה 1</div>
+  <h2>כל פנייה במקום אחד</h2>
+  <p>פנייה אחת מגיעה בוואטסאפ, שנייה בטופס באתר, שלישית באינסטגרם, ורביעית בטלפון כשאף אחד לא היה פנוי. אם אין מקום אחד שבו הכול נרשם, אי אפשר לחזור למי שאתם לא יודעים שפנה, ואי אפשר למדוד שום דבר אחר.</p>
+  <p><strong>כרטיס מתעניין.</strong> שורה אחת לכל מתעניין, בטבלה או ברשימה משותפת. שבעה שדות מספיקים:</p>
+  <ol>
+    <li>שם וטלפון</li>
+    <li>מאיפה הגיע (אתר, אינסטגרם, המלצה, מודעה)</li>
+    <li>מה ביקש, במילים שלו</li>
+    <li>מתי פנה</li>
+    <li>סטטוס: חדש, נענה, שיחה נקבעה, ממתין להחלטה, נרשם, סגור</li>
+    <li>מה נאמר בשיחה האחרונה</li>
+    <li><strong>תאריך הצעד הבא</strong></li>
+  </ol>
+  <p>השדה האחרון הוא החשוב ביותר. כרטיס בלי תאריך לצעד הבא הוא מתעניין שנשכח.</p>
+  <div class="rule"><strong>כלל אחד:</strong> מי שמקבל פנייה בכל ערוץ, רושם אותה בטבלה באותו יום. לא "כשיהיה זמן".</div>
+
+  <h3>דירוג פשוט: חם, פושר, קר</h3>
+  <p>לא כל מתעניין מקבל אותו טיפול. שלושה סימנים מספיקים כדי לדעת במי לטפל קודם.</p>
+  <div class="tiers">
+    <div class="tier hot"><b>חם</b>ביקש מועד או מחיר, ענה תוך שעות, ויש התאמה ברורה למה שאתם מציעים. מטפלים בו היום, עם שיחה ולא עם הודעה.</div>
+    <div class="tier warm"><b>פושר</b>שאל שאלות, ענה לפעמים, אבל לא התחייב לכלום. מקבל את הרצף המלא של חמשת המגעים (תחנה 3).</div>
+    <div class="tier cold"><b>קר</b>לא ענה להודעה הראשונה, או ענה במילה אחת. מקבל רצף מקוצר: מגע 1, מגע 3 ומגע 5. אם אין תגובה, סוגרים בנחת.</div>
+  </div>
+  <p class="note">דירוג לא קובע מי "שווה" יותר. הוא קובע על מי משקיעים זמן אישי קודם.</p>
+</section>
+
+<section class="page">
+  <div class="station">תחנה 2</div>
+  <h2>חמש הדקות הראשונות</h2>
+  <p>מתעניין שמשאיר פרטים נמצא באותו רגע בשיא הכוונה שלו. אם הוא לא שומע כלום, הוא ממשיך לעסק הבא.</p>
+  <p>במחקר Lead Response Management נמצא שלפנייה שנענתה תוך 5 דקות היה סיכוי גבוה פי 21 להפוך לשיחת מכירה, לעומת פנייה שנענתה אחרי 30 דקות. ובמחקר על 530 מותגים (FranFunnel, 2025) רק רבע שלחו מענה אישי תוך פחות מ-5 דקות.</p>
+  <p><strong>מה כותבים.</strong> לא צריך תשובה מלאה. צריך הודעה אחת שאומרת שלושה דברים: ראינו אותך, מתי נחזור אליך, ושאלה אחת שמכינה את השיחה.</p>
+  <p><strong>הבטחה עם שעה.</strong> "נחזור אליך בקרוב" לא נחשב. "נחזור אליך מחר עד עשר" כן. ההבטחה הזאת היא הבטחה של העסק, והעמידה בה חשובה יותר מכל ניסוח.</p>
+
+  <h3>תבנית 1: בשעות הפעילות</h3>
+  <div class="msg">היי <span class="ph">[שם]</span>, קיבלנו את הפרטים שלך, תודה. אני חוזר אליך היום עד <span class="ph">[שעה]</span>. כדי שאגיע מוכן לשיחה: מה הכי חשוב לך ב<span class="ph">[נושא הפנייה]</span>?</div>
+  <h3>תבנית 2: ערב, לילה וסוף שבוע</h3>
+  <div class="msg">היי <span class="ph">[שם]</span>, קיבלנו את הפרטים שלך, תודה. אנחנו חוזרים אליך <span class="ph">[מחר / ביום ראשון]</span> עד <span class="ph">[שעה]</span>. בינתיים, שאלה אחת שתעזור לנו להכין את השיחה: מה הכי חשוב לך ב<span class="ph">[נושא הפנייה]</span>?</div>
+  <h3>תבנית 3: מישהו שמילא טופס ועדיין מול המסך</h3>
+  <div class="msg">היי <span class="ph">[שם]</span>, קיבלנו את הפרטים שלך, תודה. אם נוח לך לקבוע שיחה עכשיו, הנה קישור ליומן: <span class="ph">[קישור]</span>. אם לא, נחזור אליך <span class="ph">[מועד]</span>.</div>
+
+  <p><strong>שלוש עצות קטנות:</strong></p>
+  <ul>
+    <li>שם פרטי בתחילת ההודעה. זה כל מה שצריך כדי שהיא תרגיש אישית.</li>
+    <li>שאלה אחת בלבד. שלוש שאלות הופכות את ההודעה לשאלון.</li>
+    <li>אם הפנייה הגיעה בוואטסאפ, עונים בוואטסאפ. אם בטופס, עונים באותו ערוץ שהמתעניין השאיר.</li>
+  </ul>
+</section>
+
+<section class="page">
+  <div class="station">תחנה 3</div>
+  <h2>רצף המעקב עד החלטה</h2>
+  <p>"אני צריך לחשוב על זה" הוא המשפט שבו נעלמים הכי הרבה מתעניינים. רובם לא החליטו שלא. החיים קרו, ואף אחד לא חזר אליהם.</p>
+  <p>המספרים: רק עסקה אחת מכל 50 נסגרת במגע הראשון, ובכל זאת 44% מאנשי המכירות ובעלי העסקים מוותרים כבר אחרי הניסיון הראשון. אפקט החשיפה החוזרת (Zajonc, 1968) מסביר למה זה משתלם להמשיך: אמון נבנה במגע השלישי והרביעי, לא בראשון.</p>
+  <div class="rule"><strong>עיקרון אחד:</strong> כל מגע מביא משהו חדש. לא "רציתי לבדוק", לא "ראית את ההודעה?". כל הודעה נותנת משהו שעוזר להחליט.</div>
+
+  <h3>חמישה מגעים בשבועיים</h3>
+  <div class="touch"><div class="day">מגע 1<br>מיד</div><div><p><strong>אחרי השיחה: הודעת סיכום.</strong></p>
+    <div class="msg">היי <span class="ph">[שם]</span>, היה לי כיף לדבר. סיכמנו ש<span class="ph">[משפט אחד על מה שחשוב לו]</span>. הצעד הבא: <span class="ph">[יום ושעה]</span>. אם משהו משתנה עד אז, אפשר לכתוב לי כאן.</div></div></div>
+  <div class="touch"><div class="day">מגע 2<br>יום 2–3</div><div><p><strong>תשובה לשאלה שחוזרת.</strong></p>
+    <div class="msg">היי <span class="ph">[שם]</span>, רוב האנשים שואלים בשלב הזה <span class="ph">[שאלה נפוצה]</span>. הנה תשובה קצרה: <span class="ph">[שתיים-שלוש שורות]</span>. אם יש משהו נוסף שחשוב לך לדעת, אני כאן.</div></div></div>
+  <div class="touch"><div class="day">מגע 3<br>יום 5</div><div><p><strong>תוכן שעוזר להחליט.</strong> סרטון של שתי דקות, או סיפור קצר על מישהו שהיה באותו מקום.</p>
+    <div class="msg">היי <span class="ph">[שם]</span>, נזכרתי בשיחה שלנו ורציתי לשתף משהו שיכול לעזור: <span class="ph">[קישור או טקסט קצר]</span>. בלי לחץ, פשוט חשבתי שזה רלוונטי.</div></div></div>
+  <div class="touch"><div class="day">מגע 4<br>יום 9</div><div><p><strong>שיחת טלפון.</strong> מזמינים בהודעה, ואז מתקשרים.</p>
+    <div class="msg">היי <span class="ph">[שם]</span>, אשמח לשמוע איפה את/ה עומד/ת. יש לך 10 דקות <span class="ph">[יום]</span> בין <span class="ph">[שעה]</span> ל<span class="ph">[שעה]</span>?</div></div></div>
+  <div class="touch"><div class="day">מגע 5<br>יום 14</div><div><p><strong>סגירה מכבדת.</strong> נותנת למתעניין לענות במספר אחד.</p>
+    <div class="msg">היי <span class="ph">[שם]</span>, אני לא רוצה להציף אותך. אפשר לענות במספר אחד:<ol><li>לסגור את זה בינתיים</li><li>לחזור לזה בעוד כמה שבועות</li><li>אשמח לדבר</li></ol></div></div></div>
+
+  <p><strong>מתי עוצרים:</strong></p>
+  <ul>
+    <li>המתעניין ענה, קבע שיחה או נרשם. הרצף נעצר, ואף אחד לא מקבל הודעת מעקב אחרי שכבר החליט.</li>
+    <li>המתעניין שאל שאלה שדורשת תשובה אישית. עוצרים ועונים בעצמכם.</li>
+    <li>המתעניין ביקש שלא יפנו אליו. מכבדים מיד, בלי "אם תשנה את דעתך".</li>
+  </ul>
+</section>
+
+<div class="part" style="margin-top: 10mm">לצד המסילה</div>
+
+<section>
+  <h2>השיחה הראשונה</h2>
+  <p>מטרת השיחה אחת: להבין אם יש התאמה ולסכם צעד הבא. לא למכור.</p>
+  <p><strong>שלוש שאלות להכנה:</strong></p>
+  <ol>
+    <li>מה הביא אותך לפנות עכשיו, ולא לפני חצי שנה?</li>
+    <li>מה ניסית עד היום, ומה לא עבד?</li>
+    <li>איך נראית תוצאה טובה בשבילך בעוד שלושה חודשים?</li>
+  </ol>
+  <p>התשובה לשאלה הראשונה היא החשובה ביותר. היא מגלה כמה דחוף לו ומה באמת מניע אותו.</p>
+  <p><strong>סוף השיחה, תמיד אותו דבר:</strong></p>
+  <ul>
+    <li>מסכמים במשפט אחד מה שמעתם.</li>
+    <li>קובעים צעד הבא עם תאריך ושעה, עוד לפני שמנתקים. גם אם התשובה היא "אחשוב על זה", שואלים: "מתי נוח לך שנדבר שוב?"</li>
+    <li>רושמים בכרטיס מה נאמר, באותו יום.</li>
+  </ul>
+</section>
+
+<section style="break-inside: avoid">
+  <h2>חמש הטעויות הנפוצות</h2>
+  <ol>
+    <li><strong>לחכות לשעות העבודה.</strong> מתעניין שפנה ב-22:40 לא ממתין לבוקר. הודעה אחת עם שעה לחזרה מספיקה כדי שיחכה.</li>
+    <li><strong>לענות עם כל המידע.</strong> כשהתשובה הראשונה היא פסקה ארוכה, המתעניין לא קורא. עונים בשאלה אחת.</li>
+    <li><strong>לשלוח הצעה בלי שיחה.</strong> הצעה בלי הבנה של מה הוא צריך היא הצעה גנרית, והיא נעלמת.</li>
+    <li><strong>להפסיק אחרי ניסיון שני.</strong> רוב ההחלטות נופלות במגע שלישי עד רביעי.</li>
+    <li><strong>לסיים שיחה בלי תאריך לצעד הבא.</strong> "נדבר" לא נרשם בשום יומן.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>בדיקה שבועית של ארבעה מספרים</h2>
+  <p>עשר דקות בכל יום ראשון בבוקר. אין צורך בכלי מיוחד, רק בכרטיסים שמילאתם.</p>
+  <ol>
+    <li><strong>כמה פניות נכנסו השבוע?</strong> ומאיזה ערוץ הגיעו הכי הרבה.</li>
+    <li><strong>כמה זמן עבר עד המענה הראשון?</strong> קחו עשר פניות אחרונות ובדקו. המספר האמצעי הוא הזמן הטיפוסי שלכם.</li>
+    <li><strong>כמה מתעניינים תקועים בלי תאריך לצעד הבא?</strong> המספר הזה צריך להיות אפס.</li>
+    <li><strong>כמה נסגרו?</strong> נרשמו, שילמו או קבעו.</li>
+  </ol>
+  <p>ושתי שאלות להסקת מסקנות: באיזה שלב מתעניינים נעלמים הכי הרבה? ומה אפשר לשנות בשלב הזה כבר השבוע?</p>
+  <p>תורת האילוצים (Goldratt, 1984) אומרת שמערכת זזה במהירות של החוליה החלשה שלה. הבדיקה השבועית היא הדרך לדעת איזו חוליה זו.</p>
+</section>
+
+<section style="break-inside: avoid">
+  <h2>מה אפשר להפוך לאוטומטי ומה נשאר אצלכם</h2>
+  <p>כל מה שבמדריך הזה עובד ידנית, ובעסק קטן עם כמה פניות בשבוע זה בדיוק מה שצריך. בשלב מסוים התהליך הידני מגיע לתקרה, כי הוא תלוי בזיכרון ובמשמעת של מי שעונה לטלפון.</p>
+  <p><strong>סימנים שהתקרה קרובה:</strong></p>
+  <ul>
+    <li>יותר מ-50 פניות בחודש</li>
+    <li>יותר מערוץ אחד, ויותר מאדם אחד שעונה</li>
+    <li>פניות שמגיעות בלילה ובסופי שבוע</li>
+    <li>מתעניינים שנופלים אחרי "אחשוב על זה" ואף אחד לא שם לב</li>
+    <li>תחושה שהכול תלוי במי שנמצא היום ליד הטלפון</li>
+  </ul>
+  <p><strong>מה אפשר להפוך לאוטומטי:</strong> רישום הפנייה בכרטיס, ההודעה הראשונה עם שעת חזרה, התזכורות למעקב, וההרצה של רצף המגעים.</p>
+  <p><strong>מה נשאר אצלכם:</strong> השיחה עצמה, ההחלטה על הצעה, וכל מקום שבו מתעניין כותב משהו שדורש תשובה של אדם.</p>
+  <div class="cta">
+    <p>אם זיהיתם את הסימנים האלה, הצעד הבא הוא פגישת אבחון בשיטת המסילה: שעה בזום שבה עוברים על כל התחנות בעסק שלכם, מוצאים איפה המסילה נשברת ומה כדאי לבנות קודם. אחריה מקבלים את מפת המסילה העסקית ותוכנית עבודה מתועדפת.</p>
+    <a href="https://lirrey.com/?utm_source=rail-guide&amp;utm_medium=pdf&amp;utm_campaign=lead-magnet">לפרטים על פגישת האבחון</a>
+    <div class="site">לירי דבורה | אוטומציות עסקיות בשיטת המסילה · lirrey.com</div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { CALCULATOR_PATH, CALCULATOR_VIDEO_URL, CALENDAR_URL } from "@/config";
+import { CALCULATOR_PATH, CALCULATOR_VIDEO_URL } from "@/config";
+import { PrimaryCta } from "@/components/site/PrimaryCta";
 import { calculatorThanks as t } from "@/content/calculator";
 import { loadSubmission, saveSubmission, type Submission } from "@/calculator/session";
 import { pixelEvent } from "@/metaPixel";
@@ -56,20 +57,8 @@ export function CalculatorThanksPage() {
           {CALCULATOR_VIDEO_URL ? (
             <video className="calc-thanks__video" src={CALCULATOR_VIDEO_URL} controls playsInline preload="metadata" aria-label={t.videoLabel} />
           ) : null}
-          {CALENDAR_URL ? (
-            <a
-              className="btn btn--primary calc-form__submit"
-              href={CALENDAR_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("calculator_call_click")}
-            >
-              <span className="btn__label">{t.call}</span>
-              <span className="btn__arrow" aria-hidden="true">
-                ←
-              </span>
-            </a>
-          ) : null}
+          {/* הכפתור הראשי של האתר (לא קישור ישיר ליומן). היעד והטקסט מוגדרים ב-PRIMARY_CTA. */}
+          <PrimaryCta source="calculator_thanks" className="calc-form__submit" />
         </section>
       ) : (
         <section className="calc-card calc-thanks__next">

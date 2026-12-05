@@ -8,7 +8,7 @@ type Props = {
   className?: string;
 };
 
-// כל כפתורי הפעולה בדף האבחון זהים: אותו טקסט ואותו יעד, עמוד הסליקה של האבחון.
+// כפתור "אני בפנים" לעמוד הסליקה של האבחון. נשאר רק בסקשן "ההשקעה"; שאר הכפתורים בדף הם PrimaryCta.
 export function LandingCta({ source, variant = "primary", className = "" }: Props) {
   const { ripples, onPointerDown, removeRipple } = useButtonRipple();
 
