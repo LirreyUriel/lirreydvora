@@ -42,6 +42,11 @@ export function MasterclassPage() {
 
   return (
     <main id="main" className="fn fn-mc">
+      <div className="fn-mc__bg" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </div>
       <section className="fn-hero fn-hero--center" aria-labelledby="fn-title">
         <div className="container fn-narrow">
           <p className="fn-eyebrow">{m.eyebrow}</p>
@@ -67,21 +72,6 @@ export function MasterclassPage() {
             </p>
           ) : null}
           <SeatButton onOpen={open} source="hero" />
-        </div>
-      </section>
-
-      <section className="fn-section" aria-labelledby="fn-mc-build">
-        <div className="container fn-narrow">
-          <h2 id="fn-mc-build" className="fn-section__title">
-            {m.buildTitle}
-          </h2>
-          <div className="fn-mc__text">
-            {m.build.map((text) => (
-              <p key={text} className="fn-lead">
-                {text}
-              </p>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -115,20 +105,16 @@ export function MasterclassPage() {
 
       <section className="fn-section fn-section--cream" aria-labelledby="fn-mc-next">
         <div className="container fn-narrow">
-          <h2 id="fn-mc-next" className="fn-section__title">
-            {m.nextTitle}
-          </h2>
-          <div className="fn-mc__text">
-            {m.next.map((text) => (
-              <p key={text} className="fn-lead">
-                {text}
-              </p>
-            ))}
-          </div>
           <div className="fn-mc__offer">
             <span className="fn-mc__badge">{m.nextBadge}</span>
-            <p className="fn-mc__offer-text">{m.nextOffer}</p>
-            <p className="fn-mc__offer-note">{m.nextOfferNote}</p>
+            <h2 id="fn-mc-next" className="fn-section__title">
+              {m.nextTitle}
+            </h2>
+            <p className="fn-mc__offer-text">
+              {m.nextOffer.before}
+              <strong className="fn-mc__offer-highlight">{m.nextOffer.highlight}</strong>
+              {m.nextOffer.after}
+            </p>
           </div>
         </div>
       </section>
@@ -138,20 +124,30 @@ export function MasterclassPage() {
           <h2 id="fn-mc-steps" className="fn-section__title">
             {m.stepsTitle}
           </h2>
-          <ol className="fn-blocks fn-mc__steps">
+          <ol className="fn-mc__rail">
             {m.steps.map((step, index) => (
-              <li key={step.title} className="fn-block">
-                <span className="fn-block__num" aria-hidden="true">
+              <li key={step.title} className="fn-mc__stop">
+                <span className="fn-mc__stop-num" aria-hidden="true">
                   {index + 1}
                 </span>
-                <h3>{step.title}</h3>
-                {step.text.map((text) => (
-                  <p key={text}>{text}</p>
-                ))}
-                {step.note ? <p className="fn-mc__step-note">{step.note}</p> : null}
+                <div className="fn-mc__stop-card">
+                  <h3>{step.title}</h3>
+                  {step.text.map((text) => (
+                    <p key={text}>{text}</p>
+                  ))}
+                </div>
               </li>
             ))}
           </ol>
+          <div className="fn-mc__bonus">
+            <span className="fn-mc__bonus-icon" aria-hidden="true">
+              🎁
+            </span>
+            <p className="fn-mc__bonus-text">
+              <strong>{m.bonusLabel}:</strong> {m.bonus}
+            </p>
+            <span className="fn-mc__bonus-ended">{m.bonusEnded}</span>
+          </div>
         </div>
       </section>
 
