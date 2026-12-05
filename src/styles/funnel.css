@@ -1804,12 +1804,14 @@ main.fn-mc .fn-mc__bonus-text {
   text-align: center;
 }
 
+/* גובר על יישור הטקסט לשני הצדדים בעמוד המאסטרקלאס (main.fn-mc p). */
+.lp main .cf__alert .cf__alert-text,
 .lp .cf__alert-text,
 .cf__alert-text {
   margin: 0;
   color: var(--deep-green);
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.5;
   text-align: center;
   text-align-last: center;
