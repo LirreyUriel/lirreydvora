@@ -984,6 +984,10 @@
   max-width: 40rem;
 }
 
+.fn-mc__get li {
+  font-weight: 400;
+}
+
 .fn-mc__promise {
   padding: 32px 28px;
   border-radius: 28px;

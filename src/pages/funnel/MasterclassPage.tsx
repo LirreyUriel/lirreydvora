@@ -5,11 +5,10 @@ import { MASTERCLASS_FIELDS, SIGNATURE, masterclassPage as m } from "@/content/f
 import { EVENT_DATE_TEXT, EVENT_TIME, PAYMENT_URL, PRICE_TEXT, SEATS_LEFT } from "@/masterclass.config";
 import { track } from "@/analytics";
 
-// שורת הפרטים: תאריך · שעה · משך · מחיר. פריט ריק לא מוצג (הערכים ב-src/masterclass.config.ts).
+// שורת הפרטים: תאריך · שעה · מחיר. פריט ריק לא מוצג, ובלי אף פריט השורה לא מוצגת (הערכים ב-src/masterclass.config.ts).
 const details = [
   EVENT_DATE_TEXT.trim(),
   EVENT_TIME.trim(),
-  m.duration,
   PRICE_TEXT.trim() ? `${PRICE_TEXT.trim()} ${m.priceSuffix}` : "",
 ].filter(Boolean);
 
@@ -61,14 +60,16 @@ export function MasterclassPage() {
             {m.title}
           </h1>
           <p className="fn-hero__subtitle">{m.subtitle}</p>
-          <p className="fn-mc__details">
-            {details.map((item, index) => (
-              <span key={item}>
-                {index > 0 ? <span className="fn-mc__dot" aria-hidden="true"> · </span> : null}
-                {item}
-              </span>
-            ))}
-          </p>
+          {details.length ? (
+            <p className="fn-mc__details">
+              {details.map((item, index) => (
+                <span key={item}>
+                  {index > 0 ? <span className="fn-mc__dot" aria-hidden="true"> · </span> : null}
+                  {item}
+                </span>
+              ))}
+            </p>
+          ) : null}
           <SeatButton onOpen={open} source="hero" />
         </div>
       </section>
