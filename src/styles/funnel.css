@@ -1014,15 +1014,6 @@
   font-weight: 700;
 }
 
-.fn-mc__offer {
-  margin-top: 24px;
-  padding: 24px;
-  border-radius: 20px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
-
 .fn-mc__badge {
   display: inline-block;
   margin-bottom: 12px;
@@ -1040,21 +1031,10 @@
   font-weight: 700;
 }
 
-.fn-mc__offer-note {
-  margin-top: 8px;
-}
-
 .fn-mc__steps .fn-block p + p {
   margin-top: 8px;
 }
 
-.lp .fn-mc__steps .fn-block .fn-mc__step-note,
-.fn-mc__steps .fn-block .fn-mc__step-note {
-  margin-top: 10px;
-  color: var(--lp-muted, var(--muted-text));
-  font-size: 0.88rem;
-  font-style: italic;
-}
 
 .fn-mc__get {
   max-width: 40rem;
@@ -1516,4 +1496,330 @@ a:hover > .gbook .gbook__inner,
   .gbook__inner {
     transition: none;
   }
+}
+
+/* /masterclass: כל טקסט הגוף מיושר לשני הצדדים. בבלוקים הממורכזים (פתיח, התחייבות) השורה האחרונה ממורכזת. */
+.lp main.fn-mc :is(p, li),
+main.fn-mc :is(p, li) {
+  text-align: justify;
+  text-align-last: start;
+}
+
+.lp main.fn-mc :is(.fn-hero, .fn-mc__promise) p,
+main.fn-mc :is(.fn-hero, .fn-mc__promise) p {
+  text-align-last: center;
+}
+
+.lp main.fn-mc .fn-mc__details,
+.lp main.fn-mc .fn-mc__final p,
+main.fn-mc .fn-mc__details,
+main.fn-mc .fn-mc__final p {
+  text-align: center;
+  text-align-last: center;
+}
+
+/* /masterclass: רקע זכוכית (glassmorphism). שלושה כדורי צבע מטושטשים (זהב, ירוק מרווה ושמפניה) שזזים לאט
+   מאחורי העמוד, והסקשנים הבהירים והכרטיסים שקופים למחצה עם טשטוש, כך שהצבע נראה דרכם. */
+main.fn-mc {
+  position: relative;
+  isolation: isolate;
+}
+
+.fn-mc__bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fn-mc__bg span {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+
+/* כל כדור נוסע לאורך המסך כולו, בצבע עדין, ובמהירות אחרת, כך שהצבעים מתערבבים ונפרדים כל הזמן. */
+.fn-mc__bg span:nth-child(1) {
+  top: 0;
+  left: 0;
+  width: min(48vw, 520px);
+  background: radial-gradient(circle, #f1d48a, var(--gold) 50%, transparent 70%);
+  opacity: 0.3;
+  animation: fn-mc-travel-1 24s ease-in-out infinite;
+}
+
+.fn-mc__bg span:nth-child(2) {
+  top: 0;
+  left: 0;
+  width: min(54vw, 580px);
+  background: radial-gradient(circle, #b6d0c3, #6f9b8b 50%, transparent 70%);
+  opacity: 0.26;
+  animation: fn-mc-travel-2 30s ease-in-out infinite;
+}
+
+.fn-mc__bg span:nth-child(3) {
+  top: 0;
+  left: 0;
+  width: min(40vw, 440px);
+  background: radial-gradient(circle, #f8e9c2, #ecd08c 50%, transparent 70%);
+  opacity: 0.3;
+  animation: fn-mc-travel-3 20s ease-in-out infinite;
+}
+
+/* המיקום נמדד מהפינה השמאלית העליונה של המסך, והכדור מתחיל ומסיים באותה נקודה כדי שהלולאה תהיה רציפה. */
+@keyframes fn-mc-travel-1 {
+  0%, 100% { transform: translate(70vw, -15vh) scale(1); }
+  25% { transform: translate(20vw, 30vh) scale(1.2); }
+  50% { transform: translate(-15vw, 65vh) scale(0.9); }
+  75% { transform: translate(45vw, 55vh) scale(1.1); }
+}
+
+@keyframes fn-mc-travel-2 {
+  0%, 100% { transform: translate(-20vw, 60vh) scale(1.1); }
+  25% { transform: translate(40vw, 70vh) scale(0.9); }
+  50% { transform: translate(75vw, 20vh) scale(1.2); }
+  75% { transform: translate(25vw, -15vh) scale(1); }
+}
+
+@keyframes fn-mc-travel-3 {
+  0%, 100% { transform: translate(30vw, 20vh) scale(0.9); }
+  33% { transform: translate(80vw, 55vh) scale(1.15); }
+  66% { transform: translate(-10vw, 10vh) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-mc__bg span {
+    animation: none;
+  }
+}
+
+main.fn-mc .fn-section--cream {
+  background: transparent;
+}
+
+main.fn-mc .fn-section--cream > .container,
+.fn-mc__stop-card,
+.fn-mc__bonus {
+  background: rgba(255, 252, 246, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 10px 40px rgba(23, 37, 34, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+main.fn-mc .fn-section--cream > .container {
+  padding-block: 32px;
+  border-radius: 28px;
+}
+
+/* ההטבה יושבת ישירות בתוך מלבן הזכוכית של הסקשן, בלי מלבן פנימי, והתווית מעל הכותרת. */
+.fn-mc__offer {
+  text-align: center;
+}
+
+.fn-mc__offer .fn-mc__badge {
+  margin-bottom: 14px;
+}
+
+.fn-mc__offer-highlight {
+  color: #1f6b3a;
+  font-weight: 800;
+}
+
+/* מלבן ההתחייבות הכהה ברוחב של מלבני הזכוכית הבהירים: הוא יוצא אל ריווח הצד של ה-container. */
+main.fn-mc .fn-mc__promise {
+  margin-inline: calc(var(--page-gutter) * -1);
+}
+
+.lp main.fn-mc .fn-mc__offer p,
+main.fn-mc .fn-mc__offer p {
+  text-align-last: center;
+}
+
+/* איך זה עובד: מסילה. קו זהב שעובר דרך מספרי התחנות, וכרטיס זכוכית מתחת לכל תחנה. */
+.fn-mc__rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fn-mc__rail::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  inset-inline: 12.5%;
+  height: 4px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(90deg, rgba(23, 37, 34, 0.35) 0 2px, transparent 2px 18px),
+    linear-gradient(90deg, var(--gold-soft), var(--gold), var(--gold-soft));
+}
+
+.fn-mc__stop {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  gap: 18px;
+}
+
+.fn-mc__stop-num {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--deep-green);
+  color: var(--gold-soft);
+  font-size: 1.35rem;
+  font-weight: 800;
+  box-shadow:
+    0 0 0 6px rgba(232, 201, 122, 0.45),
+    0 8px 20px rgba(23, 37, 34, 0.25);
+}
+
+.fn-mc__stop-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 24px 22px 22px;
+  border-radius: 22px;
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.fn-mc__stop-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline: 28%;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--gold);
+}
+
+.fn-mc__stop-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 18px 44px rgba(23, 37, 34, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.fn-mc__stop-card h3 {
+  margin-bottom: 10px;
+  color: var(--deep-green);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+/* בכרטיסים הצרים יישור לשני הצדדים יוצר רווחים גדולים בין מילים, אז הטקסט בהם ממורכז. */
+.lp main.fn-mc .fn-mc__stop-card p,
+main.fn-mc .fn-mc__stop-card p {
+  color: var(--text);
+  line-height: 1.65;
+  text-align: center;
+  text-align-last: center;
+}
+
+.fn-mc__stop-card p + p {
+  margin-top: 8px;
+}
+
+@media (max-width: 1000px) {
+  .fn-mc__rail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .fn-mc__rail::before {
+    top: 27px;
+    bottom: 27px;
+    inset-inline: auto;
+    inset-inline-start: 25px;
+    width: 4px;
+    height: auto;
+    background:
+      repeating-linear-gradient(180deg, rgba(23, 37, 34, 0.35) 0 2px, transparent 2px 18px),
+      linear-gradient(180deg, var(--gold-soft), var(--gold), var(--gold-soft));
+  }
+
+  .fn-mc__stop {
+    grid-template-columns: 54px minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: start;
+    gap: 16px;
+  }
+
+  .fn-mc__stop-card,
+  .lp main.fn-mc .fn-mc__stop-card p,
+  main.fn-mc .fn-mc__stop-card p {
+    text-align: start;
+    text-align-last: start;
+  }
+
+  .fn-mc__stop-card::before {
+    inset-inline: 22px auto;
+    width: 48px;
+  }
+}
+
+/* הבונוס שנגמר: כרטיס זכוכית עם הטקסט מחוק וחותמת "נגמר". */
+.fn-mc__bonus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 28px auto 0;
+  padding: 12px 18px;
+  border-radius: 999px;
+}
+
+.fn-mc__bonus-icon {
+  font-size: 1.3rem;
+  filter: grayscale(0.6);
+  opacity: 0.7;
+}
+
+.lp main.fn-mc .fn-mc__bonus-text,
+main.fn-mc .fn-mc__bonus-text {
+  color: var(--lp-muted, var(--muted-text));
+  font-size: 1.02rem;
+  text-align: center;
+  text-align-last: center;
+  text-decoration: line-through;
+  text-decoration-color: #b4532a;
+  text-decoration-thickness: 2px;
+}
+
+.fn-mc__bonus-ended {
+  flex: none;
+  padding: 4px 12px;
+  border: 2px solid #b4532a;
+  border-radius: 8px;
+  color: #b4532a;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transform: rotate(-6deg);
+}
+
+.fn-mc__dialog::backdrop {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
