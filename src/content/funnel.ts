@@ -6,7 +6,6 @@ import {
   GUIDE_THANKS_PATH,
   INTRO_PATH,
   MASTERCLASS_PATH,
-  PRIMARY_CTA,
   PRIVACY_PATH,
   SITE_URL,
 } from "@/config";
@@ -16,17 +15,15 @@ import type { RouteMeta } from "@/routes";
 export const SIGNATURE = "לירי דבורה | אוטומציות עסקיות בשיטת המסילה";
 
 // ---------- הדר ופוטר ----------
-// פריטי התפריט מובילים לעוגנים שכבר קיימים בעמוד הראשי (stations, calculator, about). /intro לא בתפריט.
+// התפריט: המסילה (עוגן בעמוד הראשי), מאסטרקלאס ופרויקטים. /intro לא בתפריט.
 export const siteNav = {
   label: "ניווט ראשי",
   menu: "תפריט",
   close: "סגירת התפריט",
   items: [
     { label: "המסילה", href: "/#stations" },
-    { label: "מחשבון", href: "/#calculator" },
     { label: "מאסטרקלאס", href: MASTERCLASS_PATH },
     { label: "פרויקטים", href: ARTICLES_PATH },
-    { label: "מי אני", href: "/#about" },
   ],
 };
 
@@ -83,26 +80,25 @@ export const MASTERCLASS_FIELDS: FieldSpec[] = [
 ];
 
 // ---------- עמוד ראשי ----------
-export const homeFree = {
-  title: "משאבים חינמיים",
-  guide: {
-    eyebrow: "מדריך",
-    title: "איך אף מתעניין לא נשכח בדרך ללקוח משלם",
-    text: "מדריך מעשי למענה ראשון ולמעקב, עם הודעות מוכנות להעתקה.",
-    cta: "הורדת המדריך בחינם",
-    href: GUIDE_PATH,
-  },
-  masterclass: {
-    eyebrow: "מאסטרקלאס חי",
-    title: "המאסטרקלאס הבא",
-    text: "בונים יחד את המסילה של העסק: כל הפניות במקום אחד, מענה ראשון מיידי ומעקב שלא נופל.",
-    cta: "לפרטים ועדכון",
-    href: MASTERCLASS_PATH,
-  },
+// שני סקשנים נפרדים: המדריך החינמי (#free) וההרשמה למאסטרקלאס (#masterclass).
+export const homeGuide = {
+  eyebrow: "מדריך חינמי",
+  title: "איך אף מתעניין לא נשכח בדרך ללקוח משלם",
+  text: "מדריך פרקטי החל מקליטת הליד ועד שהוא מגיע ליום הראשון איתכם.",
+  cta: "הורדת המדריך בחינם",
+  href: GUIDE_PATH,
+};
+
+export const homeMasterclass = {
+  eyebrow: "מאסטרקלאס חי",
+  title: "המאסטרקלאס הבא: בונים יחד את המסילה של העסק",
+  text: "מאסטרקלאס חי אחד, ובסופו אצלך במקום אחד כל הפניות, מענה ראשון מיידי ומעקב שלא נופל.",
+  cta: "אני רוצה עדכון על המאסטרקלאס",
+  href: MASTERCLASS_PATH,
 };
 
 export const homeContact = {
-  title: PRIMARY_CTA.label,
+  title: "בואו נבדוק אם זה מתאים",
   intro: "כמה מילים על העסק, ואחזור אליך עם זמן לשיחת היכרות קצרה.",
 };
 
@@ -110,7 +106,7 @@ export const heroSecondary = { label: "הורדת המדריך בחינם", href
 
 // ---------- /intro ----------
 export const introPage = {
-  title: PRIMARY_CTA.label,
+  title: "בואו נבדוק אם זה מתאים",
   subtitle: "שיחת היכרות קצרה של 15 דקות. כמה מילים על העסק, ואחזור אליך עם זמן לשיחה.",
   submit: "שולחים",
   success: "קיבלתי. אחזור אליך בקרוב עם זמן לשיחה.",
@@ -120,15 +116,15 @@ export const introPage = {
 export const guidePage = {
   eyebrow: "מדריך חינמי",
   title: "איך אף מתעניין לא נשכח בדרך ללקוח משלם",
-  // תת-הכותרת מהכריכה של המדריך עצמו (public/files/rail-method.pdf).
-  subtitle: "איך מטפלים נכון במתעניין חדש: מדריך מעשי למענה ראשון ולמעקב, עם הודעות מוכנות להעתקה.",
+  // תת-הכותרת והשאלות מהעמוד הראשון של המדריך עצמו (public/files/lead-to-client-guide.pdf).
+  subtitle: "מדריך פרקטי החל מקליטת הליד ועד שהוא מגיע ליום הראשון איתכם.",
   // הכריכה: העמוד הראשון של ה-PDF.
-  cover: { src: "/images/guide-cover.webp", width: 560, height: 793, alt: "כריכת המדריך: איך לא לאבד אף מתעניין בדרך" },
+  cover: { src: "/images/guide-cover.webp", width: 560, height: 793, alt: "העמוד הראשון של המדריך: איך הפכתי כמה שיותר מהלידים שלי ללקוחות משלמים" },
   insideTitle: "מה במדריך",
   inside: [
-    "איך מרכזים כל פנייה במקום אחד, מכל ערוץ",
-    "מה עונים בדקות הראשונות, עם הודעות מוכנות",
-    "איך עוקבים עד שמתקבלת החלטה",
+    "לאן מגיעה כל פנייה חדשה, ואיך היא מגיעה לשם",
+    "איך יוצרים את הקשר הראשוני עם המתעניין",
+    "מתי ואיך מבצעים פולואפים מול המתעניין",
   ],
   formTitle: "לאן לשלוח את המדריך?",
   submit: "שולחים לי את המדריך",
@@ -209,7 +205,7 @@ function webPage(path: string, name: string, description: string) {
 export function funnelMeta(): FunnelMeta[] {
   const guideTitle = "מדריך חינמי: איך אף מתעניין לא נשכח בדרך ללקוח משלם | לירי דבורה";
   const guideDescription =
-    "מדריך מעשי בשיטת המסילה: איך מרכזים כל פנייה במקום אחד, מה עונים בדקות הראשונות ואיך עוקבים עד החלטה. עם הודעות מוכנות להעתקה, בחינם למייל.";
+    "מדריך פרקטי בשיטת המסילה, מקליטת הליד ועד היום הראשון של הלקוח: לאן מגיעה כל פנייה, איך יוצרים קשר ראשוני ואיך עוקבים עד החלטה. בחינם למייל.";
   const masterclassTitle = "המאסטרקלאס הבא: בונים יחד את המסילה של העסק | לירי דבורה";
   const masterclassDescription =
     "מאסטרקלאס חי אחד, ובסופו כל הפניות במקום אחד, מענה ראשון מיידי ומעקב שלא נופל. לבעלי עסקים שהפניות אליהם מגיעות בוואטסאפ, בטופס או בטלפון.";

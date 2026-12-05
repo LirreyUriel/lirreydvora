@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
-import { GUIDE_PDF_URL } from "@/config";
+import { GUIDE_PDF_NAME, GUIDE_PDF_URL } from "@/config";
 import { guideThanks as t } from "@/content/funnel";
 import { loadGuideLead, saveBuckets, sendCommunity } from "@/funnel/community";
 import { OPTIN_TEXT, OPTIN_VERSION, isQualified, type InquiriesBucket, type ValueBucket } from "@/funnel/payload";
@@ -65,7 +65,7 @@ export function GuideThanksPage() {
           <p className="fn-hero__subtitle">{t.text}</p>
           {GUIDE_PDF_URL ? (
             <p className="fn-thanks__download">
-              <a href={GUIDE_PDF_URL} download onClick={() => track("guide_download_click")}>
+              <a href={GUIDE_PDF_URL} download={GUIDE_PDF_NAME} onClick={() => track("guide_download_click")}>
                 {t.download}
               </a>
             </p>

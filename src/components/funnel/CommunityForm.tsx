@@ -94,6 +94,10 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
     }
   };
 
+  // שדות קצרים מסודרים בזוגות. textarea תמיד ברוחב מלא, וכשמספר השדות הקצרים אי-זוגי, האחרון מקבל שורה משלו.
+  const short = fields.filter((field) => field.name !== "motivation");
+  const lastAlone = short.length % 2 === 1 ? short.at(-1)?.name : undefined;
+
   if (status === "sent" && successMessage) {
     return (
       <div className={`cf cf--sent ${className}`.trim()} role="status">
@@ -109,44 +113,46 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
 
   return (
     <form className={`cf ${className}`.trim()} onSubmit={onSubmit} noValidate>
-      {fields.map(({ name, required }) => {
-        const inputId = `${id}-${name}`;
-        const errorId = `${inputId}-error`;
-        const common = {
-          id: inputId,
-          name,
-          required,
-          "aria-required": required,
-          "aria-invalid": error === name,
-          "aria-describedby": error === name ? errorId : undefined,
-          value: values[name],
-        };
-        return (
-          <div className={`cf__field${name === "motivation" ? " cf__field--wide" : ""}`} key={name}>
-            <label htmlFor={inputId}>
-              {t.labels[name]}
-              {required ? null : <span className="cf__optional"> {t.optional}</span>}
-            </label>
-            {name === "motivation" ? (
-              <textarea {...common} rows={4} onChange={(event) => update(name, event.target.value)} />
-            ) : (
-              <input
-                {...common}
-                type={name === "email" ? "email" : name === "phone" ? "tel" : "text"}
-                inputMode={name === "email" ? "email" : name === "phone" ? "tel" : undefined}
-                dir={name === "email" || name === "phone" ? "ltr" : undefined}
-                autoComplete={name === "name" ? "name" : name === "email" ? "email" : name === "phone" ? "tel" : "organization-title"}
-                onChange={(event) => update(name, event.target.value)}
-              />
-            )}
-            {error === name ? (
-              <p className="cf__error" id={errorId} role="alert">
-                {t.errors[name]}
-              </p>
-            ) : null}
-          </div>
-        );
-      })}
+      <div className="cf__grid">
+        {fields.map(({ name, required }) => {
+          const inputId = `${id}-${name}`;
+          const errorId = `${inputId}-error`;
+          const common = {
+            id: inputId,
+            name,
+            required,
+            "aria-required": required,
+            "aria-invalid": error === name,
+            "aria-describedby": error === name ? errorId : undefined,
+            value: values[name],
+          };
+          return (
+            <div className={`cf__field${name === "motivation" || name === lastAlone ? " cf__field--wide" : ""}`} key={name}>
+              <label htmlFor={inputId}>
+                {t.labels[name]}
+                {required ? null : <span className="cf__optional"> {t.optional}</span>}
+              </label>
+              {name === "motivation" ? (
+                <textarea {...common} rows={4} onChange={(event) => update(name, event.target.value)} />
+              ) : (
+                <input
+                  {...common}
+                  type={name === "email" ? "email" : name === "phone" ? "tel" : "text"}
+                  inputMode={name === "email" ? "email" : name === "phone" ? "tel" : undefined}
+                  dir={name === "email" || name === "phone" ? "ltr" : undefined}
+                  autoComplete={name === "name" ? "name" : name === "email" ? "email" : name === "phone" ? "tel" : "organization-title"}
+                  onChange={(event) => update(name, event.target.value)}
+                />
+              )}
+              {error === name ? (
+                <p className="cf__error" id={errorId} role="alert">
+                  {t.errors[name]}
+                </p>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
 
       <div className="cf__optin">
         <input id={`${id}-optin`} type="checkbox" checked={optin} onChange={(event) => setOptin(event.target.checked)} />
@@ -172,22 +178,24 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
         </p>
       ) : null}
 
-      <button type="submit" className="btn btn--primary cf__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
-        {status === "sending" ? <span className="btn__spinner" aria-hidden="true" /> : null}
-        <span className="btn__label">{status === "sending" ? t.sending : submitLabel}</span>
-        {status === "sending" ? null : (
-          <span className="btn__arrow" aria-hidden="true">
-            ←
-          </span>
-        )}
-      </button>
+      <div className="cf__footer">
+        <button type="submit" className="btn btn--primary cf__submit" disabled={status === "sending"} aria-busy={status === "sending"}>
+          {status === "sending" ? <span className="btn__spinner" aria-hidden="true" /> : null}
+          <span className="btn__label">{status === "sending" ? t.sending : submitLabel}</span>
+          {status === "sending" ? null : (
+            <span className="btn__arrow" aria-hidden="true">
+              ←
+            </span>
+          )}
+        </button>
 
-      <p className="cf__privacy">
-        {t.privacyBefore}
-        <a href={t.privacyPath} target="_blank" rel="noopener">
-          {t.privacyLink}
-        </a>
-      </p>
+        <p className="cf__privacy">
+          {t.privacyBefore}
+          <a href={t.privacyPath} target="_blank" rel="noopener">
+            {t.privacyLink}
+          </a>
+        </p>
+      </div>
     </form>
   );
 }

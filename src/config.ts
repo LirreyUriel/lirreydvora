@@ -52,7 +52,7 @@ export const META_PIXEL_ID = "1036658516142468";
 // כל כפתור ראשי באתר (הדר, הירו, כפתור דביק, עמוד התודה של המדריך, עמוד התודה של המחשבון) קורא מכאן.
 // כדי להחליף את היעד או את הטקסט בכל האתר, משנים רק כאן. הקישור הוא עם / בסוף, כי Vercel מוסיף אותו (trailingSlash).
 export const PRIMARY_CTA = {
-  label: "בואו נבדוק אם זה מתאים",
+  label: "לשיחת התאמה בחינם",
   href: "/intro/",
 } as const;
 
@@ -68,4 +68,6 @@ export const ARTICLES_PATH = "/articles/";
 export const COMMUNITY_WEBHOOK_URL = "";
 
 // קובץ המדריך. ה-backend שולח אותו למייל; עמוד התודה מציג גם קישור הורדה ישיר. ריק = בלי קישור הורדה.
-export const GUIDE_PDF_URL = "/files/rail-method.pdf";
+export const GUIDE_PDF_URL = "/files/lead-to-client-guide.pdf";
+// שם הקובץ כשמורידים אותו מעמוד התודה.
+export const GUIDE_PDF_NAME = "לירי דבורה - המדריך מליד ללקוח משלם.pdf";

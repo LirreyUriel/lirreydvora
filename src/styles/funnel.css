@@ -163,12 +163,33 @@
   }
 }
 
-/* ---------- Form (CommunityForm) ---------- */
+/* ---------- Form (CommunityForm) ----------
+   קליל: שדות במילוי רך בלי מסגרות כבדות, תוויות קטנות, ושתי עמודות כשיש מקום (container query). */
 
 .cf {
-  display: grid;
-  gap: 16px;
+  container-type: inline-size;
   text-align: start;
+}
+
+.cf__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px 16px;
+}
+
+@container (min-width: 520px) {
+  .cf__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cf__field--wide {
+    grid-column: 1 / -1;
+  }
+
+  .cf .cf__footer .cf__submit {
+    width: auto;
+    min-width: 220px;
+  }
 }
 
 .cf__field {
@@ -176,10 +197,14 @@
   gap: 6px;
 }
 
+.lp .cf__field label,
 .cf__field label {
-  font-size: 0.95rem;
+  justify-self: start;
+  text-align: start;
+  font-size: 0.8rem;
   font-weight: 650;
-  color: var(--deep-green);
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--deep-green) 72%, transparent);
 }
 
 .cf__optional {
@@ -190,20 +215,27 @@
 .cf__field input,
 .cf__field textarea {
   width: 100%;
-  padding: 12px 14px;
-  border: 1.5px solid color-mix(in srgb, var(--deep-green) 18%, transparent);
+  min-height: 50px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
   border-radius: 14px;
-  background: #fff;
+  background: color-mix(in srgb, var(--deep-green) 5%, var(--warm-white));
   color: var(--text);
   font: inherit;
   font-size: 1rem;
   line-height: 1.5;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  text-align: start;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.cf__field input:hover,
+.cf__field textarea:hover {
+  background: color-mix(in srgb, var(--deep-green) 7%, var(--warm-white));
 }
 
 .cf__field textarea {
   resize: vertical;
-  min-height: 112px;
+  min-height: 96px;
 }
 
 .cf__field input[dir="ltr"] {
@@ -213,24 +245,27 @@
 .cf__field input:focus,
 .cf__field textarea:focus {
   outline: none;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold-soft) 45%, transparent);
+  background: #fff;
+  border-color: color-mix(in srgb, var(--gold) 70%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold-soft) 30%, transparent);
 }
 
 .cf__field [aria-invalid="true"] {
-  border-color: #b3261e;
+  border-color: #c4413a;
+  background: #fdf3f2;
 }
 
 .cf__error,
 .cf__failed {
   color: #b3261e;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.4;
   text-align: start;
 }
 
 .cf__failed {
+  margin-top: 14px;
   padding: 10px 14px;
   border-radius: 12px;
   background: #fdecea;
@@ -240,20 +275,53 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  margin-top: 16px;
 }
 
 .cf__optin input {
+  appearance: none;
   flex-shrink: 0;
+  display: grid;
+  place-items: center;
   width: 20px;
   height: 20px;
-  margin: 3px 0 0;
-  accent-color: var(--deep-green);
+  margin: 2px 0 0;
+  border: 1.5px solid color-mix(in srgb, var(--deep-green) 35%, transparent);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.cf__optin input::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  margin-top: -2px;
+  border: solid var(--deep-green);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg) scale(0);
+  transition: transform 160ms ease;
+}
+
+.cf__optin input:checked {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+}
+
+.cf__optin input:checked::after {
+  transform: rotate(-45deg) scale(1);
+}
+
+.cf__optin input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .cf__optin label {
-  font-size: 0.93rem;
+  font-size: 0.88rem;
   line-height: 1.5;
-  color: var(--text);
+  color: color-mix(in srgb, var(--text) 85%, transparent);
   cursor: pointer;
 }
 
@@ -266,18 +334,26 @@
   white-space: nowrap;
 }
 
+.cf__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 18px;
+}
+
 .cf .cf__submit {
   width: 100%;
+  min-height: 52px;
   white-space: normal;
   text-align: center;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 .cf__privacy {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--muted-text);
-  text-align: center;
-  text-align-last: center;
+  text-align: start;
 }
 
 .cf__privacy a {
@@ -286,7 +362,9 @@
 }
 
 .cf--sent {
+  display: grid;
   justify-items: center;
+  gap: 12px;
   text-align: center;
   padding-block: 16px;
 }
@@ -314,16 +392,18 @@
 
 .fn-card {
   text-align: start;
-  padding: 32px;
-  border-radius: var(--radius);
-  background: var(--card);
-  border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
-  box-shadow: 0 18px 40px rgba(23, 37, 34, 0.08);
+  padding: 28px;
+  border-radius: 28px;
+  background: color-mix(in srgb, #fff 62%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--deep-green) 7%, transparent);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 12px 32px -18px rgba(23, 37, 34, 0.22);
 }
 
 .fn-card__title {
-  margin-bottom: 18px;
-  font-size: 1.35rem;
+  margin-bottom: 16px;
+  font-size: 1.25rem;
   font-weight: 750;
   line-height: 1.3;
   color: var(--deep-green);
@@ -331,7 +411,8 @@
 
 @media (max-width: 767px) {
   .fn-card {
-    padding: 22px 18px;
+    padding: 20px 16px;
+    border-radius: 22px;
   }
 }
 
@@ -683,110 +764,127 @@
   }
 }
 
-.lp-free__grid {
+/* #free: המדריך החינמי. כריכה מוטה לצד הטקסט. */
+
+.lp-guide__inner {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 32px;
-}
-
-.lp-free__link {
-  display: flex;
-  gap: 20px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
-  height: 100%;
-  padding: 24px;
-  border-radius: var(--radius);
-  background: var(--card);
-  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
-  box-shadow: 0 16px 36px rgba(23, 37, 34, 0.08);
-  transition: transform 200ms ease, box-shadow 200ms ease;
+  gap: 32px 64px;
 }
 
-.lp-free__link:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 22px 44px rgba(23, 37, 34, 0.12);
+.lp-guide__cover {
+  justify-self: center;
+  width: min(100%, 320px);
 }
 
-.lp-free__card--dark .lp-free__link {
-  background: var(--deep-green);
-  color: var(--cream);
+.lp-guide__cover img {
+  width: 100%;
+  border-radius: 10px;
+  transform: rotate(-3deg);
+  box-shadow: 0 30px 60px -20px rgba(23, 37, 34, 0.45);
+  transition: transform 300ms ease;
 }
 
-.lp-free__cover {
-  flex-shrink: 0;
-  width: 104px;
-  border-radius: 6px;
-  box-shadow: 0 12px 24px -8px rgba(23, 37, 34, 0.45);
+.lp-guide__cover a:hover img {
+  transform: rotate(-1deg) translateY(-4px);
 }
 
-.lp-free__badge {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 104px;
-  height: 104px;
-  border-radius: 20px;
-  border: 1.5px solid color-mix(in srgb, var(--gold) 60%, transparent);
-  color: var(--gold-soft);
+.lp .lp-guide__copy,
+.lp .lp-guide__copy p {
+  text-align: start;
+  text-align-last: auto;
 }
 
-.lp-free__body {
-  display: grid;
-  gap: 6px;
+.lp-guide__title {
+  color: var(--deep-green);
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.2;
 }
 
-.lp-free__eyebrow {
-  color: color-mix(in srgb, var(--gold) 75%, var(--deep-green));
-  font-size: 0.85rem;
-  font-weight: 700;
+.lp-guide__text {
+  margin: 12px 0 20px;
+  color: var(--lp-muted, var(--muted-text));
+  font-size: 1.1rem;
 }
 
-.lp-free__card--dark .lp-free__eyebrow {
-  color: var(--gold-soft);
-}
-
-.lp-free__title {
-  font-size: 1.2rem;
-  font-weight: 750;
-  line-height: 1.3;
-}
-
-.lp-free__text {
-  font-size: 0.98rem;
-  line-height: 1.55;
-  opacity: 0.85;
-}
-
-.lp-free__cta {
-  margin-top: 4px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+.lp-guide__cta {
+  margin-top: 26px;
+  white-space: normal;
+  text-align: center;
 }
 
 @media (max-width: 860px) {
-  .lp-free__grid {
+  .lp-guide__inner {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lp-guide__cover {
+    width: min(58%, 230px);
+  }
+
+  .lp-guide__cta {
+    width: 100%;
   }
 }
 
-@media (max-width: 480px) {
-  .lp-free__link {
-    padding: 20px 18px;
-    gap: 16px;
+/* #masterclass: רצועה כהה עם הכפתור למאסטרקלאס */
+
+.lp-mc__band {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 40px;
+  border-radius: 32px;
+  background:
+    radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 60%),
+    var(--deep-green);
+  color: var(--cream);
+  text-align: center;
+}
+
+.lp .lp-mc__band p {
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp-mc__eyebrow {
+  margin-bottom: 10px;
+  color: var(--gold-soft);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.lp-mc__title {
+  max-width: 22em;
+  margin-inline: auto;
+  color: var(--cream);
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.lp-mc__text {
+  max-width: 36rem;
+  margin: 14px auto 0;
+  color: color-mix(in srgb, var(--cream) 80%, transparent);
+  font-size: 1.08rem;
+}
+
+.lp-mc__cta {
+  margin-top: 28px;
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .lp-mc__band {
+    padding: 40px 20px;
+    border-radius: 24px;
   }
 
-  .lp-free__cover,
-  .lp-free__badge {
-    width: 80px;
-  }
-
-  .lp-free__badge {
-    height: 80px;
+  .lp-mc__cta {
+    width: 100%;
   }
 }
 
@@ -837,8 +935,11 @@
 }
 
 .lp-included__value {
+  position: relative;
+  justify-self: start;
   padding-top: 3px;
-  color: var(--deep-green);
+  text-decoration: none;
+  color: var(--lp-muted, var(--muted-text));
   font-size: 1.02rem;
   font-weight: 750;
   white-space: nowrap;
@@ -883,4 +984,21 @@
     grid-column: 2;
     padding-top: 0;
   }
+}
+
+/* קו אדום מוחק על המחיר של כל פריט, כמו על השווי הכולל */
+.lp-included__value::after {
+  content: "";
+  position: absolute;
+  inset-inline: -3px;
+  top: calc(50% + 1px);
+  height: 2px;
+  border-radius: 2px;
+  background: #d8342a;
+  transform: rotate(-8deg);
+}
+
+/* "נותרו מקומות רק ל-3 עסקים" מתחת למחיר */
+.lp .lp-included__price .lp-included__spots {
+  margin: -6px auto 18px;
 }

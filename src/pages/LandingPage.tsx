@@ -13,7 +13,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
 import { IntroForm } from "@/components/funnel/IntroForm";
-import { heroSecondary, homeContact, homeFree, guidePage } from "@/content/funnel";
+import { heroSecondary, homeContact, homeGuide, homeMasterclass, guidePage } from "@/content/funnel";
 import { track } from "@/analytics";
 import type { PrimaryCtaSource } from "@/funnel/tracking";
 import {
@@ -90,9 +90,9 @@ function OfferCard() {
             <p className="lp-included__body">
               <strong>{row.title}</strong> – {row.text}
             </p>
-            <span className="lp-included__value">
+            <s className="lp-included__value">
               <span dir="ltr">{shekel.format(row.value)}</span> ₪
-            </span>
+            </s>
           </li>
         ))}
       </ul>
@@ -105,6 +105,10 @@ function OfferCard() {
         </p>
         <p className="lp-included__now">{landingOffer.priceLabel}</p>
         <p className="lp-price__amount">{landingOffer.price}</p>
+        <p className="lp-spots lp-included__spots">
+          <span className="lp-spots__dot" aria-hidden="true" />
+          <span>{CTA_DETAILS}</span>
+        </p>
         <LandingCta source="landing_price" />
       </div>
     </div>
@@ -175,49 +179,38 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 4.5 משאבים חינמיים: המדריך והמאסטרקלאס */}
-        <section className="section lp-free" id="free" aria-labelledby="lp-free-title">
-          <div className="container">
-            <WordReveal id="lp-free-title" text={homeFree.title} />
-            <div className="lp-free__grid">
-              <Reveal className="lp-free__card">
-                <a className="lp-free__link" href={homeFree.guide.href} onClick={() => track("guide_cta_click", { source: "home_free" })}>
-                  <img
-                    className="lp-free__cover"
-                    src={guidePage.cover.src}
-                    alt=""
-                    width={guidePage.cover.width}
-                    height={guidePage.cover.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="lp-free__body">
-                    <span className="lp-free__eyebrow">{homeFree.guide.eyebrow}</span>
-                    <span className="lp-free__title">{homeFree.guide.title}</span>
-                    <span className="lp-free__text">{homeFree.guide.text}</span>
-                    <span className="lp-free__cta">
-                      {homeFree.guide.cta} <span aria-hidden="true">←</span>
-                    </span>
-                  </span>
-                </a>
-              </Reveal>
-              <Reveal className="lp-free__card lp-free__card--dark">
-                <a className="lp-free__link" href={homeFree.masterclass.href} onClick={() => track("masterclass_cta_click", { source: "home_free" })}>
-                  <span className="lp-free__badge" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="34" height="34" focusable="false">
-                      <path d="M3 18h18M5 18V9l7-4 7 4v9M9 18v-5h6v5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                  <span className="lp-free__body">
-                    <span className="lp-free__eyebrow">{homeFree.masterclass.eyebrow}</span>
-                    <span className="lp-free__title">{homeFree.masterclass.title}</span>
-                    <span className="lp-free__text">{homeFree.masterclass.text}</span>
-                    <span className="lp-free__cta">
-                      {homeFree.masterclass.cta} <span aria-hidden="true">←</span>
-                    </span>
-                  </span>
-                </a>
-              </Reveal>
+        {/* 4.5 המדריך החינמי */}
+        <section className="section lp-guide" id="free" aria-labelledby="lp-guide-title">
+          <div className="container lp-guide__inner">
+            <Reveal className="lp-guide__cover">
+              <a href={homeGuide.href} tabIndex={-1} aria-hidden="true" onClick={() => track("guide_cta_click", { source: "home_guide_cover" })}>
+                <img
+                  src={guidePage.cover.src}
+                  alt=""
+                  width={guidePage.cover.width}
+                  height={guidePage.cover.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </Reveal>
+            <div className="lp-guide__copy">
+              <p className="fn-eyebrow">{homeGuide.eyebrow}</p>
+              <h2 id="lp-guide-title" className="lp-guide__title">
+                {homeGuide.title}
+              </h2>
+              <p className="lp-guide__text">{homeGuide.text}</p>
+              <ul className="fn-checks">
+                {guidePage.inside.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <a className="btn btn--primary lp-guide__cta" href={homeGuide.href} onClick={() => track("guide_cta_click", { source: "home_guide" })}>
+                <span className="btn__label">{homeGuide.cta}</span>
+                <span className="btn__arrow" aria-hidden="true">
+                  ←
+                </span>
+              </a>
             </div>
           </div>
         </section>
@@ -270,6 +263,25 @@ export function LandingPage() {
           </div>
           <div className="container">
             <WhatsAppAsk question={landingOffer.consult} source="about" />
+          </div>
+        </section>
+
+        {/* 8.5 המאסטרקלאס הבא */}
+        <section className="section lp-mc" id="masterclass" aria-labelledby="lp-mc-title">
+          <div className="container">
+            <Reveal className="lp-mc__band">
+              <p className="lp-mc__eyebrow">{homeMasterclass.eyebrow}</p>
+              <h2 id="lp-mc-title" className="lp-mc__title">
+                {homeMasterclass.title}
+              </h2>
+              <p className="lp-mc__text">{homeMasterclass.text}</p>
+              <a className="btn btn--primary lp-mc__cta" href={homeMasterclass.href} onClick={() => track("masterclass_cta_click", { source: "home_masterclass" })}>
+                <span className="btn__label">{homeMasterclass.cta}</span>
+                <span className="btn__arrow" aria-hidden="true">
+                  ←
+                </span>
+              </a>
+            </Reveal>
           </div>
         </section>
 

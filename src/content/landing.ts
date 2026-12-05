@@ -39,7 +39,7 @@ export const landingStations = {
 
 // ההצעה: כרטיס אחד שמאחד את "מה יהיה בידיים שלכם" עם מה שכלול במחיר.
 export const landingOffer = {
-  title: "ההשקעה שלכם",
+  title: "כבר מוכנים לתפוס מקום על הרכבת?",
   lead: "אתם יכולים להמשיך לנסות להחזיק בכל הנתונים ידנית ולייעל את העסק בתוך העומס השוטף. או לקבוע אבחון ממוקד כבר לשבוע הבא, עם ליווי שוטף עד להטמעה בעסק שלכם.",
   product: "אבחון יעילות עסקית בשיטת המסילה",
   intro: "כל מה שיוצא איתכם לדרך בסוף התהליך:",
@@ -216,10 +216,11 @@ export const landingNav = {
     { id: "top", label: "פתיחה" },
     { id: "stations", label: "המסילה" },
     { id: "calculator", label: "מחשבון" },
-    { id: "free", label: "משאבים" },
+    { id: "free", label: "המדריך" },
     { id: "testimonials", label: "המלצות" },
     { id: "price", label: "ההשקעה" },
     { id: "about", label: "מי אני" },
+    { id: "masterclass", label: "מאסטרקלאס" },
     { id: "contact", label: "בדיקת התאמה" },
   ],
 };
