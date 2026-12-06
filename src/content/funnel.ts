@@ -1,6 +1,7 @@
 // הטקסטים של העמודים החדשים (/guide, /guide/thanks, /masterclass, /intro), של הדר האתר ושל טופס בדיקת ההתאמה.
 // לשון נייטרלית בגוף שני, בלי שמות כלים, "מתעניין" ולא "פונה", ובלי הבטחת זמן תגובה.
 import {
+  ARTICLES_PATH,
   GUIDE_PATH,
   GUIDE_THANKS_PATH,
   INTRO_PATH,
@@ -14,22 +15,28 @@ import type { RouteMeta } from "@/routes";
 export const SIGNATURE = "לירי דבורה | אוטומציות עסקיות בשיטת המסילה";
 
 // ---------- הדר ופוטר ----------
-// התפריט: אבחון יעילות עסקית (עוגן לסקשן המחיר בעמוד הראשי), המדריך החינמי ומאסטרקלאס. /intro לא בתפריט.
-// דף הפרויקטים (ARTICLES_PATH) מוסתר כרגע מהתפריט ומהפוטר. כדי להחזיר: { label: "פרויקטים", href: ARTICLES_PATH } בשתי הרשימות.
+// התפריט: אבחון יעילות עסקית (עוגן לסקשן המחיר בעמוד הראשי), הצלחות (דף המאמרים, ARTICLES_PATH), המדריך החינמי ומאסטרקלאס. /intro לא בתפריט.
 export const siteNav = {
   label: "ניווט ראשי",
   menu: "תפריט",
   close: "סגירת התפריט",
   items: [
     { label: "אבחון יעילות עסקית", href: "/#price" },
+    { label: "הצלחות", href: ARTICLES_PATH },
     { label: "המדריך החינמי", href: GUIDE_PATH },
     { label: "מאסטרקלאס", href: MASTERCLASS_PATH },
   ],
 };
 
+// הפוטר: אותם יעדים כמו התפריט, ושיחת ההתאמה ומדיניות הפרטיות שאין להם מקום בתפריט.
+// TODO: אין באתר הצהרת נגישות. כשתהיה, להוסיף כאן קישור אליה.
 export const siteFooterLinks = [
+  { label: "אבחון יעילות עסקית", href: "/#price" },
+  { label: "הצלחות", href: ARTICLES_PATH },
   { label: "המדריך החינמי", href: GUIDE_PATH },
   { label: "המאסטרקלאס הבא", href: MASTERCLASS_PATH },
+  { label: "שיחת התאמה", href: INTRO_PATH },
+  { label: "מדיניות פרטיות", href: PRIVACY_PATH },
 ];
 
 // ---------- הטופס ----------

@@ -5124,8 +5124,9 @@ button.lp-consult {
 }
 
 /* ---------- כפתור הפעולה: זהב עם צל בולט ---------- */
+/* gold-cta: דף ההצלחות והמאמרים, שלא עטופים ב-.lp (כדי לשמור על הטיפוגרפיה שלהם) ומקבלים רק את הכפתור. */
 
-.lp .btn--primary {
+:is(.lp, .gold-cta) .btn--primary {
   background: linear-gradient(180deg, #f4d27a 0%, #e2b24a 48%, #c99430 100%);
   color: var(--deep-green);
   box-shadow:
@@ -5140,7 +5141,7 @@ button.lp-consult {
     filter 220ms ease;
 }
 
-.lp .btn--primary:hover {
+:is(.lp, .gold-cta) .btn--primary:hover {
   background: linear-gradient(180deg, #f4d27a 0%, #e2b24a 48%, #c99430 100%);
   filter: brightness(1.05) saturate(1.05);
   transform: translateY(-2px);
@@ -5151,18 +5152,18 @@ button.lp-consult {
     0 28px 52px -18px rgba(23, 37, 34, 0.5);
 }
 
-.lp .btn--primary:active {
+:is(.lp, .gold-cta) .btn--primary:active {
   transform: translateY(0);
 }
 
-.lp .btn--primary:focus-visible {
+:is(.lp, .gold-cta) .btn--primary:focus-visible {
   outline: 2px solid var(--deep-green);
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp .btn--primary,
-  .lp .btn--primary:hover {
+  :is(.lp, .gold-cta) .btn--primary,
+  :is(.lp, .gold-cta) .btn--primary:hover {
     transform: none;
     transition: none;
   }

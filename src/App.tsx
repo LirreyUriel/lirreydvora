@@ -1,7 +1,6 @@
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { ConsentBanner } from "@/components/ConsentBanner";
-import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 import { GlassBackdrop } from "@/components/GlassBackdrop";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ArticlesPage } from "@/pages/ArticlesPage";
@@ -9,9 +8,12 @@ import { ArticlePage } from "@/pages/ArticlePage";
 import { LandingApp } from "@/LandingApp";
 import { resolveRoute, routeMeta, type Route } from "@/routes";
 import { usePageSetup } from "@/usePageSetup";
+import { ARTICLES_PATH } from "@/config";
 import { useEffect } from "react";
+import "@/styles/landing.css";
+import "@/styles/funnel.css";
 
-// עמודי הפרויקטים (/articles/ וכל מאמר). ב-build הוא מרנדר מראש את כולם (entry-server.tsx); בדפדפן הוא נטען רק בדפים שאינם דף הנחיתה (main.tsx).
+// דף ההצלחות (/articles/ וכל מאמר), עם ההדר והפוטר של העמוד הראשי. ב-build הוא מרנדר מראש את כולם (entry-server.tsx); בדפדפן הוא נטען רק בדפים שאינם דף הנחיתה (main.tsx).
 export default function App({ path }: { path: string }) {
   const route = resolveRoute(path);
   if (route.kind === "landing") return <LandingApp />;
@@ -32,13 +34,13 @@ function Site({ route, path }: { route: Exclude<Route, { kind: "landing" }>; pat
   }, [path]);
 
   return (
-    <div className="glass-page">
+    <div className="glass-page gold-cta">
       <GlassBackdrop />
       <ScrollProgress />
       <a className="skip-link" href="#main">
         דילוג לתוכן
       </a>
-      <Header solid active="articles" />
+      <SiteHeader current={ARTICLES_PATH} />
       <main id="main">
         {route.kind === "articles" ? (
           <ArticlesPage />
@@ -46,9 +48,8 @@ function Site({ route, path }: { route: Exclude<Route, { kind: "landing" }>; pat
           <ArticlePage article={route.article} />
         )}
       </main>
-      <Footer />
+      <SiteFooter />
       <ConsentBanner />
-      <FloatingWhatsApp />
     </div>
   );
 }
