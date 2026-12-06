@@ -11,7 +11,7 @@ import {
 
 const SITE = "https://lirrey.com";
 
-// landing: דף האבחון בשיטת המסילה ב-/. שאר הכתובות כאן הן עמודי הפרויקטים.
+// landing: דף האבחון בשיטת המסילה ב-/. שאר הכתובות כאן הן דף ההצלחות והמאמרים.
 export type Route =
   | { kind: "landing" }
   | { kind: "articles" }
@@ -119,9 +119,9 @@ export function llmsFull() {
     ].join("\n"),
   );
   return [
-    `# ${articlesPage.title}: ${author.name} (Lirrey Dvora), אוטומציות לעסקי Wellness`,
+    `# ${articlesPage.title}: ${author.name} (Lirrey Dvora), אוטומציות עסקיות בשיטת המסילה`,
     "",
-    `> ${articlesPage.intro} כל הפרויקטים: ${SITE}${articlesPage.path}`,
+    `> ${articlesPage.intro} כל ההצלחות: ${SITE}${articlesPage.path}`,
     "",
     ...blocks,
     `יצירת קשר: ${whatsappUrl} | ${SITE}${INTRO_PATH}`,
