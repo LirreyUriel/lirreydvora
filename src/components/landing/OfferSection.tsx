@@ -13,8 +13,6 @@ function CheckIcon() {
 }
 
 const shekel = new Intl.NumberFormat("he-IL", { maximumFractionDigits: 0 });
-// סכום השווי של כל הפריטים (5,500 ₪), מוצג מחוק מעל המחיר בפועל.
-const totalValue = landingOffer.items.reduce((sum, row) => sum + row.value, 0);
 
 type Props = {
   // מזהה הכותרת, כדי שיהיה ייחודי בכל עמוד.
@@ -51,12 +49,6 @@ export function OfferSection({ titleId, ctaSource, discount }: Props) {
             ))}
           </ul>
           <div className={`lp-included__price${discount ? " lp-included__price--discount" : ""}`}>
-            <p className="lp-included__total">
-              <span>{landingOffer.totalLabel}</span>{" "}
-              <s className="lp-deadline__was">
-                <span dir="ltr">{shekel.format(totalValue)}</span> ₪
-              </s>
-            </p>
             <p className="lp-included__now">{landingOffer.priceLabel}</p>
             {discount ? (
               <>
