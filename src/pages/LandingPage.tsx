@@ -3,6 +3,7 @@ import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
 import { Rich } from "@/components/landing/Rich";
 import { OfferSection } from "@/components/landing/OfferSection";
+import { CallSection } from "@/components/landing/CallSection";
 import { StationsRail } from "@/components/landing/StationsRail";
 import { StickyCta } from "@/components/landing/StickyCta";
 import { ProofWall } from "@/components/landing/ProofWall";
@@ -21,6 +22,7 @@ import {
   landingPersonal,
   landingProof,
   landingStations,
+  SHOW_DIAGNOSIS_OFFER,
 } from "@/content/landing";
 import { useScrollAnimations } from "@/components/landing/useScrollAnimations";
 import "@/styles/landing.css";
@@ -80,6 +82,27 @@ export function LandingPage() {
           </div>
         </section>
 
+        {/* 4. מי אני (17.12: הועבר מעל המדריך) */}
+        <section className="section" id="about" aria-label="מי אני">
+          <div className="container lp-personal">
+            <Reveal className="lp-personal__photo">
+              <img
+                src={landingPersonal.photo.src}
+                srcSet={`${landingPersonal.photo.srcSmall} 480w, ${landingPersonal.photo.src} 800w`}
+                sizes="(max-width: 767px) 100vw, 320px"
+                alt={landingPersonal.photo.alt}
+                width={800}
+                height={800}
+                loading="lazy"
+                decoding="async"
+              />
+            </Reveal>
+            <div className="lp-personal__copy">
+              <p className="lp-personal__text">{landingPersonal.text}</p>
+            </div>
+          </div>
+        </section>
+
         {/* 4.5 המדריך החינמי */}
         <section className="section lp-guide" id="free" aria-labelledby="lp-guide-title">
           <div className="container lp-guide__inner">
@@ -111,10 +134,14 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 7. ההשקעה: מה כלול, המחיר והכפתור */}
+        {/* 7. מה קורה בשיחה איתי. (17.12: סקשן אבחון יעילות עסקית מוסתר, ראו SHOW_DIAGNOSIS_OFFER ב-src/content/landing.ts) */}
         <section className="section section--cream" id="price" aria-labelledby="lp-price-title">
           <div className="container">
-            <OfferSection titleId="lp-price-title" ctaSource="landing_price" />
+            {SHOW_DIAGNOSIS_OFFER ? (
+              <OfferSection titleId="lp-price-title" ctaSource="landing_price" />
+            ) : (
+              <CallSection titleId="lp-price-title" />
+            )}
           </div>
         </section>
 
@@ -125,27 +152,6 @@ export function LandingPage() {
             <ProofWall />
             <div className="lp-section-cta">
               <CtaBlock source="landing_proof" />
-            </div>
-          </div>
-        </section>
-
-        {/* 8. מי אני */}
-        <section className="section" id="about" aria-label="מי אני">
-          <div className="container lp-personal">
-            <Reveal className="lp-personal__photo">
-              <img
-                src={landingPersonal.photo.src}
-                srcSet={`${landingPersonal.photo.srcSmall} 480w, ${landingPersonal.photo.src} 800w`}
-                sizes="(max-width: 767px) 100vw, 320px"
-                alt={landingPersonal.photo.alt}
-                width={800}
-                height={800}
-                loading="lazy"
-                decoding="async"
-              />
-            </Reveal>
-            <div className="lp-personal__copy">
-              <p className="lp-personal__text">{landingPersonal.text}</p>
             </div>
           </div>
         </section>
