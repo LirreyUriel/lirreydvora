@@ -1934,3 +1934,10 @@ main.fn-mc .fn-mc__bonus-text {
 .fn-shell > main {
   flex: 1 0 auto;
 }
+
+/* היומן המוטמע של cal.com ב-/intro. */
+.fn-cal {
+  width: 100%;
+  min-height: 640px;
+  overflow: auto;
+}
