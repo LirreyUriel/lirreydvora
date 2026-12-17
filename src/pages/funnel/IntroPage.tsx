@@ -1,7 +1,8 @@
-import { IntroForm } from "@/components/funnel/IntroForm";
-import { FormPrivacy } from "@/components/funnel/CommunityForm";
+import { CalInline } from "@/components/funnel/CalInline";
 import { introPage } from "@/content/funnel";
 
+// 17.12: היומן מוטמע כאן (cal.com שואל שם, טלפון, מייל ושאלות העסק). קביעה מצליחה = Lead בפייסבוק (ראו CalInline).
+// הטופס הקודם (IntroForm) נשאר בקוד אבל לא מוצג.
 export function IntroPage() {
   return (
     <main id="main" className="fn">
@@ -14,11 +15,8 @@ export function IntroPage() {
         </div>
       </section>
       <section className="fn-section" aria-label={introPage.title}>
-        <div className="container fn-narrow">
-          <div className="fn-card">
-            <IntroForm />
-          </div>
-          <FormPrivacy className="fn-form-privacy" />
+        <div className="container">
+          <CalInline />
         </div>
       </section>
     </main>

@@ -64,6 +64,7 @@ export function sitemap(homeModified: string) {
     { path: "/", lastmod: homeModified, changefreq: "monthly", priority: "1.0", images: ["/og-masila.png", "/images/landing/lirrey.jpg"] },
     // העמודים החדשים. /guide/thanks/ לא נכנס (noindex).
     { path: GUIDE_PATH, lastmod: homeModified, changefreq: "monthly", priority: "0.8", images: ["/images/guide-cover.webp"] },
+    { path: INTRO_PATH, lastmod: homeModified, changefreq: "monthly", priority: "0.7", images: [] },
     { path: MASTERCLASS_PATH, lastmod: homeModified, changefreq: "monthly", priority: "0.8", images: [] },
     { path: articlesPage.path, lastmod: latest, changefreq: "weekly", priority: "0.7", images: [] },
     ...articles.map((article) => ({
