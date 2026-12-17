@@ -1,7 +1,7 @@
 import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
-import { LandingCta } from "@/components/landing/LandingCta";
-import type { CtaSource } from "@/analytics";
+import { PrimaryCta } from "@/components/site/PrimaryCta";
+import type { PrimaryCtaSource } from "@/funnel/tracking";
 import { CTA_DETAILS, landingOffer } from "@/content/landing";
 
 function CheckIcon() {
@@ -17,13 +17,13 @@ const shekel = new Intl.NumberFormat("he-IL", { maximumFractionDigits: 0 });
 type Props = {
   // מזהה הכותרת, כדי שיהיה ייחודי בכל עמוד.
   titleId: string;
-  ctaSource: CtaSource;
+  ctaSource: PrimaryCtaSource;
   // הנחה: המחיר הרגיל נמחק בקו, מתחתיו תגית ההנחה (label) והמחיר הסופי (price). בלי זה: המחיר הרגיל.
   discount?: { label: string; price: string };
 };
 
-// סקשן "ההשקעה" של דף האבחון: כותרת, פתיח, כרטיס מה כלול (עם השווי של כל פריט), המחיר והכפתור לסליקה, ובאנר הקיזוז.
-// מופיע בעמוד הראשי (#price) ובעמוד התודה של המדריך (עם הנחה).
+// סקשן "איך עובדים איתי" בעמוד הראשי (#price): כותרת, פתיח (שיחת התאמה, ואז מחיר או אבחון), כרטיס מה כלול באבחון, המחיר, ובאנר הקיזוז.
+// מ-17.12 הכפתור מוביל לשיחת ההתאמה (PrimaryCta), לא לסליקה: האבחון נמכר רק אחרי השיחה.
 export function OfferSection({ titleId, ctaSource, discount }: Props) {
   return (
     <>
@@ -61,11 +61,12 @@ export function OfferSection({ titleId, ctaSource, discount }: Props) {
             ) : (
               <p className="lp-price__amount">{landingOffer.price}</p>
             )}
+            <p className="lp-included__after-call">{landingOffer.afterCall}</p>
             <p className="lp-spots lp-included__spots">
               <span className="lp-spots__dot" aria-hidden="true" />
               <span>{CTA_DETAILS}</span>
             </p>
-            <LandingCta source={ctaSource} />
+            <PrimaryCta source={ctaSource} />
           </div>
         </div>
       </Reveal>

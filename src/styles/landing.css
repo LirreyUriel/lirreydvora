@@ -5266,3 +5266,10 @@ button.lp-consult {
 .glass-page .lp-calc {
   border-color: var(--glass-border);
 }
+
+/* השורה שמתחת למחיר האבחון: האבחון נקבע רק אחרי שיחת ההתאמה. */
+.lp-included__after-call {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--lp-muted, var(--muted-text));
+}

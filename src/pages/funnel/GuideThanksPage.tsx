@@ -1,11 +1,10 @@
-import { GUIDE_PDF_NAME, GUIDE_PDF_URL, PRIMARY_CTA } from "@/config";
+import { GUIDE_PDF_NAME, GUIDE_PDF_URL } from "@/config";
 import { guideThanks as t } from "@/content/funnel";
-import { OfferSection } from "@/components/landing/OfferSection";
+import { PrimaryCta } from "@/components/site/PrimaryCta";
 import { track } from "@/analytics";
-import { trackPrimaryCta } from "@/funnel/tracking";
 
-// עמוד התודה של המדריך (noindex): פס דק שהמדריך נשלח (עם הורדה), כותרת על הקופון,
-// ואז סקשן ההשקעה של דף האבחון, עם המחיר מחוק ו-20% הנחה. קוד הקופון לא מופיע כאן: הוא בסוף המדריך.
+// עמוד התודה של המדריך (noindex): פס דק שהמדריך נשלח (עם הורדה), ואז הזמנה לשיחת ההתאמה (30 דקות בזום, בחינם) עם הכפתור הראשי.
+// עד 17.12 היה כאן סקשן המחיר של האבחון עם קופון. היום האבחון נמכר רק אחרי שיחת ההתאמה.
 export function GuideThanksPage() {
   return (
     <main id="main" className="fn">
@@ -30,19 +29,8 @@ export function GuideThanksPage() {
           <h1 id="fn-title" className="fn-hero__title">
             {t.title}
           </h1>
-          <p className="fn-thanks__coupon">{t.coupon}</p>
-        </div>
-      </section>
-
-      <section className="section section--cream" aria-labelledby="fn-price-title">
-        <div className="container">
-          <OfferSection titleId="fn-price-title" ctaSource="guide_thanks" discount={t.discount} />
-          <p className="fn-thanks__call">
-            {t.callPrefix}{" "}
-            <a href={PRIMARY_CTA.href} onClick={() => trackPrimaryCta("guide_thanks")}>
-              {t.callLink}
-            </a>
-          </p>
+          <p className="fn-hero__subtitle">{t.text}</p>
+          <PrimaryCta source="guide_thanks" className="fn-hero__cta" />
         </div>
       </section>
     </main>

@@ -5,7 +5,6 @@ import { Rich } from "@/components/landing/Rich";
 import { OfferSection } from "@/components/landing/OfferSection";
 import { StationsRail } from "@/components/landing/StationsRail";
 import { StickyCta } from "@/components/landing/StickyCta";
-import { HeroVideo } from "@/components/landing/HeroVideo";
 import { ProofWall } from "@/components/landing/ProofWall";
 import { SideNav } from "@/components/landing/SideNav";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -65,10 +64,6 @@ export function LandingPage() {
                 </span>
               ))}
             </p>
-
-            <div id="video" className="lp-video-anchor">
-              <HeroVideo />
-            </div>
 
             <div className="lp-hero__actions">
               <CtaBlock source="landing_hero" />
