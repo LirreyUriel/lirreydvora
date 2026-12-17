@@ -5273,3 +5273,21 @@ button.lp-consult {
   font-size: 0.95rem;
   color: var(--lp-muted, var(--muted-text));
 }
+
+/* סקשן "מה קורה בשיחה איתי" (#price), במקום סקשן האבחון המוסתר. */
+.lp-call {
+  max-width: 680px;
+  margin: 24px auto 0;
+  text-align: center;
+}
+.lp-call__points {
+  display: inline-block;
+  text-align: right;
+}
+.lp-call__offer {
+  margin-top: 20px;
+  font-size: 1.05rem;
+}
+.lp-call__cta {
+  margin-top: 24px;
+}

@@ -20,7 +20,8 @@ type Props = {
   submitLabel: string;
   // אחרי שליחה מוצלחת: הודעה במקום הטופס, או מעבר לעמוד אחר.
   successMessage?: string;
-  redirectTo?: string;
+  // מחרוזת, או פונקציה שבונה את הכתובת מהפרטים שנשלחו (למשל מילוי מראש של השם והמייל ביומן).
+  redirectTo?: string | ((payload: CommunityPayload) => string);
   // שדות נוספים ל-payload לפי העמוד (business_field ו-motivation נלקחים מהטופס עצמו).
   extra?: () => Record<string, unknown>;
   onSent?: (payload: CommunityPayload) => void;
@@ -94,7 +95,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
       trackFormSubmit(source);
       onSent?.(payload);
       if (redirectTo) {
-        location.assign(redirectTo);
+        location.assign(typeof redirectTo === "function" ? redirectTo(payload) : redirectTo);
         return;
       }
       setStatus("sent");
