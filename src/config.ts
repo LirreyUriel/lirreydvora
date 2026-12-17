@@ -24,7 +24,7 @@ export const META_PIXEL_ID = "1036658516142468";
 export const PRIMARY_CTA = {
   label: "לפגישה אסטרטגית בחינם",
   // הטקסט הקצר של הכפתור בתפריט העליון.
-  headerLabel: "לפגישה אסטרטגית",
+  headerLabel: "קביעת פגישה בחינם",
   // 17.12: /intro/ מציג את היומן של cal.com מוטמע (בלי טופס לפניו). קביעה מצליחה שולחת Lead לפייסבוק.
   href: "/intro/",
 } as const;
