@@ -73,15 +73,6 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 3. איך עולים על המסילה */}
-        <section className="section section--cream lp-stations" id="stations" aria-labelledby="lp-stations-title">
-          <div className="container">
-            <StationsRail
-              header={<WordReveal id="lp-stations-title" text={landingStations.title} className="measure-wide" />}
-            />
-          </div>
-        </section>
-
         {/* 4. מי אני (17.12: הועבר מעל המדריך) */}
         <section className="section" id="about" aria-label="מי אני">
           <div className="container lp-personal">
@@ -100,6 +91,17 @@ export function LandingPage() {
             <div className="lp-personal__copy">
               <p className="lp-personal__text">{landingPersonal.text}</p>
             </div>
+          </div>
+        </section>
+
+        {/* 7. מה קורה בשיחה איתי. (17.12: סקשן אבחון יעילות עסקית מוסתר, ראו SHOW_DIAGNOSIS_OFFER ב-src/content/landing.ts) */}
+        <section className="section section--cream" id="price" aria-labelledby="lp-price-title">
+          <div className="container">
+            {SHOW_DIAGNOSIS_OFFER ? (
+              <OfferSection titleId="lp-price-title" ctaSource="landing_price" />
+            ) : (
+              <CallSection titleId="lp-price-title" />
+            )}
           </div>
         </section>
 
@@ -134,17 +136,6 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 7. מה קורה בשיחה איתי. (17.12: סקשן אבחון יעילות עסקית מוסתר, ראו SHOW_DIAGNOSIS_OFFER ב-src/content/landing.ts) */}
-        <section className="section section--cream" id="price" aria-labelledby="lp-price-title">
-          <div className="container">
-            {SHOW_DIAGNOSIS_OFFER ? (
-              <OfferSection titleId="lp-price-title" ctaSource="landing_price" />
-            ) : (
-              <CallSection titleId="lp-price-title" />
-            )}
-          </div>
-        </section>
-
         {/* 7.5 הוכחות: קרוסלת צילומי מסך (מעל "מי אני") */}
         <section className="section" id="testimonials" aria-labelledby="lp-proof-title">
           <div className="container">
@@ -153,6 +144,15 @@ export function LandingPage() {
             <div className="lp-section-cta">
               <CtaBlock source="landing_proof" />
             </div>
+          </div>
+        </section>
+
+        {/* 7.8 איך עולים על המסילה (17.12: אחרי ההמלצות) */}
+        <section className="section section--cream lp-stations" id="stations" aria-labelledby="lp-stations-title">
+          <div className="container">
+            <StationsRail
+              header={<WordReveal id="lp-stations-title" text={landingStations.title} className="measure-wide" />}
+            />
           </div>
         </section>
 

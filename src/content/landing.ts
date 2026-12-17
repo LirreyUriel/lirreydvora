@@ -221,11 +221,11 @@ export const landingNav = {
   label: "ניווט בשלבי הדף",
   items: [
     { id: "top", label: "פתיחה" },
-    { id: "stations", label: "המסילה" },
     { id: "about", label: "מי אני" },
-    { id: "free", label: "המדריך" },
     { id: "price", label: "איך עובדים איתי" },
+    { id: "free", label: "המדריך" },
     { id: "testimonials", label: "המלצות" },
+    { id: "stations", label: "המסילה" },
     { id: "masterclass", label: "מאסטרקלאס" },
   ],
 };

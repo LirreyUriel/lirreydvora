@@ -65,7 +65,6 @@ export function sitemap(homeModified: string) {
     // העמודים החדשים. /guide/thanks/ לא נכנס (noindex).
     { path: GUIDE_PATH, lastmod: homeModified, changefreq: "monthly", priority: "0.8", images: ["/images/guide-cover.webp"] },
     { path: MASTERCLASS_PATH, lastmod: homeModified, changefreq: "monthly", priority: "0.8", images: [] },
-    { path: INTRO_PATH, lastmod: homeModified, changefreq: "monthly", priority: "0.7", images: [] },
     { path: articlesPage.path, lastmod: latest, changefreq: "weekly", priority: "0.7", images: [] },
     ...articles.map((article) => ({
       path: articlePath(article),
