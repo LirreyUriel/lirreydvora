@@ -8,7 +8,7 @@ export function calculatorMeta() {
       path: privacy,
       title: "מדיניות פרטיות | לירי דבורה",
       description: "איזה מידע נאסף באתר lirrey.com, למה הוא משמש ואיך אפשר לבקש לעיין בו או למחוק אותו.",
-      image: "/og-masila.png",
+      image: "/og-lirrey.png",
       type: "website",
       noindex: true,
     },
