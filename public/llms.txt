@@ -1,23 +1,16 @@
 # לירי דבורה • אוטומציות ו-AI לעסקים (Lirrey Dvora)
 
-> לירי דבורה (Lirrey Dvora) היא מומחית לאוטומציות ו-AI לעסקים בישראל. היא מציעה את "התוכנית המלאה לייעול וצמיחה עסקית": אבחון מדויק של המקומות שבהם העסק מאבד מתעניינים, לקוחות ושעות עבודה, אסטרטגיה, והטמעה מקצה לקצה של אוטומציות ו-AI שמגדילות את הרווחיות.
+> לירי דבורה (Lirrey Dvora) היא מומחית לאוטומציות ו-AI לעסקים בישראל. היא מציעה את "התוכנית המלאה לייעול וצמיחה עסקית": איתור המקומות שבהם העסק מאבד מתעניינים, לקוחות ושעות עבודה, והטמעה מקצה לקצה של אוטומציות ו-AI שמגדילות את הרווחיות.
 
-Lirrey Dvora is an Israel-based business automation and AI expert. She runs a business efficiency diagnosis (the "Masila" / rail method), builds a practical growth plan, and implements automations and AI end to end to increase profitability. Service language: Hebrew (English available). Website: https://lirrey.com/
+Lirrey Dvora is an Israel-based business automation and AI expert. Using the "Masila" (rail) method she finds where a business loses leads on the way from inquiry to payment, and implements automations and AI end to end to increase profitability. Service language: Hebrew (English available). Website: https://lirrey.com/
 
-## אבחון יעילות עסקית בשיטת המסילה (Business efficiency diagnosis)
+## שיטת המסילה (The rail method)
 
 בשיטת המסילה לירי ממפה את כל התחנות שמתעניין עובר מהרגע שהוא נתקל בעסק ועד היום הראשון שלו כלקוח: ריכוז, סינון ודירוג פניות, מענה ראשון מיידי, מעקב עד החלטה, הצעה ותשלום, קליטה מסודרת, הכנה ליום הראשון ותמונת מצב לבעלים.
 
-מה כלול:
-- פגישת אבחון בזום (60 דקות)
-- מפת המסילה העסקית, כולל הערכת פוטנציאל השיפור בכל תחנה
-- תכנית צמיחה פרקטית
-- דו"ח מסכם מלא תוך 3 ימי עסקים
-- פגישה שנייה בזום (45 דקות) להצגת הממצאים
-
 ההטמעה לוקחת לרוב עד 14 ימי עסקים. מתאים לעסקים יציבים עם מעל 50 פניות בחודש ושווי לקוח ממוצע של 2,000 ₪ ומעלה. מתחילים בהשארת פרטים ובשיחת טלפון קצרה, ואם יש התאמה קובעים פגישה בזום ללא עלות.
 
-- דף האבחון: https://lirrey.com/
+- עמוד הבית: https://lirrey.com/
 
 ## על לירי (About)
 
@@ -30,7 +23,7 @@ Lirrey Dvora is an Israel-based business automation and AI expert. She runs a bu
 
 ## אוטומציות לעסקי Wellness (Wellness businesses)
 
-לצד האבחון, לירי מאפיינת, בונה ומטמיעה אוטומציות מותאמות אישית לעסקי Wellness וגוף-נפש: קליניקות ומטפלים, סטודיו לכושר ויוגה, תזונאים, מנחי סדנאות וריטריטים.
+לירי מאפיינת, בונה ומטמיעה אוטומציות מותאמות אישית לעסקי Wellness וגוף-נפש: קליניקות ומטפלים, סטודיו לכושר ויוגה, תזונאים, מנחי סדנאות וריטריטים.
 
 ## מה אפשר להפוך לאוטומטי (What gets automated)
 
@@ -85,4 +78,3 @@ Lirrey Dvora is an Israel-based business automation and AI expert. She runs a bu
 - השארת פרטים לשיחה קצרה (Request a short call): https://lirrey.com/
 - וואטסאפ / WhatsApp: https://wa.me/972553015612
 - טלפון / Phone: 055-301-5612 (הודעות וואטסאפ)
-- אבחון יעילות עסקית בשיטת המסילה: https://lirrey.com/
