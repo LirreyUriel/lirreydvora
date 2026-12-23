@@ -25,9 +25,9 @@ export const META_PIXEL_ID = "1036658516142468";
 export const LEAD_HASH = "#lead";
 
 export const PRIMARY_CTA = {
-  label: "להשארת פרטים",
+  label: "לבדיקת התאמה",
   // הטקסט הקצר של הכפתור בתפריט העליון.
-  headerLabel: "השארת פרטים",
+  headerLabel: "לבדיקת התאמה",
   href: `/${LEAD_HASH}`,
 } as const;
 

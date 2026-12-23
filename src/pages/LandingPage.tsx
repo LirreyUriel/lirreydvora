@@ -35,13 +35,17 @@ export function LandingPage() {
           <div className="lp-hero__glow" aria-hidden="true" />
           <div className="container lp-hero__inner">
             <h1 id="lp-title" className="lp-hero__title">
-              {landingHero.title}
+              {landingHero.titleLines.map((line) => (
+                <span key={line} className="lp-hero__row">
+                  {line}{" "}
+                </span>
+              ))}
             </h1>
             <p className="lp-hero__lead">
               <Rich text={landingHero.subtitle} />
             </p>
             <div className="lp-hero__actions">
-              <PrimaryCta source="landing_hero" label={landingHero.cta} />
+              <PrimaryCta source="landing_hero" />
             </div>
           </div>
         </section>
@@ -61,7 +65,12 @@ export function LandingPage() {
               />
             </Reveal>
             <div className="lp-personal__copy">
-              <p className="lp-personal__text">{landingPersonal.text}</p>
+              <p className="lp-personal__text lp-personal__greeting">{landingPersonal.greeting}</p>
+              {landingPersonal.paragraphs.map((text) => (
+                <p key={text} className="lp-personal__text">
+                  {text}
+                </p>
+              ))}
             </div>
           </div>
         </section>
