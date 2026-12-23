@@ -8,7 +8,9 @@ import { GuidePage } from "@/pages/funnel/GuidePage";
 import { GuideThanksPage } from "@/pages/funnel/GuideThanksPage";
 import { IntroPage } from "@/pages/funnel/IntroPage";
 import { MasterclassPage } from "@/pages/funnel/MasterclassPage";
-import { GUIDE_PATH, GUIDE_THANKS_PATH, INTRO_PATH, MASTERCLASS_PATH } from "@/config";
+import { StartPage } from "@/pages/funnel/StartPage";
+import { ThanksPage } from "@/pages/funnel/ThanksPage";
+import { GUIDE_PATH, GUIDE_THANKS_PATH, INTRO_PATH, MASTERCLASS_PATH, START_PATH, THANKS_PATH } from "@/config";
 import { funnelMeta } from "@/content/funnel";
 import { captureUtm } from "@/calculator/session";
 import { trackFunnelView } from "@/funnel/tracking";
@@ -21,7 +23,12 @@ const pages = {
   [GUIDE_THANKS_PATH]: { page: "guide_thanks", Component: GuideThanksPage },
   [INTRO_PATH]: { page: "intro", Component: IntroPage },
   [MASTERCLASS_PATH]: { page: "masterclass", Component: MasterclassPage },
+  [START_PATH]: { page: "start", Component: StartPage },
+  [THANKS_PATH]: { page: "thanks", Component: ThanksPage },
 } as const;
+
+// עמודי השארת הפרטים: בלי תפריט, בלי כפתור ובלי קישורים החוצה.
+const MINIMAL: string[] = [INTRO_PATH, START_PATH, THANKS_PATH];
 
 export type FunnelPath = keyof typeof pages;
 
@@ -29,6 +36,7 @@ export type FunnelPath = keyof typeof pages;
 // קובץ נפרד (main.tsx), כדי שהקוד שלהם ייטען רק בעמודים האלה.
 export function FunnelApp({ path }: { path: FunnelPath }) {
   const { page, Component } = pages[path];
+  const minimal = MINIMAL.includes(path);
   usePageSetup({ page_type: page });
 
   useEffect(() => {
@@ -46,9 +54,9 @@ export function FunnelApp({ path }: { path: FunnelPath }) {
       <a className="skip-link" href="#main">
         דילוג לתוכן
       </a>
-      <SiteHeader current={path === MASTERCLASS_PATH || path === GUIDE_PATH ? path : undefined} />
+      <SiteHeader current={path === MASTERCLASS_PATH || path === GUIDE_PATH ? path : undefined} minimal={minimal} cta={!minimal} />
       <Component />
-      <SiteFooter />
+      <SiteFooter minimal={minimal} />
       <ConsentBanner />
     </div>
   );

@@ -7,9 +7,10 @@ import { floatingWhatsApp } from "@/content/site";
 import { trackPrimaryCta } from "@/funnel/tracking";
 import "@/styles/funnel.css";
 
+// minimal: רק לוגו (ובעמוד הראשי גם הכפתור), בלי תפריט ובלי וואטסאפ, כדי שהפעולה היחידה תהיה השארת פרטים.
 // ההדר של העמוד הראשי ושל העמודים החדשים: לוגו, תפריט, וכפתור ראשי בולט בצד.
 // במובייל התפריט נפתח מכפתור, והכפתור הראשי נשאר גלוי ליד הלוגו.
-export function SiteHeader({ current }: { current?: string }) {
+export function SiteHeader({ current, minimal = false, cta = true }: { current?: string; minimal?: boolean; cta?: boolean }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
 
@@ -23,7 +24,7 @@ export function SiteHeader({ current }: { current?: string }) {
   }, [open]);
 
   return (
-    <header className={`sh${open ? " is-open" : ""}`}>
+    <header className={`sh${open ? " is-open" : ""}${minimal ? " sh--minimal" : ""}`}>
       <div className="sh__inner">
         <a href="/" className="brand sh__brand">
           <img
@@ -37,7 +38,8 @@ export function SiteHeader({ current }: { current?: string }) {
           <span className="brand__name">לירי דבורה</span>
         </a>
 
-        <nav className="sh__nav" id={menuId} aria-label={siteNav.label}>
+        {!minimal ? (
+          <nav className="sh__nav" id={menuId} aria-label={siteNav.label}>
           <ul>
             {siteNav.items.map((item) => (
               <li key={item.href}>
@@ -52,9 +54,11 @@ export function SiteHeader({ current }: { current?: string }) {
             ))}
           </ul>
         </nav>
+        ) : null}
 
         {/* אייקון וואטסאפ מימין לכפתור הראשי */}
-        <a
+        {!minimal ? (
+          <a
           href={whatsappMessageUrl(floatingWhatsApp.message)}
           className="sh__wa"
           target="_blank"
@@ -65,16 +69,20 @@ export function SiteHeader({ current }: { current?: string }) {
         >
           <WhatsAppIcon />
         </a>
+        ) : null}
 
-        <a
+        {cta ? (
+          <a
           href={PRIMARY_CTA.href}
           className="btn btn--primary sh__cta"
           onClick={() => trackPrimaryCta("header")}
         >
           <span className="btn__label">{PRIMARY_CTA.headerLabel}</span>
         </a>
+        ) : null}
 
-        <button
+        {!minimal ? (
+          <button
           type="button"
           className="sh__toggle"
           aria-expanded={open}
@@ -88,6 +96,7 @@ export function SiteHeader({ current }: { current?: string }) {
             <span />
           </span>
         </button>
+        ) : null}
       </div>
     </header>
   );

@@ -1935,9 +1935,141 @@ main.fn-mc .fn-mc__bonus-text {
   flex: 1 0 auto;
 }
 
-/* היומן המוטמע של cal.com ב-/intro. */
-.fn-cal {
-  width: 100%;
-  min-height: 640px;
-  overflow: auto;
+/* ---------- השארת פרטים ---------- */
+
+.sh--minimal .sh__inner {
+  justify-content: space-between;
+}
+
+.sh--minimal .brand__name {
+  display: inline;
+}
+
+.lead {
+  width: min(100%, 34rem);
+  margin: 28px auto 0;
+}
+
+.lp-hero__form {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+.lp .lp-hero__lead {
+  max-width: 40rem;
+  margin: 18px auto 0;
+  color: var(--deep-green);
+  font-size: clamp(1.12rem, 2vw, 1.3rem);
+  line-height: 1.6;
+  text-align: center;
+  text-align-last: center;
+}
+
+/* שני כרטיסים זה לצד זה */
+.lp-duo {
+  display: grid;
+  gap: 18px;
+  max-width: 860px;
+  margin: 28px auto 0;
+}
+
+@media (min-width: 768px) {
+  .lp-duo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.lp .lp-duo__closing {
+  margin-top: 28px;
+  color: var(--deep-green);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp .lp-steps {
+  max-width: 980px;
+  margin: 40px auto 0;
+}
+
+/* שלוש תחנות במקום ארבע: הקו עובר ממרכז הראשונה למרכז האחרונה. */
+@media (min-width: 1001px) {
+  .lp-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lp-steps::before {
+    inset-inline: 16.66%;
+  }
+}
+
+/* ---------- השאלון (/start) ---------- */
+
+.cf-questions {
+  display: grid;
+  gap: 26px;
+  margin-top: 28px;
+}
+
+.cf-choice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.cf-choice legend,
+.lp .cf-questions .cf__field label {
+  padding: 0;
+  color: var(--deep-green);
+  font-size: 1.02rem;
+  font-weight: 650;
+  text-align: start;
+  text-align-last: start;
+}
+
+.cf-choice__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 10px 4px;
+}
+
+.cf-choice__option {
+  position: relative;
+  cursor: pointer;
+}
+
+.cf-choice__option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cf-choice__option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 18px;
+  border: 1.5px solid color-mix(in srgb, var(--deep-green) 16%, transparent);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.cf-choice__option:hover span {
+  border-color: var(--gold);
+}
+
+.cf-choice__option input:checked + span {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  font-weight: 650;
+}
+
+.cf-choice__option input:focus-visible + span {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }

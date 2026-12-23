@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
 
-// הכפתור הראשי, דביק בתחתית המסך (רק במובייל, לפי ה-CSS): מופיע אחרי שגוללים מההירו ונעלם כשמגיעים להצעה.
+// הכפתור הראשי, דביק בתחתית המסך (רק במובייל, לפי ה-CSS): מופיע אחרי שגוללים מההירו ונעלם כשמגיעים לכפתור הסיום.
 export function StickyCta() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const hero = document.getElementById("top");
-    // נעלם כשמגיעים לסקשן ההצעה, שיש בו כפתור משלו.
-    const final = document.getElementById("price");
+    const final = document.getElementById("final");
     if (!hero || !final) return;
 
     let frame = 0;

@@ -19,14 +19,13 @@ export const PRIVACY_PATH = "/privacy/";
 export const META_PIXEL_ID = "1036658516142468";
 
 // ---------- הכפתור הראשי ----------
-// כל כפתור ראשי באתר (הדר, הירו, כפתור דביק, עמוד התודה של המדריך, עמוד התודה של המחשבון) קורא מכאן.
-// כדי להחליף את היעד או את הטקסט בכל האתר, משנים רק כאן. הקישור הוא עם / בסוף, כי Vercel מוסיף אותו (trailingSlash).
+// כל כפתור ראשי באתר (הדר, כפתור דביק, עמוד התודה של המדריך, עמודי ההצלחות) קורא מכאן.
+// 23.12: הפעולה היחידה היא השארת פרטים, בטופס שבראש העמוד הראשי (#lead). הזום נקבע רק אחרי שיחת טלפון.
 export const PRIMARY_CTA = {
-  label: "לפגישה אסטרטגית בחינם",
+  label: "להשארת פרטים",
   // הטקסט הקצר של הכפתור בתפריט העליון.
-  headerLabel: "קביעת פגישה בחינם",
-  // 17.12: /intro/ מציג את היומן של cal.com מוטמע (בלי טופס לפניו). קביעה מצליחה שולחת Lead לפייסבוק.
-  href: "/intro/",
+  headerLabel: "השארת פרטים",
+  href: "/#lead",
 } as const;
 
 // ---------- עמודי המגנט, המאסטרקלאס ובדיקת ההתאמה ----------
@@ -35,12 +34,15 @@ export const GUIDE_THANKS_PATH = "/guide/thanks/";
 export const MASTERCLASS_PATH = "/masterclass/";
 export const INTRO_PATH = "/intro/";
 export const ARTICLES_PATH = "/articles/";
+// אחרי השארת הפרטים: שאלון קצר, ואז עמוד תודה.
+export const START_PATH = "/start/";
+export const THANKS_PATH = "/thanks/";
 
-// היומן של שיחת ההתאמה. רק טופס /intro מעביר לכאן, אחרי שליחה מוצלחת. שום כפתור באתר לא מקשר לכאן ישירות.
-export const INTRO_CALENDAR_URL = "https://cal.com/lirrey/intro";
+// תרחיש ב-Make של השארת הפרטים והשאלון (source: lead / lead-questions). כותב לטבלת הלידים, ומחבר בין השניים לפי lead_id.
+export const LEAD_WEBHOOK_URL = "https://hook.eu1.make.com/dq1opd8thbvasywfrr8l73rqn7xpf60k";
 
-// כתובת שמקבלת את הטפסים החדשים חוץ מהמאסטרקלאס: המדריך ובדיקת ההתאמה (POST, גוף JSON: src/funnel/community.ts).
-// תרחיש ב-Make. מבדיל בין הטפסים לפי השדה source. אם הכתובת ריקה, הטפסים מציגים שגיאה ולא מדווחים על הצלחה.
+// כתובת שמקבלת את טופס המדריך (POST, גוף JSON: src/funnel/community.ts).
+// תרחיש ב-Make. אם הכתובת ריקה, הטפסים מציגים שגיאה ולא מדווחים על הצלחה.
 export const COMMUNITY_WEBHOOK_URL = "https://hook.eu1.make.com/w7kxgbnq49x55letq9kttyuzrd4bnjrj";
 
 // תרחיש ב-Make של המאסטרקלאס: הרשמות למאסטרקלאס נשלחות רק לכאן (לא ל-COMMUNITY_WEBHOOK_URL). אותו גוף JSON.

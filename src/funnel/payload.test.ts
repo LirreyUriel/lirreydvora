@@ -26,10 +26,10 @@ test("firstInvalid follows field order and skips empty optional fields", () => {
 test("payload carries opt-in, utm and extra fields", () => {
   const now = new Date("2026-12-05T10:00:00Z");
   const base = {
-    source: "intro" as const,
+    source: "lead" as const,
     values: { name: " דנה ", email: "d@x.co", phone: "0521234567" },
     utm: { utm_source: "article", utm_content: "slug" },
-    page: "/intro/",
+    page: "/",
     extra: { business_field: "קליניקה", motivation: "רוצה סדר" },
     now,
   };

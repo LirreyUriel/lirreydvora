@@ -1,8 +1,7 @@
-import { CalInline } from "@/components/funnel/CalInline";
+import { LeadForm } from "@/components/funnel/LeadForm";
 import { introPage } from "@/content/funnel";
 
-// 17.12: היומן מוטמע כאן (cal.com שואל שם, טלפון, מייל ושאלות העסק). קביעה מצליחה = Lead בפייסבוק (ראו CalInline).
-// הטופס הקודם (IntroForm) נשאר בקוד אבל לא מוצג.
+// מגיעים לכאן מהמדריך ומהמיילים. 23.12: היומן ירד, כי הזום נקבע רק אחרי שיחת טלפון.
 export function IntroPage() {
   return (
     <main id="main" className="fn">
@@ -12,11 +11,7 @@ export function IntroPage() {
             {introPage.title}
           </h1>
           <p className="fn-hero__subtitle">{introPage.subtitle}</p>
-        </div>
-      </section>
-      <section className="fn-section" aria-label={introPage.title}>
-        <div className="container">
-          <CalInline />
+          <LeadForm />
         </div>
       </section>
     </main>

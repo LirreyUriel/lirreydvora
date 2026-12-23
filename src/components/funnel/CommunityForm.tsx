@@ -15,7 +15,7 @@ import {
 import { trackFormFailed, trackFormSubmit, type FormSource } from "@/funnel/tracking";
 
 type Props = {
-  source: Exclude<FormSource, "guide-thanks">;
+  source: Exclude<FormSource, "guide-thanks" | "lead-questions">;
   fields: FieldSpec[];
   submitLabel: string;
   // אחרי שליחה מוצלחת: הודעה במקום הטופס, או מעבר לעמוד אחר.
@@ -29,12 +29,14 @@ type Props = {
   // תיבת הקהילה חובה (מדריך, מאסטרקלאס): בלי סימון הטופס לא נשלח, ונפתח חלון עם optinMessage.
   optinRequired?: boolean;
   optinMessage?: string;
+  // בלי תיבת הקהילה בכלל (השארת פרטים). אז גם optin_text נשלח ריק.
+  showOptin?: boolean;
 };
 
 type Status = "idle" | "sending" | "failed" | "sent";
 
 // רכיב הטופס המשותף לכל העמודים, עם תיבת הקהילה היחידה (לא מסומנת מראש; חובה רק עם optinRequired).
-export function CommunityForm({ source, fields, submitLabel, successMessage, redirectTo, extra, onSent, className = "", optinRequired = false, optinMessage = t.optinRequired }: Props) {
+export function CommunityForm({ source, fields, submitLabel, successMessage, redirectTo, extra, onSent, className = "", optinRequired = false, optinMessage = t.optinRequired, showOptin = true }: Props) {
   const id = useId();
   const [values, setValues] = useState<FieldValues>({ ...EMPTY_VALUES });
   const [optin, setOptin] = useState(false);
@@ -81,7 +83,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
       optin,
       utm: utm.current,
       page: location.pathname,
-      extra: { ...fromForm, ...extra?.() },
+      extra: { ...(showOptin ? {} : { optin_text: "" }), ...fromForm, ...extra?.() },
     });
 
     // שדה המלכודת מולא: כנראה בוט. לא שולחים, ומתנהגים כמו אחרי שליחה.
@@ -183,6 +185,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
         })}
       </div>
 
+      {showOptin ? (
       <div className="cf__optin">
         <input
           id={`${id}-optin`}
@@ -199,6 +202,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
         />
         <label htmlFor={`${id}-optin`}>{OPTIN_TEXT}</label>
       </div>
+      ) : null}
       {optinError ? (
         <p className="cf__error cf__optin-error" id={`${id}-optin-error`}>
           {optinMessage}
