@@ -1990,7 +1990,7 @@ main.fn-mc .fn-mc__bonus-text {
   }
 }
 
-/* ---------- עמוד הבית: מה תקבלו, וכפתור בסוף העמוד ---------- */
+/* ---------- עמוד הבית: קרוסלת הכרטיסים, וכפתור בסוף העמוד ---------- */
 
 .lp .lp-cards7 {
   display: flex;
@@ -2045,7 +2045,7 @@ main.fn-mc .fn-mc__bonus-text {
 
 .lp-cards7__copy {
   /* גובה אחיד, כדי שכל הכותרות יישבו על אותו קו */
-  min-height: 146px;
+  min-height: 178px;
   padding: 20px 22px 24px;
   border-top: 1px solid var(--border);
   text-align: start;
@@ -2068,14 +2068,6 @@ main.fn-mc .fn-mc__bonus-text {
   line-height: 1.6;
   text-align: start;
   text-align-last: auto;
-}
-
-.lp .lp-cards7__note {
-  margin: 18px auto 0;
-  color: var(--lp-muted);
-  font-size: 0.88rem;
-  text-align: center;
-  text-align-last: center;
 }
 
 .lp-end-cta {

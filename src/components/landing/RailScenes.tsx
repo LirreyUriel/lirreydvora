@@ -165,7 +165,7 @@ function ScenePay() {
 
 /* 5. אחרי הרכישה: כל מה שהלקוחה צריכה, ברגע שהיא צריכה */
 function SceneWelcome() {
-  const items = ["קישור קבוע לזום", "מה להכין למפגש", "טופס היכרות קצר", "הקבלה, למקרה שתחפשי"];
+  const items = ["קישור קבוע לזום", "מה להכין למפגש", "טופס היכרות קצר", "קבלה"];
   return (
     <div className="rs rs-welcome">
       <In step={0} className="rs-mail">
