@@ -22,7 +22,7 @@ import "@/styles/landing.css";
 import "@/styles/funnel.css";
 
 // 23.12: עמוד עם פעולה אחת, השארת פרטים. הכפתורים (בהירו, בהדר ובסוף העמוד) פותחים את הטופס בחלון (LeadDialog).
-// הסקשנים לפי הרשימה של לירי: פתיחה, מה אני בונה, מי אני, המלצות, מה קורה אחרי שמשאירים פרטים.
+// הסקשנים לפי הרשימה של לירי: פתיחה, מה תקבלו, מי אני, המלצות, מה קורה אחרי שמשאירים פרטים.
 // המדריך, המאסטרקלאס וההצלחות נשארים באוויר בקישור ישיר, בלי קישורים אליהם מכאן.
 export function LandingPage() {
   useScrollAnimations();
@@ -59,7 +59,10 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section className="section" id="about" aria-label="מי אני">
+        <section className="section" id="about" aria-labelledby="lp-about-title">
+          <div className="container">
+            <WordReveal id="lp-about-title" text={landingPersonal.title} />
+          </div>
           <div className="container lp-personal">
             <Reveal className="lp-personal__photo">
               <img
@@ -74,7 +77,6 @@ export function LandingPage() {
               />
             </Reveal>
             <div className="lp-personal__copy">
-              <p className="lp-personal__text lp-personal__greeting">{landingPersonal.greeting}</p>
               {landingPersonal.paragraphs.map((text) => (
                 <p key={text} className="lp-personal__text">
                   {text}

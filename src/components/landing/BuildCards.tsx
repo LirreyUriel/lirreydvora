@@ -29,7 +29,7 @@ function Screen({ children }: { children: ReactNode }) {
   );
 }
 
-// "מה אני בונה לכם": כרטיס לכל תחנה, בגלילה לצדדים כמו ההמלצות. בכל כרטיס המחשה, כותרת ומשפט.
+// "מה תקבלו?": כרטיס לכל תחנה, בגלילה לצדדים כמו ההמלצות. בכל כרטיס המחשה, כותרת ומשפט.
 // בנייד מחליקים עם האצבע; במחשב יש גם חצים.
 export function BuildCards() {
   const listRef = useRef<HTMLUListElement>(null);
