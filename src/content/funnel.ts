@@ -1,4 +1,4 @@
-// הטקסטים של העמודים החדשים (/guide, /guide/thanks, /masterclass, /intro, /start, /thanks), של הדר האתר ושל טופס השארת הפרטים.
+// הטקסטים של העמודים החדשים (/guide, /guide/thanks, /masterclass, /intro, /thanks), של הדר האתר ושל טופס השארת הפרטים.
 // לשון נייטרלית בגוף שני, בלי שמות כלים, "מתעניין" ולא "פונה", ובלי הבטחת זמן תגובה.
 import {
   ARTICLES_PATH,
@@ -8,7 +8,6 @@ import {
   MASTERCLASS_PATH,
   PRIVACY_PATH,
   SITE_URL,
-  START_PATH,
   THANKS_PATH,
 } from "@/config";
 import type { FieldName, FieldSpec } from "@/funnel/payload";
@@ -47,16 +46,16 @@ export const formText = {
     name: "שם",
     email: "מייל",
     phone: "טלפון",
-    business_field: "באיזה תחום העסק שלך?",
-    motivation: "למה דווקא עכשיו זה הזמן המתאים עבורך לייעל את העסק?",
+    business_field: "איזה עסק יש לכם?",
+    main_pain: "מה הכי מפריע לכם היום בעסק?",
   } satisfies Record<FieldName, string>,
   optional: "(לא חובה)",
   errors: {
     name: "צריך למלא שם",
     email: "כתובת המייל לא נראית תקינה",
     phone: "מספר הטלפון לא נראה תקין",
-    business_field: "צריך למלא את תחום העסק",
-    motivation: "כמה מילים יעזרו להבין למה עכשיו",
+    business_field: "צריך לכתוב איזה עסק יש לכם",
+    main_pain: "כמה מילים יעזרו לי להגיע לשיחה מוכנה",
   } satisfies Record<FieldName, string>,
   // כשתיבת הקהילה חובה (טופס המדריך) ולא סומנה.
   // נפתח בחלון כשמנסים לשלוח בלי לסמן את תיבת הקהילה (בטופס המדריך ובטופס המאסטרקלאס).
@@ -71,10 +70,12 @@ export const formText = {
 };
 
 // השדות של כל טופס, לפי הסדר שבו הם מוצגים.
-// השארת פרטים (העמוד הראשי ו-/intro). המייל נשאל בשאלון שאחרי.
+// השארת פרטים (העמוד הראשי ו-/intro). ארבע השאלות של לירי (23.12).
 export const LEAD_FIELDS: FieldSpec[] = [
   { name: "name", required: true },
   { name: "phone", required: true },
+  { name: "business_field", required: true },
+  { name: "main_pain", required: true },
 ];
 
 export const GUIDE_FIELDS: FieldSpec[] = [
@@ -117,45 +118,6 @@ export const introPage = {
   subtitle:
     "מתחילים בשיחת טלפון קצרה. אם יש התאמה נקבע פגישה בזום, ללא עלות, ונעבור יחד על הדרך של המתעניינים בעסק שלכם.",
 };
-
-// ---------- /start ----------
-// השאלון שאחרי השארת הפרטים. התשובות נשלחות כמו שהן כתובות כאן, ומגיעות לטבלת הלידים.
-export const startPage = {
-  title: "קיבלתי! עוד כמה שאלות קצרות",
-  subtitle: "ככה אגיע לשיחה שלנו מוכנה, ונדבר ישר על מה שחשוב אצלכם.",
-  business: { label: "באיזה תחום העסק שלכם?", error: "צריך למלא את תחום העסק" },
-  email: { label: "לאיזה מייל לשלוח את הזימון, אם נקבע פגישה?", error: "כתובת המייל לא נראית תקינה" },
-  choiceError: "צריך לבחור תשובה",
-  submit: "שליחה",
-};
-
-export const START_QUESTIONS = [
-  {
-    name: "monthly_inquiries",
-    label: "כמה פניות חדשות מגיעות אליכם בחודש?",
-    options: ["עד 20", "בין 20 ל-50", "בין 50 ל-100", "יותר מ-100"],
-  },
-  {
-    name: "client_value",
-    label: "כמה משלם לכם לקוח בממוצע?",
-    options: ["עד 1,500 ₪", "בין 1,500 ל-3,000 ₪", "בין 3,000 ל-5,000 ₪", "יותר מ-5,000 ₪"],
-  },
-  {
-    name: "handled_by",
-    label: "מי עונה היום לפניות?",
-    options: ["אני", "מישהו מהצוות", "איש או אשת מכירות", "אין מישהו קבוע"],
-  },
-  {
-    name: "paid_marketing",
-    label: "אתם משלמים היום על פרסום?",
-    options: ["כן, כל חודש", "מדי פעם", "לא"],
-  },
-  {
-    name: "call_time",
-    label: "מתי הכי נוח לדבר בטלפון?",
-    options: ["בבוקר", "בצהריים", "אחר הצהריים", "בערב"],
-  },
-] as const;
 
 // ---------- /thanks ----------
 // בלי הבטחה מתי תתקשר.
@@ -327,14 +289,6 @@ export function funnelMeta(): FunnelMeta[] {
       imageAlt: "לירי דבורה | השארת פרטים",
       type: "website",
       jsonLd: webPage(INTRO_PATH, introTitle, introDescription),
-    },
-    {
-      path: START_PATH,
-      title: "כמה שאלות קצרות | לירי דבורה",
-      description: introDescription,
-      image: "/og-masila.png",
-      type: "website",
-      noindex: true,
     },
     {
       path: THANKS_PATH,

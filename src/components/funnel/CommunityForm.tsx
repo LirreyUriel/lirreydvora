@@ -15,14 +15,14 @@ import {
 import { trackFormFailed, trackFormSubmit, type FormSource } from "@/funnel/tracking";
 
 type Props = {
-  source: Exclude<FormSource, "guide-thanks" | "lead-questions">;
+  source: Exclude<FormSource, "guide-thanks">;
   fields: FieldSpec[];
   submitLabel: string;
   // אחרי שליחה מוצלחת: הודעה במקום הטופס, או מעבר לעמוד אחר.
   successMessage?: string;
   // מחרוזת, או פונקציה שבונה את הכתובת מהפרטים שנשלחו (למשל מילוי מראש של השם והמייל ביומן).
   redirectTo?: string | ((payload: CommunityPayload) => string);
-  // שדות נוספים ל-payload לפי העמוד (business_field ו-motivation נלקחים מהטופס עצמו).
+  // שדות נוספים ל-payload לפי העמוד (business_field ו-main_pain נלקחים מהטופס עצמו).
   extra?: () => Record<string, unknown>;
   onSent?: (payload: CommunityPayload) => void;
   className?: string;
@@ -75,7 +75,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
 
     const fromForm: Record<string, unknown> = {};
     for (const { name } of fields) {
-      if (name === "business_field" || name === "motivation") fromForm[name] = values[name].trim();
+      if (name === "business_field" || name === "main_pain") fromForm[name] = values[name].trim();
     }
     const payload = buildCommunityPayload({
       source,
@@ -108,7 +108,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
   };
 
   // שדות קצרים מסודרים בזוגות. textarea תמיד ברוחב מלא, וכשמספר השדות הקצרים אי-זוגי, האחרון מקבל שורה משלו.
-  const short = fields.filter((field) => field.name !== "motivation");
+  const short = fields.filter((field) => field.name !== "main_pain");
   const lastAlone = short.length % 2 === 1 ? short.at(-1)?.name : undefined;
 
   if (status === "sent" && successMessage) {
@@ -158,12 +158,12 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
             value: values[name],
           };
           return (
-            <div className={`cf__field${name === "motivation" || name === lastAlone ? " cf__field--wide" : ""}`} key={name}>
+            <div className={`cf__field${name === "main_pain" || name === lastAlone ? " cf__field--wide" : ""}`} key={name}>
               <label htmlFor={inputId}>
                 {t.labels[name]}
                 {required ? null : <span className="cf__optional"> {t.optional}</span>}
               </label>
-              {name === "motivation" ? (
+              {name === "main_pain" ? (
                 <textarea {...common} rows={4} onChange={(event) => update(name, event.target.value)} />
               ) : (
                 <input

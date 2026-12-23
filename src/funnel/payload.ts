@@ -7,10 +7,10 @@ import type { FormSource } from "./tracking.ts";
 export const OPTIN_TEXT = "אני רוצה להצטרף לקהילת יעילות עסקית ולקבל תוכן חינמי והטבות מלירי";
 export const OPTIN_VERSION = "v1";
 
-export type FieldName = "name" | "email" | "phone" | "business_field" | "motivation";
+export type FieldName = "name" | "email" | "phone" | "business_field" | "main_pain";
 export type FieldValues = Record<FieldName, string>;
 
-export const EMPTY_VALUES: FieldValues = { name: "", email: "", phone: "", business_field: "", motivation: "" };
+export const EMPTY_VALUES: FieldValues = { name: "", email: "", phone: "", business_field: "", main_pain: "" };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

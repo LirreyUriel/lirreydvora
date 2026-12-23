@@ -37,11 +37,9 @@ export const GUIDE_THANKS_PATH = "/guide/thanks/";
 export const MASTERCLASS_PATH = "/masterclass/";
 export const INTRO_PATH = "/intro/";
 export const ARTICLES_PATH = "/articles/";
-// אחרי השארת הפרטים: שאלון קצר, ואז עמוד תודה.
-export const START_PATH = "/start/";
 export const THANKS_PATH = "/thanks/";
 
-// תרחיש ב-Make של השארת הפרטים והשאלון (source: lead / lead-questions). כותב לטבלת הלידים, ומחבר בין השניים לפי lead_id.
+// תרחיש ב-Make של השארת הפרטים (source: lead). כותב לטבלת הלידים ושולח מייל ללירי.
 export const LEAD_WEBHOOK_URL = "https://hook.eu1.make.com/dq1opd8thbvasywfrr8l73rqn7xpf60k";
 
 // כתובת שמקבלת את טופס המדריך (POST, גוף JSON: src/funnel/community.ts).

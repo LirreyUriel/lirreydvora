@@ -2,12 +2,11 @@ import { useEffect } from "react";
 import { newSubmissionId } from "@/calculator/session";
 import { CommunityForm, FormPrivacy } from "@/components/funnel/CommunityForm";
 import { FormDialog, useFormDialog } from "@/components/funnel/FormDialog";
-import { LEAD_HASH, START_PATH } from "@/config";
+import { LEAD_HASH, THANKS_PATH } from "@/config";
 import { LEAD_FIELDS, leadForm } from "@/content/funnel";
-import { saveSiteLead } from "@/funnel/community";
 
-// השארת פרטים (שם וטלפון). הליד נשלח כבר כאן, ואז עוברים לשאלון ב-/start.
-// lead_id מחבר בין השליחה הזו לתשובות השאלון.
+// השאלון הקצר: שם, טלפון, איזה עסק ומה הכי מפריע. משם לעמוד התודה.
+// lead_id נשמר גם בטבלת הלידים וגם בגיבוי, כדי לזהות אותה פנייה בשניהם.
 function LeadFields() {
   return (
     <CommunityForm
@@ -15,9 +14,8 @@ function LeadFields() {
       fields={LEAD_FIELDS}
       submitLabel={leadForm.submit}
       showOptin={false}
-      redirectTo={START_PATH}
+      redirectTo={THANKS_PATH}
       extra={() => ({ lead_id: newSubmissionId() })}
-      onSent={(payload) => saveSiteLead({ lead_id: String(payload.lead_id), name: payload.name, phone: payload.phone })}
     />
   );
 }

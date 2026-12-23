@@ -5,7 +5,7 @@
 // לייצוא לקובץ CSV: npm run forms:export
 
 const LIST_KEY = "forms:backup";
-const SOURCES = new Set(["guide", "guide-thanks", "masterclass", "intro", "lead", "lead-questions"]);
+const SOURCES = new Set(["guide", "guide-thanks", "masterclass", "intro", "lead"]);
 const MAX_BYTES = 16_000;
 
 const REDIS_URL = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;

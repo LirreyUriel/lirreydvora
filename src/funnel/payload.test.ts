@@ -30,7 +30,7 @@ test("payload carries opt-in, utm and extra fields", () => {
     values: { name: " דנה ", email: "d@x.co", phone: "0521234567" },
     utm: { utm_source: "article", utm_content: "slug" },
     page: "/",
-    extra: { business_field: "קליניקה", motivation: "רוצה סדר" },
+    extra: { business_field: "קליניקה", main_pain: "רוצה סדר" },
     now,
   };
   const opted = buildCommunityPayload({ ...base, optin: true });

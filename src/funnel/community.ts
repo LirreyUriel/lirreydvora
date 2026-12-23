@@ -1,4 +1,4 @@
-// הטפסים (מדריך, מאסטרקלאס, השארת פרטים בעמוד הראשי וב-/intro, והשאלון שאחריה): ולידציה, גוף הבקשה ושליחה.
+// הטפסים (מדריך, מאסטרקלאס, השארת פרטים בעמוד הראשי וב-/intro): ולידציה, גוף הבקשה ושליחה.
 // כולם באותו מבנה, ונבדלים ב-source ובשדות הנוספים. הכתובת לכל source ב-webhookFor.
 import { COMMUNITY_WEBHOOK_URL, LEAD_WEBHOOK_URL, MASTERCLASS_WEBHOOK_URL } from "@/config";
 import type { CommunityPayload } from "@/funnel/payload";
@@ -14,7 +14,7 @@ export class NotConfiguredError extends Error {
 // הערה ל-backend: גוף JSON מדפדפן דורש שהשרת יענה לבדיקת CORS (OPTIONS). ה-webhooks של Airtable לא עונים לה.
 function webhookFor(source: FormSource) {
   if (source === "masterclass") return MASTERCLASS_WEBHOOK_URL;
-  if (source === "lead" || source === "lead-questions") return LEAD_WEBHOOK_URL;
+  if (source === "lead") return LEAD_WEBHOOK_URL;
   return COMMUNITY_WEBHOOK_URL;
 }
 
@@ -79,16 +79,4 @@ export function saveGuideLead(lead: GuideLead) {
 
 export function loadGuideLead() {
   return readJson<GuideLead>(GUIDE_LEAD_KEY);
-}
-
-// מי שהשאיר פרטים בעמוד הראשי: נשמר ללשונית, כדי שהשאלון ב-/start יישלח עם אותו lead_id.
-const SITE_LEAD_KEY = "lirrey-site-lead";
-export type SiteLead = { lead_id: string; name: string; phone: string };
-
-export function saveSiteLead(lead: SiteLead) {
-  writeJson(SITE_LEAD_KEY, lead);
-}
-
-export function loadSiteLead() {
-  return readJson<SiteLead>(SITE_LEAD_KEY);
 }
