@@ -7,10 +7,8 @@ import { pixelEvent, startPixel } from "@/metaPixel";
 export type PrimaryCtaSource =
   | "header"
   | "header_menu"
-  | "landing_proof"
+  | "landing_hero"
   | "landing_price"
-  | "landing_final"
-  | "landing_sticky"
   | "guide_thanks"
   | "calculator_thanks";
 

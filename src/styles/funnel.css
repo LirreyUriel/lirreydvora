@@ -1950,39 +1950,12 @@ main.fn-mc .fn-mc__bonus-text {
   margin: 28px auto 0;
 }
 
-.lp-hero__form {
-  scroll-margin-top: calc(var(--header-h) + 16px);
-}
-
 .lp .lp-hero__lead {
   max-width: 40rem;
   margin: 18px auto 0;
   color: var(--deep-green);
   font-size: clamp(1.12rem, 2vw, 1.3rem);
   line-height: 1.6;
-  text-align: center;
-  text-align-last: center;
-}
-
-/* שני כרטיסים זה לצד זה */
-.lp-duo {
-  display: grid;
-  gap: 18px;
-  max-width: 860px;
-  margin: 28px auto 0;
-}
-
-@media (min-width: 768px) {
-  .lp-duo {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.lp .lp-duo__closing {
-  margin-top: 28px;
-  color: var(--deep-green);
-  font-size: 1.15rem;
-  font-weight: 700;
   text-align: center;
   text-align-last: center;
 }

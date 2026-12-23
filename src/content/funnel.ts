@@ -107,6 +107,7 @@ export const GUIDE_BENEFITS = [
 export const leadForm = {
   title: "רוצים שנבדוק את זה אצלכם?",
   submit: "אשמח שנדבר",
+  close: "סגירה",
 };
 
 // ---------- /intro ----------
