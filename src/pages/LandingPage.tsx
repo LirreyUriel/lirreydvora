@@ -41,7 +41,7 @@ export function LandingPage() {
               <Rich text={landingHero.subtitle} />
             </p>
             <div className="lp-hero__actions">
-              <PrimaryCta source="landing_hero" />
+              <PrimaryCta source="landing_hero" label={landingHero.cta} />
             </div>
           </div>
         </section>

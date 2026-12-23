@@ -8,10 +8,12 @@ type Props = {
   className?: string;
   // תוספת לכתובת, למשל "?qualified=1" מעמוד התודה של המדריך.
   query?: string;
+  // טקסט אחר לכפתור מסוים. ברירת המחדל היא PRIMARY_CTA.label.
+  label?: string;
 };
 
-// הכפתור הראשי של האתר. הטקסט והיעד מגיעים רק מ-PRIMARY_CTA (src/config.ts).
-export function PrimaryCta({ source, variant = "primary", className = "", query = "" }: Props) {
+// הכפתור הראשי של האתר. היעד מגיע רק מ-PRIMARY_CTA (src/config.ts), וגם הטקסט, אלא אם נשלח label.
+export function PrimaryCta({ source, variant = "primary", className = "", query = "", label = PRIMARY_CTA.label }: Props) {
   const { ripples, onPointerDown, removeRipple } = useButtonRipple();
 
   return (
@@ -22,7 +24,7 @@ export function PrimaryCta({ source, variant = "primary", className = "", query 
       onClick={() => trackPrimaryCta(source)}
     >
       <ButtonRipples ripples={ripples} onDone={removeRipple} />
-      <span className="btn__label">{PRIMARY_CTA.label}</span>
+      <span className="btn__label">{label}</span>
       <span className="btn__arrow" aria-hidden="true">
         ←
       </span>
