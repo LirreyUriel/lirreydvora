@@ -1991,3 +1991,84 @@ main.fn-mc .fn-mc__bonus-text {
     inset-inline: 16.66%;
   }
 }
+
+/* ---------- עמוד הבית: מה אני בונה לכם, וכפתור בסוף העמוד ---------- */
+
+.lp .lp-build3 {
+  display: grid;
+  gap: 22px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lp-build3__card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: 0 10px 30px rgba(23, 37, 34, 0.06);
+}
+
+.lp-build3__screen {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  padding: 24px 20px;
+  background: var(--cream);
+}
+
+.lp-build3__screen .rs {
+  font-size: 0.84rem;
+}
+
+.lp-build3__copy {
+  padding: 20px 22px 24px;
+  border-top: 1px solid var(--border);
+  text-align: start;
+}
+
+.lp .lp-build3__copy h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  text-align: start;
+  text-align-last: auto;
+}
+
+.lp .lp-build3__screen .rs :is(.rs-bubble, .rs-status, .rs-badge, .rs-timeline__title, .rs-card__title) {
+  text-align: start;
+  text-align-last: auto;
+}
+
+.lp .lp-build3__copy p {
+  margin: 6px 0 0;
+  line-height: 1.6;
+  text-align: start;
+  text-align-last: auto;
+}
+
+.lp .lp-build3__note {
+  margin: 18px auto 0;
+  color: var(--lp-muted);
+  font-size: 0.88rem;
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp-end-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+@media (min-width: 900px) {
+  .lp .lp-build3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lp-build3__copy {
+    min-height: 130px;
+  }
+}

@@ -9,6 +9,7 @@ export type PrimaryCtaSource =
   | "header_menu"
   | "landing_hero"
   | "landing_price"
+  | "landing_end"
   | "guide_thanks"
   | "calculator_thanks";
 

@@ -3,12 +3,14 @@ import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
 import { LeadDialog } from "@/components/funnel/LeadForm";
 import { Rich } from "@/components/landing/Rich";
+import { BuildCards } from "@/components/landing/BuildCards";
 import { OfferSection } from "@/components/landing/OfferSection";
 import { ProofWall } from "@/components/landing/ProofWall";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
 import {
+  landingBuild,
   landingHero,
   landingPersonal,
   landingProof,
@@ -19,8 +21,8 @@ import { useScrollAnimations } from "@/components/landing/useScrollAnimations";
 import "@/styles/landing.css";
 import "@/styles/funnel.css";
 
-// 23.12: עמוד עם פעולה אחת, השארת פרטים. הכפתורים (בהירו ובהדר) פותחים את הטופס בחלון (LeadDialog).
-// הסקשנים לפי הרשימה של לירי: פתיחה, מי אני, המלצות, מה קורה אחרי שמשאירים פרטים.
+// 23.12: עמוד עם פעולה אחת, השארת פרטים. הכפתורים (בהירו, בהדר ובסוף העמוד) פותחים את הטופס בחלון (LeadDialog).
+// הסקשנים לפי הרשימה של לירי: פתיחה, מה אני בונה, מי אני, המלצות, מה קורה אחרי שמשאירים פרטים.
 // המדריך, המאסטרקלאס וההצלחות נשארים באוויר בקישור ישיר, בלי קישורים אליהם מכאן.
 export function LandingPage() {
   useScrollAnimations();
@@ -47,6 +49,13 @@ export function LandingPage() {
             <div className="lp-hero__actions">
               <PrimaryCta source="landing_hero" />
             </div>
+          </div>
+        </section>
+
+        <section className="section" id="build" aria-labelledby="lp-build-title">
+          <div className="container">
+            <WordReveal id="lp-build-title" text={landingBuild.title} />
+            <BuildCards />
           </div>
         </section>
 
@@ -107,6 +116,9 @@ export function LandingPage() {
                 </li>
               ))}
             </ol>
+            <div className="lp-end-cta">
+              <PrimaryCta source="landing_end" />
+            </div>
           </div>
         </section>
       </main>
