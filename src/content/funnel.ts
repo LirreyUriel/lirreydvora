@@ -46,15 +46,15 @@ export const formText = {
     name: "שם",
     email: "מייל",
     phone: "טלפון",
-    business_field: "איזה עסק יש לכם?",
-    main_pain: "מה הכי מפריע לכם היום בעסק?",
+    business_field: "שני משפטים על העסק שלך",
+    main_pain: "מה הכי מפריע לך היום בעסק?",
   } satisfies Record<FieldName, string>,
   optional: "(לא חובה)",
   errors: {
     name: "צריך למלא שם",
     email: "כתובת המייל לא נראית תקינה",
     phone: "מספר הטלפון לא נראה תקין",
-    business_field: "צריך לכתוב איזה עסק יש לכם",
+    business_field: "צריך לכתוב כמה מילים על העסק",
     main_pain: "כמה מילים יעזרו לי להגיע לשיחה מוכנה",
   } satisfies Record<FieldName, string>,
   // כשתיבת הקהילה חובה (טופס המדריך) ולא סומנה.
@@ -106,7 +106,7 @@ export const GUIDE_BENEFITS = [
 
 // ---------- השארת פרטים ----------
 export const leadForm = {
-  title: "רוצים שנבדוק את זה אצלכם?",
+  title: "לבדיקת התאמה",
   submit: "אשמח שנדבר",
   close: "סגירה",
 };
