@@ -33,6 +33,9 @@ type Props = {
   showOptin?: boolean;
 };
 
+// שדות שנכתבים במשפטים: תיבת טקסט ברוחב מלא. המספר הוא גובה התיבה בשורות.
+const LONG_FIELDS: Partial<Record<FieldName, number>> = { business_field: 2, main_pain: 4 };
+
 type Status = "idle" | "sending" | "failed" | "sent";
 
 // רכיב הטופס המשותף לכל העמודים, עם תיבת הקהילה היחידה (לא מסומנת מראש; חובה רק עם optinRequired).
@@ -108,7 +111,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
   };
 
   // שדות קצרים מסודרים בזוגות. textarea תמיד ברוחב מלא, וכשמספר השדות הקצרים אי-זוגי, האחרון מקבל שורה משלו.
-  const short = fields.filter((field) => field.name !== "main_pain");
+  const short = fields.filter((field) => !LONG_FIELDS[field.name]);
   const lastAlone = short.length % 2 === 1 ? short.at(-1)?.name : undefined;
 
   if (status === "sent" && successMessage) {
@@ -158,20 +161,20 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
             value: values[name],
           };
           return (
-            <div className={`cf__field${name === "main_pain" || name === lastAlone ? " cf__field--wide" : ""}`} key={name}>
+            <div className={`cf__field${LONG_FIELDS[name] || name === lastAlone ? " cf__field--wide" : ""}`} key={name}>
               <label htmlFor={inputId}>
                 {t.labels[name]}
                 {required ? null : <span className="cf__optional"> {t.optional}</span>}
               </label>
-              {name === "main_pain" ? (
-                <textarea {...common} rows={4} onChange={(event) => update(name, event.target.value)} />
+              {LONG_FIELDS[name] ? (
+                <textarea {...common} rows={LONG_FIELDS[name]} onChange={(event) => update(name, event.target.value)} />
               ) : (
                 <input
                   {...common}
                   type={name === "email" ? "email" : name === "phone" ? "tel" : "text"}
                   inputMode={name === "email" ? "email" : name === "phone" ? "tel" : undefined}
                   dir={name === "email" || name === "phone" ? "ltr" : undefined}
-                  autoComplete={name === "name" ? "name" : name === "email" ? "email" : name === "phone" ? "tel" : "organization-title"}
+                  autoComplete={name === "name" ? "name" : name === "email" ? "email" : "tel"}
                   onChange={(event) => update(name, event.target.value)}
                 />
               )}

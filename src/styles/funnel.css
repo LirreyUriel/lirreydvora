@@ -2127,9 +2127,4 @@ main.fn-mc .fn-mc__bonus-text {
     outline: 2px solid var(--gold);
     outline-offset: 2px;
   }
-
-  .lp-cards7__nav button:disabled {
-    opacity: 0.35;
-    cursor: default;
-  }
 }

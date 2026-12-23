@@ -5,7 +5,7 @@ import { FormDialog, useFormDialog } from "@/components/funnel/FormDialog";
 import { LEAD_HASH, THANKS_PATH } from "@/config";
 import { LEAD_FIELDS, leadForm } from "@/content/funnel";
 
-// השאלון הקצר: שם, טלפון, איזה עסק ומה הכי מפריע. משם לעמוד התודה.
+// השאלון הקצר: שם, טלפון, שני משפטים על העסק ומה הכי מפריע. משם לעמוד התודה.
 // lead_id נשמר גם בטבלת הלידים וגם בגיבוי, כדי לזהות אותה פנייה בשניהם.
 function LeadFields() {
   return (
