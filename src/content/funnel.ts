@@ -13,7 +13,7 @@ import {
 import type { FieldName, FieldSpec } from "@/funnel/payload";
 import type { RouteMeta } from "@/routes";
 
-export const SIGNATURE = "לירי דבורה | אוטומציות עסקיות בשיטת המסילה";
+export const SIGNATURE = "לירי דבורה | אוטומציות ו-AI לעסקים";
 
 // ---------- הדר ופוטר ----------
 // התפריט: איך עובדים איתי (עוגן לסקשן השלבים בעמוד הראשי), הצלחות (דף המאמרים, ARTICLES_PATH), המדריך החינמי ומאסטרקלאס. /intro לא בתפריט.
@@ -259,7 +259,7 @@ export function funnelMeta(): FunnelMeta[] {
       path: GUIDE_PATH,
       title: guideTitle,
       description: guideDescription,
-      image: "/og-masila.png",
+      image: "/og-lirrey.png",
       imageAlt: `לירי דבורה | ${GUIDE_SUBTITLE}`,
       type: "website",
       jsonLd: webPage(GUIDE_PATH, guideTitle, guideDescription),
@@ -268,7 +268,7 @@ export function funnelMeta(): FunnelMeta[] {
       path: GUIDE_THANKS_PATH,
       title: "המדריך בדרך | לירי דבורה",
       description: guideDescription,
-      image: "/og-masila.png",
+      image: "/og-lirrey.png",
       type: "website",
       noindex: true,
     },
@@ -276,7 +276,7 @@ export function funnelMeta(): FunnelMeta[] {
       path: MASTERCLASS_PATH,
       title: masterclassTitle,
       description: masterclassDescription,
-      image: "/og-masila.png",
+      image: "/og-lirrey.png",
       imageAlt: "לירי דבורה | מאסטרקלאס בשיטת המסילה",
       type: "website",
       jsonLd: webPage(MASTERCLASS_PATH, masterclassTitle, masterclassDescription),
@@ -285,7 +285,7 @@ export function funnelMeta(): FunnelMeta[] {
       path: INTRO_PATH,
       title: introTitle,
       description: introDescription,
-      image: "/og-masila.png",
+      image: "/og-lirrey.png",
       imageAlt: "לירי דבורה | השארת פרטים",
       type: "website",
       jsonLd: webPage(INTRO_PATH, introTitle, introDescription),
@@ -294,7 +294,7 @@ export function funnelMeta(): FunnelMeta[] {
       path: THANKS_PATH,
       title: "תודה | לירי דבורה",
       description: introDescription,
-      image: "/og-masila.png",
+      image: "/og-lirrey.png",
       type: "website",
       noindex: true,
     },
