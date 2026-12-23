@@ -1935,9 +1935,201 @@ main.fn-mc .fn-mc__bonus-text {
   flex: 1 0 auto;
 }
 
-/* היומן המוטמע של cal.com ב-/intro. */
-.fn-cal {
-  width: 100%;
-  min-height: 640px;
-  overflow: auto;
+/* ---------- השארת פרטים ---------- */
+
+.sh--minimal .sh__inner {
+  justify-content: space-between;
+}
+
+.sh--minimal .brand__name {
+  display: inline;
+}
+
+.lead {
+  width: min(100%, 34rem);
+  margin: 28px auto 0;
+}
+
+.lp .lp-hero__lead {
+  max-width: 40rem;
+  margin: 18px auto 0;
+  color: var(--deep-green);
+  font-size: clamp(1.4rem, 2.7vw, 1.95rem);
+  line-height: 1.4;
+  text-align: center;
+  text-align-last: center;
+  text-wrap: balance;
+}
+
+.lp-hero__row {
+  display: block;
+}
+
+.lp .lp-personal .lp-personal__copy .lp-personal__text + .lp-personal__text {
+  margin-top: 0.5em;
+}
+
+/* רווח בין הכותרת לתמונה ולטקסט */
+.lp #about .lp-personal {
+  margin-top: 36px;
+}
+
+.lp .lp-steps {
+  max-width: 980px;
+  margin: 40px auto 0;
+}
+
+/* שלוש תחנות במקום ארבע: הקו עובר ממרכז הראשונה למרכז האחרונה. */
+@media (min-width: 1001px) {
+  .lp-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lp-steps::before {
+    inset-inline: 16.66%;
+  }
+}
+
+/* ---------- עמוד הבית: מה תקבלו, וכפתור בסוף העמוד ---------- */
+
+.lp .lp-cards7 {
+  display: flex;
+  gap: 18px;
+  margin: 28px calc(var(--page-gutter) * -1) 0;
+  padding: 12px var(--page-gutter) 30px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.lp-cards7::-webkit-scrollbar {
+  display: none;
+}
+
+.lp-cards7:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.lp .lp-cards7__card {
+  display: flex;
+  flex: 0 0 min(80vw, 340px);
+  margin: 0;
+  scroll-snap-align: center;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: 0 10px 30px rgba(23, 37, 34, 0.06);
+}
+
+.lp-cards7__screen {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  padding: 24px 20px;
+  background: var(--cream);
+}
+
+.lp-cards7__screen .rs {
+  font-size: 0.84rem;
+}
+
+.lp-cards7__screen .rs-table__name {
+  white-space: nowrap;
+}
+
+.lp-cards7__copy {
+  /* גובה אחיד, כדי שכל הכותרות יישבו על אותו קו */
+  min-height: 146px;
+  padding: 20px 22px 24px;
+  border-top: 1px solid var(--border);
+  text-align: start;
+}
+
+.lp .lp-cards7__copy h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  text-align: start;
+  text-align-last: auto;
+}
+
+.lp .lp-cards7__screen .rs :is(.rs-bubble, .rs-status, .rs-badge, .rs-timeline__title, .rs-card__title) {
+  text-align: start;
+  text-align-last: auto;
+}
+
+.lp .lp-cards7__copy p {
+  margin: 6px 0 0;
+  line-height: 1.6;
+  text-align: start;
+  text-align-last: auto;
+}
+
+.lp .lp-cards7__note {
+  margin: 18px auto 0;
+  color: var(--lp-muted);
+  font-size: 0.88rem;
+  text-align: center;
+  text-align-last: center;
+}
+
+.lp-end-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* החצים מוצגים רק במחשב. בנייד מחליקים, והכרטיס הבא מציץ מהצד. */
+.lp-cards7__nav {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  /* הכרטיסים נמוגים בקצוות במקום להיחתך */
+  .lp .lp-cards7 {
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--page-gutter), #000 calc(100% - var(--page-gutter)), transparent);
+    mask-image: linear-gradient(to left, transparent, #000 var(--page-gutter), #000 calc(100% - var(--page-gutter)), transparent);
+  }
+
+  .lp .lp-cards7__card {
+    scroll-snap-align: start;
+  }
+
+  .lp-cards7__nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .lp-cards7__nav button {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--card);
+    color: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .lp-cards7__nav button:hover:not(:disabled) {
+    border-color: var(--gold);
+  }
+
+  .lp-cards7__nav button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .lp-cards7__nav button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
 }

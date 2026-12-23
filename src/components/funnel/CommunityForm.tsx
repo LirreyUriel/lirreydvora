@@ -22,19 +22,21 @@ type Props = {
   successMessage?: string;
   // מחרוזת, או פונקציה שבונה את הכתובת מהפרטים שנשלחו (למשל מילוי מראש של השם והמייל ביומן).
   redirectTo?: string | ((payload: CommunityPayload) => string);
-  // שדות נוספים ל-payload לפי העמוד (business_field ו-motivation נלקחים מהטופס עצמו).
+  // שדות נוספים ל-payload לפי העמוד (business_field ו-main_pain נלקחים מהטופס עצמו).
   extra?: () => Record<string, unknown>;
   onSent?: (payload: CommunityPayload) => void;
   className?: string;
   // תיבת הקהילה חובה (מדריך, מאסטרקלאס): בלי סימון הטופס לא נשלח, ונפתח חלון עם optinMessage.
   optinRequired?: boolean;
   optinMessage?: string;
+  // בלי תיבת הקהילה בכלל (השארת פרטים). אז גם optin_text נשלח ריק.
+  showOptin?: boolean;
 };
 
 type Status = "idle" | "sending" | "failed" | "sent";
 
 // רכיב הטופס המשותף לכל העמודים, עם תיבת הקהילה היחידה (לא מסומנת מראש; חובה רק עם optinRequired).
-export function CommunityForm({ source, fields, submitLabel, successMessage, redirectTo, extra, onSent, className = "", optinRequired = false, optinMessage = t.optinRequired }: Props) {
+export function CommunityForm({ source, fields, submitLabel, successMessage, redirectTo, extra, onSent, className = "", optinRequired = false, optinMessage = t.optinRequired, showOptin = true }: Props) {
   const id = useId();
   const [values, setValues] = useState<FieldValues>({ ...EMPTY_VALUES });
   const [optin, setOptin] = useState(false);
@@ -73,7 +75,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
 
     const fromForm: Record<string, unknown> = {};
     for (const { name } of fields) {
-      if (name === "business_field" || name === "motivation") fromForm[name] = values[name].trim();
+      if (name === "business_field" || name === "main_pain") fromForm[name] = values[name].trim();
     }
     const payload = buildCommunityPayload({
       source,
@@ -81,7 +83,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
       optin,
       utm: utm.current,
       page: location.pathname,
-      extra: { ...fromForm, ...extra?.() },
+      extra: { ...(showOptin ? {} : { optin_text: "" }), ...fromForm, ...extra?.() },
     });
 
     // שדה המלכודת מולא: כנראה בוט. לא שולחים, ומתנהגים כמו אחרי שליחה.
@@ -106,7 +108,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
   };
 
   // שדות קצרים מסודרים בזוגות. textarea תמיד ברוחב מלא, וכשמספר השדות הקצרים אי-זוגי, האחרון מקבל שורה משלו.
-  const short = fields.filter((field) => field.name !== "motivation");
+  const short = fields.filter((field) => field.name !== "main_pain");
   const lastAlone = short.length % 2 === 1 ? short.at(-1)?.name : undefined;
 
   if (status === "sent" && successMessage) {
@@ -156,12 +158,12 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
             value: values[name],
           };
           return (
-            <div className={`cf__field${name === "motivation" || name === lastAlone ? " cf__field--wide" : ""}`} key={name}>
+            <div className={`cf__field${name === "main_pain" || name === lastAlone ? " cf__field--wide" : ""}`} key={name}>
               <label htmlFor={inputId}>
                 {t.labels[name]}
                 {required ? null : <span className="cf__optional"> {t.optional}</span>}
               </label>
-              {name === "motivation" ? (
+              {name === "main_pain" ? (
                 <textarea {...common} rows={4} onChange={(event) => update(name, event.target.value)} />
               ) : (
                 <input
@@ -183,6 +185,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
         })}
       </div>
 
+      {showOptin ? (
       <div className="cf__optin">
         <input
           id={`${id}-optin`}
@@ -199,6 +202,7 @@ export function CommunityForm({ source, fields, submitLabel, successMessage, red
         />
         <label htmlFor={`${id}-optin`}>{OPTIN_TEXT}</label>
       </div>
+      ) : null}
       {optinError ? (
         <p className="cf__error cf__optin-error" id={`${id}-optin-error`}>
           {optinMessage}

@@ -1,7 +1,8 @@
-// הטפסים החדשים (מדריך, מאסטרקלאס, בדיקת התאמה בעמוד הראשי וב-/intro): ולידציה, גוף הבקשה ושליחה.
-// כולם שולחים לאותה כתובת (COMMUNITY_WEBHOOK_URL) באותו מבנה, ונבדלים ב-source ובשדות הנוספים.
-import { COMMUNITY_WEBHOOK_URL, MASTERCLASS_WEBHOOK_URL } from "@/config";
-import type { CommunityPayload, InquiriesBucket, ValueBucket } from "@/funnel/payload";
+// הטפסים (מדריך, מאסטרקלאס, השארת פרטים בעמוד הראשי וב-/intro): ולידציה, גוף הבקשה ושליחה.
+// כולם באותו מבנה, ונבדלים ב-source ובשדות הנוספים. הכתובת לכל source ב-webhookFor.
+import { COMMUNITY_WEBHOOK_URL, LEAD_WEBHOOK_URL, MASTERCLASS_WEBHOOK_URL } from "@/config";
+import type { CommunityPayload } from "@/funnel/payload";
+import type { FormSource } from "@/funnel/tracking";
 
 export class NotConfiguredError extends Error {
   constructor() {
@@ -11,10 +12,15 @@ export class NotConfiguredError extends Error {
 
 // POST JSON. בלי כתובת לא מזייפים הצלחה: זורקים שגיאה, והטופס מציג הודעת שגיאה כללית.
 // הערה ל-backend: גוף JSON מדפדפן דורש שהשרת יענה לבדיקת CORS (OPTIONS). ה-webhooks של Airtable לא עונים לה.
-// הרשמה למאסטרקלאס הולכת רק לתרחיש של המאסטרקלאס. כל שאר הטפסים (המדריך ובדיקת ההתאמה) ל-COMMUNITY_WEBHOOK_URL.
+function webhookFor(source: FormSource) {
+  if (source === "masterclass") return MASTERCLASS_WEBHOOK_URL;
+  if (source === "lead") return LEAD_WEBHOOK_URL;
+  return COMMUNITY_WEBHOOK_URL;
+}
+
 export async function sendCommunity(payload: CommunityPayload) {
   backupForm(payload);
-  const url = payload.source === "masterclass" ? MASTERCLASS_WEBHOOK_URL : COMMUNITY_WEBHOOK_URL;
+  const url = webhookFor(payload.source);
   if (!url) {
     console.warn(`[community] No webhook URL. The "${payload.source}" form was not sent.`);
     throw new NotConfiguredError();
@@ -62,26 +68,6 @@ function writeJson(key: string, value: unknown) {
     // מצב פרטי יכול לחסום אחסון. הטופס עצמו כבר נשלח.
   }
 }
-
-export function saveBuckets(inquiries: InquiriesBucket, value: ValueBucket) {
-  try {
-    sessionStorage.setItem("inquiries_bucket", inquiries);
-    sessionStorage.setItem("value_bucket", value);
-  } catch {
-    // בלי אחסון, ב-/intro פשוט לא יצורפו התשובות.
-  }
-}
-
-export function loadBuckets(): { inquiries_bucket: string; value_bucket: string } | null {
-  try {
-    const inquiries = sessionStorage.getItem("inquiries_bucket");
-    const value = sessionStorage.getItem("value_bucket");
-    return inquiries && value ? { inquiries_bucket: inquiries, value_bucket: value } : null;
-  } catch {
-    return null;
-  }
-}
-
 
 // מי שהשאיר פרטים בעמוד המדריך: נשמר ללשונית, כדי שתשובות הסינון בעמוד התודה יישלחו עם אותם פרטים.
 const GUIDE_LEAD_KEY = "lirrey-guide-lead";

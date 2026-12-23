@@ -3,7 +3,7 @@ import { guideThanks as t } from "@/content/funnel";
 import { PrimaryCta } from "@/components/site/PrimaryCta";
 import { track } from "@/analytics";
 
-// עמוד התודה של המדריך (noindex): פס דק שהמדריך נשלח (עם הורדה), ואז הזמנה לשיחת ההתאמה (30 דקות בזום, בחינם) עם הכפתור הראשי.
+// עמוד התודה של המדריך (noindex): פס דק שהמדריך נשלח (עם הורדה), ואז הזמנה להשאיר פרטים לשיחת טלפון קצרה עם הכפתור הראשי.
 // עד 17.12 היה כאן סקשן המחיר של האבחון עם קופון. היום האבחון נמכר רק אחרי שיחת ההתאמה.
 export function GuideThanksPage() {
   return (

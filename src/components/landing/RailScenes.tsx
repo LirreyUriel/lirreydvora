@@ -71,7 +71,7 @@ function SceneReply() {
         </span>
       </In>
       <In step={1} className="rs-bubble rs-bubble--in">
-        היי, ראיתי את הפוסט שלך. אשמח לשמוע פרטים על הסדנה
+        היי, ראיתי את הפוסט שלך. אשמח לשמוע פרטים
         <time>21:47</time>
       </In>
       <In step={2} className="rs-typing">
@@ -80,7 +80,7 @@ function SceneReply() {
         <span />
       </In>
       <In step={3} className="rs-bubble rs-bubble--out">
-        היי נועה, תודה שפנית! קיבלנו את הפרטים ונחזור אלייך מחר עד 10:00. בינתיים, מה הכי חשוב לך בסדנה?
+        היי נועה, תודה שפנית! קיבלנו את הפרטים ונחזור אלייך מחר עד 10:00. בינתיים, מה הכי חשוב לך?
         <time>
           21:47 <Check />
         </time>
@@ -134,7 +134,7 @@ function ScenePay() {
     <div className="rs rs-pay">
       <In step={0} className="rs-paycard">
         <small>קישור לתשלום</small>
-        <b>סדנת מסילה · מפגש אחד</b>
+        <b>פגישת ייעוץ · שעה</b>
         <span className="rs-paycard__sum">₪1,200</span>
         <span className="rs-paycard__btn">לתשלום מאובטח</span>
       </In>
@@ -156,7 +156,7 @@ function ScenePay() {
         <span className="rs-status__icon">
           <Check />
         </span>
-        הסטטוס במאגר עודכן ל"נרשמה"
+        הסטטוס במאגר עודכן ל"שילמה"
         <time>10:14</time>
       </In>
     </div>
@@ -200,7 +200,7 @@ function SceneRemind() {
           <b>14</b>
         </span>
         <span>
-          <b>פגישת אבחון · נועה כהן</b>
+          <b>פגישת ייעוץ · נועה כהן</b>
           <small>10:00 עד 11:00 · זום</small>
         </span>
       </In>

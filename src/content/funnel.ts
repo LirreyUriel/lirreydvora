@@ -1,4 +1,4 @@
-// הטקסטים של העמודים החדשים (/guide, /guide/thanks, /masterclass, /intro), של הדר האתר ושל טופס בדיקת ההתאמה.
+// הטקסטים של העמודים החדשים (/guide, /guide/thanks, /masterclass, /intro, /thanks), של הדר האתר ושל טופס השארת הפרטים.
 // לשון נייטרלית בגוף שני, בלי שמות כלים, "מתעניין" ולא "פונה", ובלי הבטחת זמן תגובה.
 import {
   ARTICLES_PATH,
@@ -8,6 +8,7 @@ import {
   MASTERCLASS_PATH,
   PRIVACY_PATH,
   SITE_URL,
+  THANKS_PATH,
 } from "@/config";
 import type { FieldName, FieldSpec } from "@/funnel/payload";
 import type { RouteMeta } from "@/routes";
@@ -15,27 +16,27 @@ import type { RouteMeta } from "@/routes";
 export const SIGNATURE = "לירי דבורה | אוטומציות עסקיות בשיטת המסילה";
 
 // ---------- הדר ופוטר ----------
-// התפריט: איך עובדים איתי (עוגן לסקשן המחיר בעמוד הראשי), הצלחות (דף המאמרים, ARTICLES_PATH), המדריך החינמי ומאסטרקלאס. /intro לא בתפריט.
+// התפריט: איך עובדים איתי (עוגן לסקשן השלבים בעמוד הראשי), הצלחות (דף המאמרים, ARTICLES_PATH), המדריך החינמי ומאסטרקלאס. /intro לא בתפריט.
 export const siteNav = {
   label: "ניווט ראשי",
   menu: "תפריט",
   close: "סגירת התפריט",
   items: [
-    { label: "איך עובדים איתי", href: "/#price" },
+    { label: "איך עובדים איתי", href: "/#how" },
     { label: "הצלחות", href: ARTICLES_PATH },
     { label: "המדריך החינמי", href: GUIDE_PATH },
     { label: "מאסטרקלאס", href: MASTERCLASS_PATH },
   ],
 };
 
-// הפוטר: אותם יעדים כמו התפריט, ושיחת ההתאמה ומדיניות הפרטיות שאין להם מקום בתפריט.
+// הפוטר: אותם יעדים כמו התפריט, והשארת פרטים ומדיניות הפרטיות שאין להן מקום בתפריט.
 // TODO: אין באתר הצהרת נגישות. כשתהיה, להוסיף כאן קישור אליה.
 export const siteFooterLinks = [
-  { label: "איך עובדים איתי", href: "/#price" },
+  { label: "איך עובדים איתי", href: "/#how" },
   { label: "הצלחות", href: ARTICLES_PATH },
   { label: "המדריך החינמי", href: GUIDE_PATH },
   { label: "המאסטרקלאס הבא", href: MASTERCLASS_PATH },
-  { label: "פגישה אסטרטגית", href: INTRO_PATH },
+  { label: "השארת פרטים", href: "/#lead" },
   { label: "מדיניות פרטיות", href: PRIVACY_PATH },
 ];
 
@@ -45,16 +46,16 @@ export const formText = {
     name: "שם",
     email: "מייל",
     phone: "טלפון",
-    business_field: "באיזה תחום העסק שלך?",
-    motivation: "למה דווקא עכשיו זה הזמן המתאים עבורך לייעל את העסק?",
+    business_field: "איזה עסק יש לכם?",
+    main_pain: "מה הכי מפריע לכם היום בעסק?",
   } satisfies Record<FieldName, string>,
   optional: "(לא חובה)",
   errors: {
     name: "צריך למלא שם",
     email: "כתובת המייל לא נראית תקינה",
     phone: "מספר הטלפון לא נראה תקין",
-    business_field: "צריך למלא את תחום העסק",
-    motivation: "כמה מילים יעזרו להבין למה עכשיו",
+    business_field: "צריך לכתוב איזה עסק יש לכם",
+    main_pain: "כמה מילים יעזרו לי להגיע לשיחה מוכנה",
   } satisfies Record<FieldName, string>,
   // כשתיבת הקהילה חובה (טופס המדריך) ולא סומנה.
   // נפתח בחלון כשמנסים לשלוח בלי לסמן את תיבת הקהילה (בטופס המדריך ובטופס המאסטרקלאס).
@@ -69,13 +70,12 @@ export const formText = {
 };
 
 // השדות של כל טופס, לפי הסדר שבו הם מוצגים.
-// שיחת ההתאמה (/intro).
-export const INTRO_FIELDS: FieldSpec[] = [
+// השארת פרטים (העמוד הראשי ו-/intro). ארבע השאלות של לירי (23.12).
+export const LEAD_FIELDS: FieldSpec[] = [
   { name: "name", required: true },
   { name: "phone", required: true },
-  { name: "email", required: true },
   { name: "business_field", required: true },
-  { name: "motivation", required: true },
+  { name: "main_pain", required: true },
 ];
 
 export const GUIDE_FIELDS: FieldSpec[] = [
@@ -104,29 +104,27 @@ export const GUIDE_BENEFITS = [
   "איך תדעו מתי הגיע הזמן להפוך את התהליך לאוטומטי",
 ];
 
-// ---------- עמוד ראשי ----------
-// שני סקשנים נפרדים: המדריך החינמי (#free) והמאסטרקלאס (#masterclass).
-export const homeGuide = {
-  eyebrow: "מדריך חינמי",
-  title: GUIDE_TITLE,
-  subtitle: GUIDE_SUBTITLE,
-  text: "מדריך פרקטי החל מקליטת המתעניין ועד שהוא מגיע ליום הראשון איתכם.",
-  cta: "הורדת המדריך בחינם",
-  href: GUIDE_PATH,
-};
-
-export const homeMasterclass = {
-  title: "המאסטרקלאס הבא: בונים יחד את המסילה של העסק",
-  text: "מאסטרקלאס ממוקד של 3 שעות איתי, בסופו תצאו עם מערכת אוטומטית לעסק שלכם",
-  cta: "אני רוצה עדכון על המאסטרקלאס",
-  href: MASTERCLASS_PATH,
+// ---------- השארת פרטים ----------
+export const leadForm = {
+  title: "רוצים שנבדוק את זה אצלכם?",
+  submit: "אשמח שנדבר",
+  close: "סגירה",
 };
 
 // ---------- /intro ----------
+// מגיעים לכאן מהמדריך ומהמיילים. 23.12: במקום היומן, אותו טופס השארת פרטים של העמוד הראשי.
 export const introPage = {
-  title: "פגישה אסטרטגית, 30 דקות בזום",
-  subtitle: "בחרו מועד שנוח לכם. בפגישה נמפה יחד את התהליכים בעסק שלכם, ותצאו עם תמונה ברורה מה צריך לשפר קודם.",
-  submit: "בואו נקבע!",
+  title: "בואו נראה איפה המתעניינים שלכם נופלים",
+  subtitle:
+    "מתחילים בשיחת התאמה של רבע שעה בטלפון. אם יש התאמה נקבע פגישת אפיון בזום, ללא עלות, ונעבור יחד על הדרך של המתעניינים בעסק שלכם.",
+};
+
+// ---------- /thanks ----------
+// בלי הבטחה מתי תתקשר.
+export const thanksPage = {
+  title: "תודה! הפרטים אצלי.",
+  text: "אתקשר אליכם לשיחת התאמה של רבע שעה. נבין מה קורה עם המתעניינים שלכם, ואם יש התאמה נקבע פגישת אפיון בזום.",
+  proofTitle: "בינתיים, כמה מילים מבעלי עסקים שעבדו איתי",
 };
 
 // ---------- /guide ----------
@@ -143,12 +141,12 @@ export const guidePage = {
 };
 
 // ---------- /guide/thanks ----------
-// אחרי הכותרת: הזמנה לשיחת ההתאמה (30 דקות בזום, בחינם) והכפתור הראשי ל-/intro. (17.12: אין יותר קופון ואין סקשן מחיר בעמוד הזה.)
+// אחרי הכותרת: הזמנה להשאיר פרטים לשיחת טלפון קצרה (הכפתור הראשי).
 export const guideThanks = {
   sent: "המדריך נשלח למייל.",
   download: "להורדה עכשיו",
   title: "המדריך בדרך אליכם!",
-  text: "רוצים לדעת איזו תחנה הכי שווה לתקן אצלכם קודם? בפגישה אסטרטגית של 30 דקות בזום נעבור יחד על הדרך של המתעניינים בעסק שלכם, ותצאו ממנה עם התשובה. בחינם, וגם אם לא נמשיך יחד.",
+  text: "רוצים לדעת איזו תחנה הכי שווה לתקן אצלכם קודם? השאירו פרטים ונדבר כמה דקות בטלפון. אם יש התאמה נקבע פגישת אפיון בזום, ללא עלות, ונעבור יחד על הדרך של המתעניינים בעסק שלכם.",
 };
 
 // ---------- /masterclass ----------
@@ -252,9 +250,9 @@ export function funnelMeta(): FunnelMeta[] {
   const masterclassTitle = "מאסטרקלאס: בונים יחד את התחנה הראשונה במסילה של העסק | לירי דבורה";
   const masterclassDescription =
     "מאסטרקלאס מעשי של 3 שעות, עד 15 משתתפים, בליווי אישי של לירי דבורה. בונים יחד את התחנה הראשונה במסילה: כל המתעניינים מכל הערוצים במקום אחד, מסודרים ומדורגים.";
-  const introTitle = "פגישה אסטרטגית בחינם | לירי דבורה";
+  const introTitle = "השארת פרטים | לירי דבורה";
   const introDescription =
-    "פגישה אסטרטגית של 30 דקות בזום, בחינם, עם לירי דבורה, מומחית לאוטומציות עסקיות בשיטת המסילה. כמה מילים על העסק, ומיד אפשר לקבוע שיחה.";
+    "משאירים פרטים, מדברים כמה דקות בטלפון, ואם יש התאמה קובעים פגישת אפיון בזום ללא עלות עם לירי דבורה, מומחית לאוטומציות עסקיות בשיטת המסילה.";
 
   return [
     {
@@ -288,9 +286,17 @@ export function funnelMeta(): FunnelMeta[] {
       title: introTitle,
       description: introDescription,
       image: "/og-masila.png",
-      imageAlt: "לירי דבורה | פגישה אסטרטגית",
+      imageAlt: "לירי דבורה | השארת פרטים",
       type: "website",
       jsonLd: webPage(INTRO_PATH, introTitle, introDescription),
+    },
+    {
+      path: THANKS_PATH,
+      title: "תודה | לירי דבורה",
+      description: introDescription,
+      image: "/og-masila.png",
+      type: "website",
+      noindex: true,
     },
   ];
 }

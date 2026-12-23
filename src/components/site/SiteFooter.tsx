@@ -1,19 +1,22 @@
 import { Logo } from "@/components/Logo";
 import { SocialLinks } from "@/components/SocialLinks";
 import { openConsentSettings } from "@/components/ConsentBanner";
+import { PRIVACY_PATH } from "@/config";
 import { privacy } from "@/content/site";
 import { SIGNATURE, siteFooterLinks } from "@/content/funnel";
 
 // הפוטר של העמוד הראשי ושל העמודים החדשים: חתימה, רשתות, קישורים למדריך ולמאסטרקלאס, ומדידה ופרטיות.
-export function SiteFooter() {
+// minimal: בלי רשתות ובלי קישורים לעמודים אחרים, רק מדיניות הפרטיות (העמוד הראשי, השאלון והתודה).
+export function SiteFooter({ minimal = false }: { minimal?: boolean }) {
+  const links = minimal ? siteFooterLinks.filter((link) => link.href === PRIVACY_PATH) : siteFooterLinks;
   return (
     <footer className="site-footer lp-footer" id="footer">
       <div className="container site-footer__brand">
         <Logo href="/" inverted compact />
         <p>{SIGNATURE}</p>
-        <SocialLinks />
+        {minimal ? null : <SocialLinks />}
         <div className="lp-footer__meta">
-          {siteFooterLinks.map((link) => (
+          {links.map((link) => (
             <a key={link.href} className="lp-footer__projects" href={link.href}>
               {link.label}
             </a>

@@ -8,17 +8,17 @@ export type PrimaryCtaSource =
   | "header"
   | "header_menu"
   | "landing_hero"
-  | "landing_proof"
   | "landing_price"
-  | "landing_sticky"
+  | "landing_end"
   | "guide_thanks"
   | "calculator_thanks";
 
 // ערכי source של הטפסים, כפי שהם נשלחים ב-payload.
-export type FormSource = "guide" | "guide-thanks" | "masterclass" | "intro";
+// lead = השארת פרטים .
+export type FormSource = "guide" | "guide-thanks" | "masterclass" | "lead";
 
 // צפייה בעמוד חדש: PageView של הפיקסל (בטעינה) ו-ViewContent עם שם העמוד.
-export function trackFunnelView(page: "guide" | "guide_thanks" | "intro" | "masterclass") {
+export function trackFunnelView(page: "home" | "guide" | "guide_thanks" | "intro" | "masterclass" | "thanks") {
   startPixel();
   pixelEvent("ViewContent", { params: { content_name: page } });
 }
