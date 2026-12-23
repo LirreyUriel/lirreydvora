@@ -13,7 +13,7 @@ const SETTLE_MS = 140;
 
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-// "מה תקבלו?": כרטיס לכל תחנה, בגלילה אינסופית לצדדים. בכל כרטיס המחשה, כותרת ומשפט.
+// "איך זה יכול להיראות?": כרטיס לכל תחנה, בגלילה אינסופית לצדדים. בכל כרטיס המחשה, כותרת ומשפט.
 // בנייד מחליקים עם האצבע; במחשב יש גם חצים.
 export function BuildCards() {
   const listRef = useRef<HTMLUListElement>(null);
@@ -117,7 +117,6 @@ export function BuildCards() {
           <span aria-hidden="true">←</span>
         </button>
       </div>
-      <p className="lp-cards7__note">{landingBuild.note}</p>
     </>
   );
 }
