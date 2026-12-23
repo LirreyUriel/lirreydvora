@@ -1994,16 +1994,33 @@ main.fn-mc .fn-mc__bonus-text {
 
 /* ---------- עמוד הבית: מה אני בונה לכם, וכפתור בסוף העמוד ---------- */
 
-.lp .lp-build3 {
-  display: grid;
-  gap: 22px;
-  margin: 40px 0 0;
-  padding: 0;
+.lp .lp-cards7 {
+  display: flex;
+  gap: 18px;
+  margin: 28px calc(var(--page-gutter) * -1) 0;
+  padding: 12px var(--page-gutter) 30px;
   list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-gutter);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
 }
 
-.lp-build3__card {
+.lp-cards7::-webkit-scrollbar {
+  display: none;
+}
+
+.lp-cards7:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+
+.lp .lp-cards7__card {
   display: flex;
+  flex: 0 0 min(80vw, 340px);
+  margin: 0;
+  scroll-snap-align: center;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -2012,7 +2029,7 @@ main.fn-mc .fn-mc__bonus-text {
   box-shadow: 0 10px 30px rgba(23, 37, 34, 0.06);
 }
 
-.lp-build3__screen {
+.lp-cards7__screen {
   display: grid;
   flex: 1;
   align-items: center;
@@ -2020,36 +2037,42 @@ main.fn-mc .fn-mc__bonus-text {
   background: var(--cream);
 }
 
-.lp-build3__screen .rs {
+.lp-cards7__screen .rs {
   font-size: 0.84rem;
 }
 
-.lp-build3__copy {
+.lp-cards7__screen .rs-table__name {
+  white-space: nowrap;
+}
+
+.lp-cards7__copy {
+  /* גובה אחיד, כדי שכל הכותרות יישבו על אותו קו */
+  min-height: 146px;
   padding: 20px 22px 24px;
   border-top: 1px solid var(--border);
   text-align: start;
 }
 
-.lp .lp-build3__copy h3 {
+.lp .lp-cards7__copy h3 {
   margin: 0;
   font-size: 1.25rem;
   text-align: start;
   text-align-last: auto;
 }
 
-.lp .lp-build3__screen .rs :is(.rs-bubble, .rs-status, .rs-badge, .rs-timeline__title, .rs-card__title) {
+.lp .lp-cards7__screen .rs :is(.rs-bubble, .rs-status, .rs-badge, .rs-timeline__title, .rs-card__title) {
   text-align: start;
   text-align-last: auto;
 }
 
-.lp .lp-build3__copy p {
+.lp .lp-cards7__copy p {
   margin: 6px 0 0;
   line-height: 1.6;
   text-align: start;
   text-align-last: auto;
 }
 
-.lp .lp-build3__note {
+.lp .lp-cards7__note {
   margin: 18px auto 0;
   color: var(--lp-muted);
   font-size: 0.88rem;
@@ -2063,12 +2086,52 @@ main.fn-mc .fn-mc__bonus-text {
   margin-top: 40px;
 }
 
+/* החצים מוצגים רק במחשב. בנייד מחליקים, והכרטיס הבא מציץ מהצד. */
+.lp-cards7__nav {
+  display: none;
+}
+
 @media (min-width: 900px) {
-  .lp .lp-build3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* הכרטיסים נמוגים בקצוות במקום להיחתך */
+  .lp .lp-cards7 {
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--page-gutter), #000 calc(100% - var(--page-gutter)), transparent);
+    mask-image: linear-gradient(to left, transparent, #000 var(--page-gutter), #000 calc(100% - var(--page-gutter)), transparent);
   }
 
-  .lp-build3__copy {
-    min-height: 130px;
+  .lp .lp-cards7__card {
+    scroll-snap-align: start;
+  }
+
+  .lp-cards7__nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .lp-cards7__nav button {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--card);
+    color: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .lp-cards7__nav button:hover:not(:disabled) {
+    border-color: var(--gold);
+  }
+
+  .lp-cards7__nav button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .lp-cards7__nav button:disabled {
+    opacity: 0.35;
+    cursor: default;
   }
 }

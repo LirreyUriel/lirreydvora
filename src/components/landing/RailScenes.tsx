@@ -60,7 +60,7 @@ function SceneInbox() {
 }
 
 /* 2. מענה מיידי: הודעה נכנסת בלילה, ותשובה יוצאת באותה דקה */
-export function SceneReply() {
+function SceneReply() {
   return (
     <div className="rs rs-chat">
       <In step={0} className="rs-chat__head">
@@ -94,7 +94,7 @@ export function SceneReply() {
 }
 
 /* 3. פולואפים: רצף שנשלח לבד, ונעצר ברגע שיש תשובה */
-export function SceneFollow() {
+function SceneFollow() {
   const steps = [
     { day: "יום 1", title: "הודעת המשך", state: "נשלח" },
     { day: "יום 3", title: "סיפור של לקוחה", state: "נשלח" },
@@ -129,7 +129,7 @@ export function SceneFollow() {
 }
 
 /* 4. תשלום: קישור, תשלום, חשבונית. בלי לרדוף */
-export function ScenePay() {
+function ScenePay() {
   return (
     <div className="rs rs-pay">
       <In step={0} className="rs-paycard">
@@ -200,7 +200,7 @@ function SceneRemind() {
           <b>14</b>
         </span>
         <span>
-          <b>פגישת אבחון · נועה כהן</b>
+          <b>פגישת ייעוץ · נועה כהן</b>
           <small>10:00 עד 11:00 · זום</small>
         </span>
       </In>

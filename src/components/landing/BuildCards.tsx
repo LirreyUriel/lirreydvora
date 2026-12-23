@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { landingBuild } from "@/content/landing";
-import { SceneFollow, ScenePay, SceneReply } from "@/components/landing/RailScenes";
-
-// סדר ההמחשות תואם לסדר הכרטיסים ב-landingBuild.
-const SCENES = [SceneReply, SceneFollow, ScenePay];
+import { RAIL_SCENES } from "@/components/landing/RailScenes";
 
 // מציג את ההמחשה (is-on) כשהכרטיס נכנס למסך, פעם אחת.
 function Screen({ children }: { children: ReactNode }) {
@@ -26,25 +23,49 @@ function Screen({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} className={`lp-build3__screen${on ? " is-on" : ""}`} aria-hidden="true">
+    <div ref={ref} className={`lp-cards7__screen${on ? " is-on" : ""}`} aria-hidden="true">
       {children}
     </div>
   );
 }
 
-// "מה אני בונה לכם": שלושה כרטיסים, בכל אחד המחשה של המערכת, כותרת ומשפט.
+// "מה אני בונה לכם": כרטיס לכל תחנה, בגלילה לצדדים כמו ההמלצות. בכל כרטיס המחשה, כותרת ומשפט.
+// בנייד מחליקים עם האצבע; במחשב יש גם חצים.
 export function BuildCards() {
+  const listRef = useRef<HTMLUListElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  const updateEdge = () => {
+    const list = listRef.current;
+    if (!list) return;
+    // בעברית scrollLeft שלילי, לכן מודדים את המרחק מההתחלה בערך מוחלט.
+    const position = Math.abs(list.scrollLeft);
+    const max = list.scrollWidth - list.clientWidth;
+    const next = { start: position < 8, end: position > max - 8 };
+    setEdge((prev) => (prev.start === next.start && prev.end === next.end ? prev : next));
+  };
+
+  const move = (direction: 1 | -1) => {
+    const list = listRef.current;
+    const card = list?.children[0] as HTMLElement | undefined;
+    if (!list || !card) return;
+    const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // הכיוון קדימה הוא שמאלה.
+    list.scrollBy({ left: -direction * (card.offsetWidth + gap), behavior: calm ? "auto" : "smooth" });
+  };
+
   return (
     <>
-      <ul className="lp-build3">
+      <ul className="lp-cards7" ref={listRef} onScroll={updateEdge} aria-label={landingBuild.carouselLabel} tabIndex={0}>
         {landingBuild.cards.map((card, index) => {
-          const Scene = SCENES[index];
+          const Scene = RAIL_SCENES[index];
           return (
-            <li key={card.title} className="lp-build3__card">
+            <li key={card.title} className="lp-cards7__card">
               <Screen>
                 <Scene />
               </Screen>
-              <div className="lp-build3__copy">
+              <div className="lp-cards7__copy">
                 <h3>{card.title}</h3>
                 <p>{card.text}</p>
               </div>
@@ -52,7 +73,15 @@ export function BuildCards() {
           );
         })}
       </ul>
-      <p className="lp-build3__note">{landingBuild.note}</p>
+      <div className="lp-cards7__nav">
+        <button type="button" onClick={() => move(-1)} disabled={edge.start} aria-label={landingBuild.prev}>
+          <span aria-hidden="true">→</span>
+        </button>
+        <button type="button" onClick={() => move(1)} disabled={edge.end} aria-label={landingBuild.next}>
+          <span aria-hidden="true">←</span>
+        </button>
+      </div>
+      <p className="lp-cards7__note">{landingBuild.note}</p>
     </>
   );
 }
