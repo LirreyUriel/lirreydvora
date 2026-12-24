@@ -7,6 +7,7 @@ import {
   INTRO_PATH,
   MASTERCLASS_PATH,
   PRIVACY_PATH,
+  QUESTIONS_PATH,
   SITE_URL,
   THANKS_PATH,
 } from "@/config";
@@ -77,10 +78,13 @@ export const formText = {
 };
 
 // השדות של כל טופס, לפי הסדר שבו הם מוצגים.
-// השארת פרטים (העמוד הראשי ו-/intro). ארבע השאלות של לירי (23.12).
+// השארת פרטים (העמוד הראשי ו-/intro), בשני שלבים (24.12): קודם שם וטלפון, שנשלחים מיד, ואז השאלון בעמוד /questions.
 export const LEAD_FIELDS: FieldSpec[] = [
   { name: "name", required: true },
   { name: "phone", required: true },
+];
+
+export const QUESTIONS_FIELDS: FieldSpec[] = [
   { name: "business_field", required: true },
   { name: "main_pain", required: true },
 ];
@@ -124,6 +128,16 @@ export const introPage = {
   title: "בואו נראה איפה המתעניינים שלכם נופלים",
   subtitle:
     "מתחילים בשיחת התאמה של רבע שעה בטלפון. אם יש התאמה נקבע פגישת אפיון בזום, ללא עלות, ונעבור יחד על הדרך של המתעניינים בעסק שלכם.",
+};
+
+// ---------- /questions ----------
+// השלב השני, אחרי שהשם והטלפון כבר נשלחו.
+export const questionsPage = {
+  title: "הפרטים אצלי. עוד שתי שאלות קצרות",
+  text: "התשובות יעזרו לי להגיע מוכנה לשיחת ההתאמה שלנו.",
+  submit: "שליחה",
+  // למי שמגיע לעמוד ישירות, בלי שהשאיר קודם שם וטלפון: אותו עמוד עם כל ארבעת השדות.
+  directTitle: "כמה פרטים לפני שנדבר",
 };
 
 // ---------- /thanks ----------
@@ -296,6 +310,14 @@ export function funnelMeta(): FunnelMeta[] {
       imageAlt: "לירי דבורה | השארת פרטים",
       type: "website",
       jsonLd: webPage(INTRO_PATH, introTitle, introDescription),
+    },
+    {
+      path: QUESTIONS_PATH,
+      title: "שתי שאלות קצרות | לירי דבורה",
+      description: introDescription,
+      image: "/og-lirrey.png",
+      type: "website",
+      noindex: true,
     },
     {
       path: THANKS_PATH,

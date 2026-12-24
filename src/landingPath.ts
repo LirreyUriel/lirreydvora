@@ -13,7 +13,7 @@ export function calculatorPath(path: string) {
 }
 
 // המדריך, עמוד התודה שלו, המאסטרקלאס ובדיקת ההתאמה: נטענים דרך FunnelApp.
-export const FUNNEL_PATHS = ["/guide/", "/guide/thanks/", "/masterclass/", "/intro/", "/thanks/"] as const;
+export const FUNNEL_PATHS = ["/guide/", "/guide/thanks/", "/masterclass/", "/intro/", "/questions/", "/thanks/"] as const;
 export type FunnelPathName = (typeof FUNNEL_PATHS)[number];
 
 export function funnelPath(path: string): FunnelPathName | null {

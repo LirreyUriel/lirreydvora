@@ -1,6 +1,6 @@
 // הטפסים (מדריך, מאסטרקלאס, השארת פרטים בעמוד הראשי וב-/intro): ולידציה, גוף הבקשה ושליחה.
 // כולם באותו מבנה, ונבדלים ב-source ובשדות הנוספים. הכתובת לכל source ב-webhookFor.
-import { COMMUNITY_WEBHOOK_URL, LEAD_WEBHOOK_URL, MASTERCLASS_WEBHOOK_URL } from "@/config";
+import { COMMUNITY_WEBHOOK_URL, LEAD_ANSWERS_WEBHOOK_URL, LEAD_WEBHOOK_URL, MASTERCLASS_WEBHOOK_URL } from "@/config";
 import type { CommunityPayload } from "@/funnel/payload";
 import type { FormSource } from "@/funnel/tracking";
 
@@ -15,6 +15,7 @@ export class NotConfiguredError extends Error {
 function webhookFor(source: FormSource) {
   if (source === "masterclass") return MASTERCLASS_WEBHOOK_URL;
   if (source === "lead") return LEAD_WEBHOOK_URL;
+  if (source === "lead-answers") return LEAD_ANSWERS_WEBHOOK_URL;
   return COMMUNITY_WEBHOOK_URL;
 }
 
@@ -79,4 +80,16 @@ export function saveGuideLead(lead: GuideLead) {
 
 export function loadGuideLead() {
   return readJson<GuideLead>(GUIDE_LEAD_KEY);
+}
+
+// מי שהשאיר שם וטלפון: נשמר ללשונית, כדי שתשובות השאלון יישלחו עם אותו lead_id ויצורפו לאותה שורה.
+const LEAD_KEY = "lirrey-lead";
+export type SavedLead = { lead_id: string; name: string; phone: string; page: string };
+
+export function saveLead({ lead_id, name, phone, page }: CommunityPayload) {
+  writeJson(LEAD_KEY, { lead_id, name, phone, page });
+}
+
+export function loadLead() {
+  return readJson<SavedLead>(LEAD_KEY);
 }
