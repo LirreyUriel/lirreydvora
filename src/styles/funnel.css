@@ -63,34 +63,42 @@
   background: color-mix(in srgb, var(--gold-soft) 30%, transparent);
 }
 
-/* אייקון הוואטסאפ דוחף את עצמו ואת הכפתור הראשי לקצה, ויושב מימין לכפתור */
-.sh__wa {
-  display: inline-grid;
-  place-items: center;
+/* האייקונים דוחפים את עצמם ואת הכפתור הראשי לקצה, ויושבים מימין לכפתור */
+.sh__icons {
+  display: flex;
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  gap: 10px;
   margin-inline-start: auto;
-  border-radius: 50%;
-  background: #25d366;
-  color: #fff;
-  box-shadow: 0 6px 16px -6px rgba(37, 211, 102, 0.6);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
 }
 
-.sh__wa svg {
+.sh__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  transition: transform 0.2s ease;
+}
+
+.sh__icon--whatsapp {
+  background: #25d366;
+}
+
+.sh__icon--instagram {
+  background: linear-gradient(45deg, #f58529, #dd2a7b 55%, #8134af);
+}
+
+.sh__icon svg {
   width: 24px;
   height: 24px;
 }
 
-.sh__wa:hover {
+.sh__icon:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 20px -8px rgba(37, 211, 102, 0.7);
 }
 
-.sh__wa:focus-visible {
+.sh__icon:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
@@ -142,7 +150,7 @@
   transform: translateY(-6px) rotate(-45deg);
 }
 
-@media (max-width: 979px) {
+@media (max-width: 1023px) {
   .sh__inner {
     gap: 8px;
     padding-inline: 14px;
@@ -195,12 +203,16 @@
     line-height: 1.2;
   }
 
-  .sh__wa {
+  .sh__icons {
+    gap: 6px;
+  }
+
+  .sh__icon {
     width: 38px;
     height: 38px;
   }
 
-  .sh__wa svg {
+  .sh__icon svg {
     width: 21px;
     height: 21px;
   }
@@ -1943,6 +1955,28 @@ main.fn-mc .fn-mc__bonus-text {
 
 .sh--minimal .brand__name {
   display: inline;
+}
+
+/* במסכים צרים אין מקום לשם ליד האייקונים והכפתור, אז נשאר רק הלוגו */
+@media (max-width: 389px) {
+  .sh--minimal .brand__name {
+    display: none;
+  }
+}
+
+@media (max-width: 345px) {
+  .sh .sh__inner {
+    gap: 5px;
+    padding-inline: 10px;
+  }
+
+  .sh .sh__icons {
+    gap: 2px;
+  }
+
+  body .sh .btn.sh__cta {
+    padding-inline: 9px;
+  }
 }
 
 .lead {
