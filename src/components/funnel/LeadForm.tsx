@@ -2,11 +2,12 @@ import { useEffect } from "react";
 import { newSubmissionId } from "@/calculator/session";
 import { CommunityForm, FormPrivacy } from "@/components/funnel/CommunityForm";
 import { FormDialog, useFormDialog } from "@/components/funnel/FormDialog";
-import { LEAD_HASH, THANKS_PATH } from "@/config";
+import { LEAD_HASH, QUESTIONS_PATH } from "@/config";
 import { LEAD_FIELDS, leadForm } from "@/content/funnel";
+import { saveLead } from "@/funnel/community";
 
-// השאלון הקצר: שם, טלפון, שני משפטים על העסק ומה הכי מפריע. משם לעמוד התודה.
-// lead_id נשמר גם בטבלת הלידים וגם בגיבוי, כדי לזהות אותה פנייה בשניהם.
+// השלב הראשון: שם וטלפון. נשלח מיד ללירי, ומשם לשאלון (/questions).
+// lead_id נשמר בטבלת הלידים ובגיבוי, ולפיו התשובות מהשאלון מצטרפות לאותה שורה.
 function LeadFields() {
   return (
     <CommunityForm
@@ -14,7 +15,8 @@ function LeadFields() {
       fields={LEAD_FIELDS}
       submitLabel={leadForm.submit}
       showOptin={false}
-      redirectTo={THANKS_PATH}
+      redirectTo={QUESTIONS_PATH}
+      onSent={saveLead}
       extra={() => ({ lead_id: newSubmissionId() })}
     />
   );

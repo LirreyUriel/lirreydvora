@@ -44,9 +44,14 @@ export const MASTERCLASS_PATH = "/masterclass/";
 export const INTRO_PATH = "/intro/";
 export const ARTICLES_PATH = "/articles/";
 export const THANKS_PATH = "/thanks/";
+// השלב השני של השארת הפרטים: השאלון שאחרי שם וטלפון.
+export const QUESTIONS_PATH = "/questions/";
 
 // תרחיש ב-Make של השארת הפרטים (source: lead). כותב לטבלת הלידים ושולח מייל ללירי.
 export const LEAD_WEBHOOK_URL = "https://hook.eu1.make.com/dq1opd8thbvasywfrr8l73rqn7xpf60k";
+
+// תרחיש ב-Make של השאלון (source: lead-answers). שולח מייל ללירי ומוסיף את התשובות לאותה שורה לפי lead_id.
+export const LEAD_ANSWERS_WEBHOOK_URL = "https://hook.eu1.make.com/7ohcv5gdvqgtm46qcpr2a4d8jqjxc1la";
 
 // כתובת שמקבלת את טופס המדריך (POST, גוף JSON: src/funnel/community.ts).
 // תרחיש ב-Make. אם הכתובת ריקה, הטפסים מציגים שגיאה ולא מדווחים על הצלחה.
