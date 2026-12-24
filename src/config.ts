@@ -8,8 +8,14 @@ export const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}`;
 // קישור לוואטסאפ שנפתח עם הודעה מוכנה.
 export const whatsappMessageUrl = (message: string) => `${whatsappUrl}?text=${encodeURIComponent(message)}`;
 
-// המספר כפי שהוא מוצג בפוטר. הלחיצה עליו פותחת הודעת וואטסאפ.
+// המספר כפי שהוא מוצג בפוטר. הלחיצה עליו פותחת שיחת טלפון.
 export const PHONE_DISPLAY = `0${WHATSAPP_PHONE.slice(3, 5)}-${WHATSAPP_PHONE.slice(5, 8)}-${WHATSAPP_PHONE.slice(8)}`;
+
+export const phoneUrl = `tel:+${WHATSAPP_PHONE}`;
+
+export const EMAIL = "lirrey@lirrey.com";
+
+export const INSTAGRAM_URL = "https://www.instagram.com/lirreydvora/";
 
 export const SITE_URL = "https://lirrey.com";
 

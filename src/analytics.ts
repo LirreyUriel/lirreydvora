@@ -271,6 +271,11 @@ export function trackWhatsApp(source: WhatsAppSource) {
   if (named) push(named);
 }
 
+// לחיצה על טלפון, מייל או אינסטגרם בהדר ובפוטר.
+export function trackContact(method: "phone" | "email" | "instagram", source: "header" | "footer") {
+  push("contact_click", { method, source });
+}
+
 const seen = new Set<string>();
 
 export function trackViewOnce(event: string) {

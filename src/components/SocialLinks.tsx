@@ -1,3 +1,8 @@
+import { trackContact } from "@/analytics";
+import { InstagramIcon } from "@/components/InstagramIcon";
+import { INSTAGRAM_URL } from "@/config";
+import { siteContact } from "@/content/funnel";
+
 const links = [
   {
     label: "Facebook",
@@ -25,10 +30,22 @@ const links = [
   },
 ];
 
-export function SocialLinks() {
+export function SocialLinks({ instagramOnly = false }: { instagramOnly?: boolean }) {
   return (
     <ul className="social-links">
-      {links.map((l) => (
+      <li>
+        <a
+          className="social-links__instagram"
+          href={INSTAGRAM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={siteContact.instagram}
+          onClick={() => trackContact("instagram", "footer")}
+        >
+          <InstagramIcon size={18} />
+        </a>
+      </li>
+      {(instagramOnly ? [] : links).map((l) => (
         <li key={l.label}>
           <a className={`social-links__${l.slug}`} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.label}>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">

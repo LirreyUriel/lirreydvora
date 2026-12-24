@@ -1,13 +1,14 @@
 import { useEffect, useId, useState } from "react";
-import { PRIMARY_CTA, whatsappMessageUrl } from "@/config";
-import { trackWhatsApp } from "@/analytics";
+import { INSTAGRAM_URL, PRIMARY_CTA, whatsappMessageUrl } from "@/config";
+import { trackContact, trackWhatsApp } from "@/analytics";
+import { InstagramIcon } from "@/components/InstagramIcon";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { siteNav } from "@/content/funnel";
+import { siteContact, siteNav } from "@/content/funnel";
 import { floatingWhatsApp } from "@/content/site";
 import { trackPrimaryCta } from "@/funnel/tracking";
 import "@/styles/funnel.css";
 
-// minimal: רק לוגו (ובעמוד הראשי גם הכפתור), בלי תפריט ובלי וואטסאפ, כדי שהפעולה היחידה תהיה השארת פרטים.
+// minimal: לוגו, וואטסאפ ואינסטגרם (ובעמוד הראשי גם הכפתור), בלי תפריט.
 // ההדר של העמוד הראשי ושל העמודים החדשים: לוגו, תפריט, וכפתור ראשי בולט בצד.
 // במובייל התפריט נפתח מכפתור, והכפתור הראשי נשאר גלוי ליד הלוגו.
 export function SiteHeader({ current, minimal = false, cta = true }: { current?: string; minimal?: boolean; cta?: boolean }) {
@@ -56,20 +57,31 @@ export function SiteHeader({ current, minimal = false, cta = true }: { current?:
         </nav>
         ) : null}
 
-        {/* אייקון וואטסאפ מימין לכפתור הראשי */}
-        {!minimal ? (
+        {/* וואטסאפ ואינסטגרם, מימין לכפתור הראשי */}
+        <div className="sh__icons">
           <a
-          href={whatsappMessageUrl(floatingWhatsApp.message)}
-          className="sh__wa"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={floatingWhatsApp.label}
-          title={floatingWhatsApp.label}
-          onClick={() => trackWhatsApp("header")}
-        >
-          <WhatsAppIcon />
-        </a>
-        ) : null}
+            href={whatsappMessageUrl(floatingWhatsApp.message)}
+            className="sh__icon sh__icon--whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={floatingWhatsApp.label}
+            title={floatingWhatsApp.label}
+            onClick={() => trackWhatsApp("header")}
+          >
+            <WhatsAppIcon />
+          </a>
+          <a
+            href={INSTAGRAM_URL}
+            className="sh__icon sh__icon--instagram"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={siteContact.instagram}
+            title={siteContact.instagram}
+            onClick={() => trackContact("instagram", "header")}
+          >
+            <InstagramIcon />
+          </a>
+        </div>
 
         {cta ? (
           <a
